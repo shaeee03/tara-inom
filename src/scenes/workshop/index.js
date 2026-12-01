@@ -19,13 +19,45 @@ export function mount(host) {
   const box = el('div', { class: 'ws-stage' });
   scene.append(side, box);
 
-  const SHOT = { paglikha: [0, 120, 1600, 1490], bar: [1600, 290, 1600, 1320] };
-  const stage = createStage(box, { worlds: { wide: [3200, 1800], tall: [3200, 1800] }, shots: { wide: SHOT, tall: SHOT }, start: 'paglikha', clamp: false });
+  const WIDE_SHOT = {
+    paglikha: [0, 120, 1600, 1490],
+    'paglikha-shelf': [0, 120, 1600, 1490],
+    'paglikha-bench': [0, 120, 1600, 1490],
+    bar: [1600, 290, 1600, 1320],
+    'bar-bottles': [1600, 290, 1600, 1320],
+    'bar-serve': [1600, 290, 1600, 1320],
+  };
+  const TALL_SHOT = {
+    paglikha: [0, 120, 1600, 1650],
+    'paglikha-shelf': [20, 160, 1020, 980],
+    'paglikha-bench': [460, 580, 1140, 1180],
+    bar: [1600, 290, 1600, 1490],
+    'bar-bottles': [1620, 320, 1040, 1040],
+    'bar-serve': [2080, 540, 1120, 1210],
+  };
+  const stage = createStage(box, { worlds: { wide: [3200, 1800], tall: [3200, 1800] }, shots: { wide: WIDE_SHOT, tall: TALL_SHOT }, start: 'paglikha', clamp: false });
   const bg = el('img', { class: 'room-bg', src: img('wk-bg'), alt: '', draggable: 'false' });
   stage.world.prepend(bg);
 
+  const camBar = el('div', { class: 'ws-cam', role: 'group', 'aria-label': 'Workshop camera view' });
   const rail = el('aside', { class: 'edge-rail', 'aria-label': 'Craft steps' });
-  box.append(rail);
+  box.append(camBar, rail);
+
+  function drawCam() {
+    const half = scene.dataset.shot || 'paglikha';
+    const cur = stage.shot;
+    const opts = half === 'bar'
+      ? [['bar', 'Full Bar'], ['bar-bottles', 'Bottles'], ['bar-serve', 'Mix & Serve']]
+      : [['paglikha', 'Full Bench'], ['paglikha-shelf', 'Shelf & Sap'], ['paglikha-bench', 'Jar & Still']];
+    camBar.innerHTML = opts.map(([s, lbl]) => `<button type="button" data-cam="${s}" aria-pressed="${cur === s}">${lbl}</button>`).join('');
+    camBar.querySelectorAll('button').forEach(b => {
+      b.onclick = () => {
+        sfx('tap');
+        stage.go(b.dataset.cam);
+        drawCam();
+      };
+    });
+  }
 
   const ctx = { stage, scene };
   ctx.put = (id, rects, { grab = false, target = false, label = '', cls = '', cursor = '' } = {}) => {
@@ -187,6 +219,7 @@ export function mount(host) {
     stage.jump(name);
     box.classList.remove('fading');
     drawSide();
+    drawCam();
     drawEdgeRail();
     isko.say(name === 'bar' ? T.p2.stationB.tagline + ' Mang Isko has Mangganog and Kinutil on the board.' : T.p2.stationA.tagline);
     ctx.onShot && ctx.onShot(name);
@@ -198,6 +231,7 @@ export function mount(host) {
 
   const A = mountPaglikha(ctx), B = mountBar(ctx);
   drawSide();
+  drawCam();
   drawEdgeRail();
   if (location.hash.includes('bar')) setTimeout(() => walkTo('bar'), 50);
   ambience('workshop');

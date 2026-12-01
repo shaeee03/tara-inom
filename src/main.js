@@ -1,4 +1,4 @@
-// Shell: minimal 3-zone header, hash router with asset preloading, journal, reading mode, settings.
+/* Shell: 3-zone header with full room labels on desktop + mobile exhibition drawer, safe skip link, hash router, journal, reading mode, settings. */
 import T from './content.js';
 import { $, el, esc, inline, md, panel, initFootnotes, still } from './core/dom.js';
 import { preload } from './core/assets.js';
@@ -10,18 +10,26 @@ const ROOMS = [
   { n: '01', id: 'entrance', short: 'Entrance', t: 'Tara, Inom?', preload: ['en-room'], load: () => import('./scenes/pages/entrance.js') },
   { n: '02', id: 'workshop', short: 'Workshop', t: 'Ang Sining ng Pagtitimpla', preload: ['wk-bg'], load: () => import('./scenes/workshop/index.js') },
   { n: '03', id: 'history', short: 'Histories', t: 'Sa Bawat Salin, May Kasaysayan', preload: ['hs-ch1', 'hs-table'], load: () => import('./scenes/pages/history.js') },
-  { n: '04', id: 'coffee', short: 'Coffee', t: 'Mula Tagay Hanggang Tasa', preload: ['cf-bg'], load: () => import('./scenes/coffee/index.js') },
+  { n: '04', id: 'coffee', short: 'Coffee House', t: 'Mula Tagay Hanggang Tasa', preload: ['cf-bg'], load: () => import('./scenes/coffee/index.js') },
   { n: '05', id: 'table', short: 'The Table', t: 'Sandali Lang, Maupo Ka Muna', preload: ['tb-chair', 'tb-hapag'], load: () => import('./scenes/pages/table.js') },
 ];
 export const ROOM_LIST = ROOMS;
 const root = $('#room');
 let cleanup = null;
 
+// Fix skip-link so clicking #room focuses main without triggering hashchange room reset
+document.querySelector('.skip-link')?.addEventListener('click', e => {
+  e.preventDefault();
+  root.focus();
+  root.scrollIntoView({ behavior: still() ? 'auto' : 'smooth', block: 'start' });
+});
+
 // ---------- persistent 3-zone header ----------
 const mast = el('header', { class: 'mast' });
 const count = () => (state.creations?.length || 0) + (state.cups?.length || 0);
 mast.innerHTML = `<a class="mark" href="#entrance">Tara, Inom?</a>
 <nav aria-label="Exhibition rooms">${ROOMS.map(r => `<a href="#${r.id}" data-room="${r.id}" title="${esc(r.n + ' · ' + r.t)}"><b>${r.n}</b><span>${esc(r.short)}</span></a>`).join('')}</nav>
+<button class="mob-room-btn" type="button" aria-expanded="false" aria-controls="mob-rooms-drawer"><b>01</b><span>Entrance</span><span aria-hidden="true">▾</span></button>
 <div class="tools">
   <button class="tool" data-sound aria-pressed="${!!state.settings.sound}" title="Toggle sound">${state.settings.sound ? 'Sound On' : 'Sound Off'}</button>
   <button class="tool" data-journal>Journal <span class="j-count">${count() || ''}</span></button>
@@ -30,11 +38,53 @@ mast.innerHTML = `<a class="mark" href="#entrance">Tara, Inom?</a>
 </div>`;
 document.body.prepend(mast);
 
+const mobDrawer = el('div', { id: 'mob-rooms-drawer', class: 'mast-drawer', role: 'dialog', 'aria-label': 'Exhibition rooms and tools' });
+mobDrawer.innerHTML = `<ul class="mast-drawer-list">${ROOMS.map(r => `<li><a href="#${r.id}" data-room="${r.id}"><b>${r.n}</b><span>${esc(r.short)}</span><small>${esc(r.t)}</small></a></li>`).join('')}</ul>
+  <div class="mast-drawer-tools">
+    <button type="button" data-sound>${state.settings.sound ? 'Sound On' : 'Sound Off'}</button>
+    <button type="button" data-read>Reading mode</button>
+    <button type="button" data-settings>Settings</button>
+  </div>`;
+document.body.append(mobDrawer);
+
+const mobBtn = mast.querySelector('.mob-room-btn');
+const closeMobDrawer = () => {
+  mobDrawer.classList.remove('open');
+  mobBtn.setAttribute('aria-expanded', 'false');
+};
+mobBtn.addEventListener('click', () => {
+  const next = !mobDrawer.classList.contains('open');
+  mobDrawer.classList.toggle('open', next);
+  mobBtn.setAttribute('aria-expanded', String(next));
+});
+mobDrawer.addEventListener('click', e => {
+  if (e.target.closest('a')) { closeMobDrawer(); return; }
+  if (e.target.closest('[data-sound]')) { toggleSound(); return; }
+  if (e.target.closest('[data-read]')) { closeMobDrawer(); return reader(); }
+  if (e.target.closest('[data-settings]')) { closeMobDrawer(); return settings(); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMobDrawer(); });
+document.addEventListener('pointerdown', e => {
+  if (mobDrawer.classList.contains('open') && !e.target.closest('#mob-rooms-drawer') && !e.target.closest('.mob-room-btn')) {
+    closeMobDrawer();
+  }
+});
+
 const soundBtn = mast.querySelector('[data-sound]');
+const mobSoundBtn = mobDrawer.querySelector('[data-sound]');
 const jCountEl = mast.querySelector('.j-count');
 const syncSound = () => {
-  soundBtn.setAttribute('aria-pressed', !!state.settings.sound);
-  soundBtn.textContent = state.settings.sound ? 'Sound On' : 'Sound Off';
+  const onSound = !!state.settings.sound;
+  soundBtn.setAttribute('aria-pressed', onSound);
+  soundBtn.textContent = onSound ? 'Sound On' : 'Sound Off';
+  mobSoundBtn.textContent = onSound ? 'Sound On' : 'Sound Off';
+};
+const toggleSound = () => {
+  unlock();
+  const next = !state.settings.sound;
+  setSound(next);
+  if (next) sfx('chime');
+  syncSound();
 };
 const syncJournalCount = () => {
   const n = count();
@@ -42,25 +92,25 @@ const syncJournalCount = () => {
 };
 
 mast.addEventListener('click', e => {
-  if (e.target.closest('[data-sound]')) {
-    unlock();
-    const next = !state.settings.sound;
-    setSound(next);
-    if (next) sfx('chime');
-    syncSound();
-    return;
-  }
-  if (e.target.closest('[data-journal]')) return journal();
-  if (e.target.closest('[data-read]')) return reader();
-  if (e.target.closest('[data-settings]')) return settings();
+  if (e.target.closest('[data-sound]')) return toggleSound();
+  if (e.target.closest('[data-journal]')) { closeMobDrawer(); return journal(); }
+  if (e.target.closest('[data-read]')) { closeMobDrawer(); return reader(); }
+  if (e.target.closest('[data-settings]')) { closeMobDrawer(); return settings(); }
 });
 
-// ---------- router with smooth crossfade & preloading ----------
-let current = null, routeToken = 0;
+// ---------- router with smooth crossfade, focus restoration & preloading ----------
+let current = null, routeToken = 0, initialRoute = true;
 async function route() {
-  const [id, sub] = location.hash.slice(1).split('/');
+  const raw = location.hash.slice(1);
+  if (raw === 'room') return;
+  const [id, sub] = raw.split('/');
   const room = ROOMS.find(r => r.id === id) || ROOMS[0];
+  closeMobDrawer();
   mast.querySelectorAll('nav a').forEach(a => a.dataset.room === room.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  mobDrawer.querySelectorAll('a').forEach(a => a.dataset.room === room.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  mobBtn.querySelector('b').textContent = room.n;
+  mobBtn.querySelector('span').textContent = room.short;
+
   document.body.dataset.room = room.id;
   document.title = `${room.t} · Tara, Inom?`;
   if (current === room.id && cleanup && cleanup.sub) { cleanup.sub(sub); return; }
@@ -68,7 +118,7 @@ async function route() {
   const token = ++routeToken;
   if (cleanup && !still()) {
     root.classList.add('leaving');
-    await Promise.all([new Promise(r => setTimeout(r, 220)), preload(room.preload)]);
+    await Promise.all([new Promise(r => setTimeout(r, 200)), preload(room.preload)]);
     if (token !== routeToken) return;
   } else {
     await preload(room.preload);
@@ -82,7 +132,7 @@ async function route() {
   scrollTo(0, 0);
   root.classList.remove('leaving');
   root.classList.add('arriving');
-  setTimeout(() => root.classList.remove('arriving'), 520);
+  setTimeout(() => root.classList.remove('arriving'), 460);
 
   const loading = el('p', { class: 'loading' }, esc(T.global.loading[Math.floor(Math.random() * T.global.loading.length)]));
   root.append(loading);
@@ -91,6 +141,8 @@ async function route() {
     if (token !== routeToken) return;
     loading.remove();
     cleanup = m.mount(root, sub);
+    if (!initialRoute) root.focus({ preventScroll: true });
+    initialRoute = false;
   } catch (err) {
     loading.textContent = 'This room could not open. ' + err.message;
     console.error(err);

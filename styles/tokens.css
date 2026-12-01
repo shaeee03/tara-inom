@@ -1,75 +1,95 @@
 /* Tara, Inom? — consolidated design tokens.
+   Material palette grounded in gallery ivory (#F8F5EE), warm white (#FCFAF6), natural linen (#E9DCC6),
+   coffee ink (#302720), burnay clay (#984D32), botanical green (#344F3C), and harvest gold (#D4A45B).
    Two-font editorial system: Fraunces (Display Serif) + Plus Jakarta Sans (Body & UI). Zero monospace. */
 :root {
-  /* paper, plaster & gallery surfaces */
-  --paper: #F3EADB;       /* warm ivory paper */
-  --paper-2: #EADCC5;     /* deeper paper, rules, plinths */
-  --plaster: #EFE3CF;     /* painted workshop wall */
-  --card: #FBF6EC;        /* museum labels, archival cards */
-  --ink: #2A211A;         /* primary ink: warm charcoal */
-  --ink-2: #625345;       /* secondary ink (WCAG AA >= 4.5:1 on paper) */
-  --line: rgba(42, 33, 26, 0.14);
-  --line-strong: rgba(42, 33, 26, 0.28);
+  /* Core material palette */
+  --bg-ivory: #F8F5EE;       /* Primary editorial gallery background */
+  --surface-white: #FCFAF6;  /* Elevated reading, photography & archival card surface */
+  --linen: #E9DCC6;          /* Secondary structural surface, plinths & framing */
+  --plaster: #F1E8D8;        /* Warm plaster backdrop */
+  --ink: #302720;            /* Coffee ink — primary typography & strong actions */
+  --ink-2: #685B4F;          /* Muted ink (>= 4.5:1 WCAG AA on #F8F5EE & #FCFAF6) */
+  --line: #D8CFC1;           /* 1px hairline divider */
+  --line-strong: rgba(48, 39, 32, 0.24);
 
-  /* material accents from the painted scenes */
-  --honey: #B86F35;       /* narra wood */
-  --honey-2: #D89A5B;
-  --indigo: #2E3D72;      /* inabel weave */
-  --burnay: #8D492A;      /* earthenware terracotta (darkened slightly for AA contrast) */
-  --chalk: #2D3338;       /* chalkboard */
-  --sili: #B7412A;        /* sharp accent: focus, selection, hot drop */
-  --dahon: #3E5A2E;       /* leaf */
-  --kape: #3A2317;        /* roasted coffee */
-  --palay: #D9A441;       /* warm target ring */
+  /* Cultural & botanical accents */
+  --burnay: #984D32;         /* Burnay clay — primary accent, kickers, active indicators */
+  --botanical: #344F3C;      /* Botanical green — completion & organic notes */
+  --gold: #D4A45B;           /* Harvest gold — target ring & warm illumination */
+  --honey: #B4723B;          /* Narra wood */
+  --honey-2: #D4A45B;
+  --indigo: #2E3D72;         /* Inabel weave & handwritten ink */
+  --sili: #B84229;           /* Crisp focus & active selection */
+  --dahon: var(--botanical);
+  --kape: #3A2317;
+  --palay: var(--gold);
+  --chalk: #2D3338;
 
-  /* typography: Fraunces + Plus Jakarta Sans only */
+  /* Compatibility aliases */
+  --paper: var(--bg-ivory);
+  --paper-2: var(--linen);
+  --card: var(--surface-white);
+  --sap: var(--bg-ivory);
+  --ceramic: var(--surface-white);
+  --concrete: var(--linen);
+  --narra: var(--honey);
+
+  /* Typography: Fraunces + Plus Jakarta Sans only */
   --display: "Fraunces", ui-serif, Georgia, serif;
   --text: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
 
-  /* modular fluid clamp() type scale */
-  --t-hero: clamp(3.1rem, 7.6vw, 7.25rem);
-  --t-h1: clamp(2.25rem, 4.2vw, 4.1rem);
-  --t-h2: clamp(1.5rem, 2.4vw, 2.25rem);
-  --t-h3: clamp(1.18rem, 1.6vw, 1.5rem);
-  --t-body: clamp(1rem, 1.04vw, 1.0625rem);
-  --t-caption: clamp(0.875rem, 0.92vw, 0.9375rem);
-  --t-meta: clamp(0.72rem, 0.76vw, 0.78rem);
+  /* Fluid modular type scale */
+  --t-hero: clamp(2.75rem, 6.2vw, 5.75rem);
+  --t-h1: clamp(1.95rem, 3.6vw, 3.25rem);
+  --t-h2: clamp(1.4rem, 2.2vw, 2rem);
+  --t-h3: clamp(1.125rem, 1.4vw, 1.375rem);
+  --t-body: clamp(1rem, 1.02vw, 1.0625rem);
+  --t-caption: 0.875rem;
+  --t-meta: 0.75rem;
 
-  /* measure & spacing rhythm */
-  --measure: 50ch;
-  --measure-wide: 60ch;
+  /* Measure & strict 4/8/12/16/24/32/48/64/80/96/128 spacing scale */
+  --measure: 52ch;
+  --measure-wide: 62ch;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-80: 80px;
+  --space-96: 96px;
+  --space-128: 128px;
+
+  /* Compatibility rhythm aliases mapped to the scale */
   --s-1: 4px;
   --s-2: 8px;
   --s-3: 16px;
   --s-4: 24px;
-  --s-5: 40px;
-  --s-6: 72px;
-  --s-7: 112px;
+  --s-5: 48px;
+  --s-6: 64px;
+  --s-7: 96px;
 
-  /* radii & elevation (single-level crisp gallery rules) */
+  /* Single-level crisp gallery radii & shadows */
   --r-sm: 2px;
   --r-md: 4px;
-  --shadow-soft: 0 18px 42px -28px rgba(58, 35, 23, 0.36);
-  --shadow-lift: 0 26px 52px -26px rgba(58, 35, 23, 0.44);
+  --shadow-soft: 0 18px 42px -28px rgba(48, 39, 32, 0.28);
+  --shadow-lift: 0 26px 52px -26px rgba(48, 39, 32, 0.34);
 
-  /* motion physics */
+  /* Motion */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-back: cubic-bezier(0.3, 1.45, 0.5, 1);
   --fast: 180ms;
-  --mid: 460ms;
-  --slow: 900ms;
+  --mid: 420ms;
+  --slow: 840ms;
 
-  /* z-index layers */
+  /* Z-index layers */
   --z-stage: 1;
   --z-hud: 45;
   --z-overlay: 75;
   --z-drawer: 95;
   --z-modal: 200;
   --z-toast: 240;
-
-  /* legacy aliases preserved for compatibility */
-  --sap: var(--paper);
-  --ceramic: var(--card);
-  --concrete: var(--paper-2);
-  --narra: var(--honey);
 }

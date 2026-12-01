@@ -1,14 +1,113 @@
-// Room 01 · Tara, Inom? — arrival doorway & gesture invitation.
-// Tight, gallery-paced statements (max 2–3 sentences per beat); extended curator essays open in the Curator's Note drawer.
+// Room 01 · Tara, Inom? — arrival doorway, gesture invitation, and interactive Material Transformation Exhibit.
 import T from '../../content.js';
-import { el, esc, inline, panel, still } from '../../core/dom.js';
+import { el, esc, panel, still } from '../../core/dom.js';
 import { sfx, unlock } from '../../core/audio.js';
 import { extra } from '../../assets/extra.js';
-import { paras, sprite } from './kit.js';
+import { paras, sprite, roomSeq } from './kit.js';
 
 const ROOM = ['entrance', 'workshop', 'history', 'coffee', 'table'];
 const SHELF = ['bar-tagayan', 'wk-jar', 'bar-basi', 'cf-jar-barako', 'cf-cup'];
 const BENCH_Y = 1224, GLASS = { a: ['bar-tagayan', 2000, 196], b: ['bar-baso', 2470, 300] };
+
+// Interactive Material Transformation Exhibit data (strictly grounded in documented exhibition content)
+const MATERIALS = [
+  {
+    id: 'coconut',
+    sprite: 'wk-sap',
+    name: 'Coconut sap',
+    fil: 'Katas ng niyog',
+    principle: 'Transformation & Technique',
+    routes: [
+      {
+        id: 'tuba',
+        label: 'Fermentation → Tuba',
+        process: 'Fermentation (Pagbuburo)',
+        vessel: 'bar-tuba',
+        result: 'Tuba',
+        region: 'Across coconut regions, including the Visayas',
+        note: 'Fresh sap collected in bamboo containers ferments naturally in earthen jars, becoming milky pale tuba — documented in Pigafetta’s 1521 chronicle.',
+        cta: { label: 'Ferment tuba in Room 02 →', href: '#workshop' },
+      },
+      {
+        id: 'lambanog',
+        label: 'Distillation → Lambanog',
+        process: 'Distillation (Pagdadalisay)',
+        vessel: 'bar-lambanog',
+        result: 'Lambanog',
+        region: 'Southern Tagalog (Quezon, Laguna, Batangas)',
+        note: 'Passing fermented coconut wine through a still separates volatile spirits by heat, yielding clear lambanog from the very same palm sap.',
+        cta: { label: 'Distil lambanog in Room 02 →', href: '#workshop' },
+      },
+      {
+        id: 'bahalina',
+        label: 'Maturation → Bahalina',
+        process: 'Aging with barok (Pagpapahinog)',
+        vessel: 'bar-bahalina',
+        result: 'Bahalina',
+        region: 'Visayan traditions',
+        note: 'Resting fermented tuba with tannin-rich barok mangrove bark over months deepens its color to reddish-brown.',
+        cta: { label: 'Age bahalina in Room 02 →', href: '#workshop' },
+      },
+    ],
+  },
+  {
+    id: 'sugarcane',
+    sprite: 'wk-cane',
+    name: 'Sugarcane',
+    fil: 'Tubo',
+    principle: 'Medium & Cultural Identity',
+    routes: [
+      {
+        id: 'basi',
+        label: 'Fermentation → Basi',
+        process: 'Crushed & fermented (Pagbuburo)',
+        vessel: 'bar-basi',
+        result: 'Basi',
+        region: 'Ilocos',
+        note: 'Pressed sugarcane juice fermented in burnay jars becomes reddish-amber basi — central enough to Ilocano livelihoods to spark the 1807 Basi Revolt.',
+        cta: { label: 'Read the 1807 story in Room 03 →', href: '#history' },
+      },
+    ],
+  },
+  {
+    id: 'rice',
+    sprite: 'wk-rice',
+    name: 'Rice',
+    fil: 'Palay',
+    principle: 'Ritual & Reinterpretation',
+    routes: [
+      {
+        id: 'tapuy',
+        label: 'Starter & fermentation → Tapuy',
+        process: 'Fermentation with bubod (Pagbuburo)',
+        vessel: 'bar-tapuy',
+        result: 'Tapuy',
+        region: 'Cordillera and neighboring regions',
+        note: 'Cooked glutinous rice inoculated with traditional fermentation starter transforms a daily staple into ceremonial pale rice wine.',
+        cta: { label: 'Craft tapuy in Room 02 →', href: '#workshop' },
+      },
+    ],
+  },
+  {
+    id: 'coffee',
+    sprite: 'cf-jar-barako',
+    name: 'Coffee',
+    fil: 'Kape',
+    principle: 'Origin & Contemporary Expression',
+    routes: [
+      {
+        id: 'cups',
+        label: 'Roast, grind & pour → The cups we hold',
+        process: 'Roasting, grinding & pour-over',
+        vessel: 'cf-cup',
+        result: 'Philippine Coffee',
+        region: 'Batangas, Benguet, Sagada, Mt. Apo, Cavite, Iloilo',
+        note: 'Cultivated cherries across upland and lowland microclimates are roasted, ground, and poured — linking agricultural craft to contemporary café culture.',
+        cta: { label: 'Brew at the Coffee Bench →', href: '#coffee' },
+      },
+    ],
+  },
+];
 
 export function mount(host) {
   const P = T.p1, N = P.narrative;
@@ -36,10 +135,10 @@ export function mount(host) {
       <p class="r1-kick meta-k">Room 01 · ${esc(P.entrance[0])} ${esc(P.entrance[1])}</p>
       <h1 class="r1-title d">Tara, inom?</h1>
       <p class="r1-sub">${esc(P.subtitle)}</p>
-      <p class="r1-hint" aria-live="polite">Bring one glass to the other.</p>
+      <p class="r1-hint" aria-live="polite">Bring one glass to the other, or step inside.</p>
       <p class="r1-act">
-        <a class="btn solid r1-enter" href="#workshop">Pumasok · enter the workshop</a>
-        <button class="linkish" data-go=".r1-lede">or read first ↓</button>
+        <a class="btn solid r1-enter" href="#workshop">Pumasok · Enter the Workshop</a>
+        <button class="linkish" data-go=".r1-lede">Read overview ↓</button>
       </p>
     </div>
   </section>
@@ -72,28 +171,38 @@ export function mount(host) {
     </div>
   </section>
 
-  <section class="r1-more" aria-label="Before you enter">
+  <section class="r1-more" aria-label="Material transformation exhibit">
     <div class="r1-more-head">
-      <p class="meta-k">What materials become</p>
+      <p class="meta-k">Interactive Material Index</p>
       <h2 class="d">From harvest to vessel</h2>
+      <p class="r1-more-sub">Select a raw agricultural material to trace how technique turns everyday harvest into distinct cultural vessels.</p>
     </div>
-    <ol class="r1-becomes">${[
-      ['wk-sap', 'Coconut sap', ['bar-tuba', 'bar-lambanog'], 'tuba, lambanog'],
-      ['wk-cane', 'Sugarcane', ['bar-basi'], 'basi'],
-      ['wk-rice', 'Rice', ['bar-tapuy'], 'tapuy'],
-      ['cf-jar-barako', 'Coffee', ['cf-cup'], 'the cups we hold'],
-    ].map(([a, an, bs, bn]) => `<li><span class="from">${sprite(a)}<b>${an}</b></span><span class="to">${bs.map(b => sprite(b)).join('')}<b>${bn}</b></span></li>`).join('')}</ol>
-    <div class="r1-lenses-bar">
-      <button class="btn" data-cur="exhibition">About the exhibition</button>
-      <button class="btn" data-cur="curator">${esc(P.curator.h)}</button>
-      <button class="btn" data-cur="lens">${esc(P.lensTitle)}</button>
+
+    <div class="r1-tx">
+      <div class="r1-tx-tabs" role="tablist" aria-label="Agricultural materials">
+        ${MATERIALS.map((m, i) => `<button class="r1-tx-tab" role="tab" data-mat-idx="${i}" aria-selected="${i === 0}" aria-controls="r1-tx-panel">
+          <span class="r1-tx-ico">${sprite(m.sprite)}</span>
+          <span class="r1-tx-lbl"><b>${esc(m.name)}</b><small>${esc(m.fil)}</small></span>
+        </button>`).join('')}
+      </div>
+
+      <div class="r1-tx-stage" id="r1-tx-panel" role="tabpanel" aria-live="polite"></div>
+    </div>
+
+    <div class="r1-lenses-inline">
+      <span class="meta-k">Curatorial essays:</span>
+      <button class="linkish" data-cur="exhibition">About the exhibition</button>
+      <span class="sep" aria-hidden="true">·</span>
+      <button class="linkish" data-cur="curator">${esc(P.curator.h)}</button>
+      <span class="sep" aria-hidden="true">·</span>
+      <button class="linkish" data-cur="lens">${esc(P.lensTitle)}</button>
     </div>
   </section>
 
   <section class="r1-journey" aria-label="The five rooms">
     <div class="r1-j-h">
       <div><p class="meta-k">Exhibition Map</p><h2 class="d">Five rooms, one table</h2></div>
-      <p>Begin anywhere. The glass on the left comes back at the end.</p>
+      <p>Begin anywhere. The glass on the left returns at the end.</p>
     </div>
     <div class="r1-table"><img class="tbl" src="${extra('tb-hapag').file}" alt="" draggable="false">
       ${P.journey.map((j, i) => `<a class="r1-stop" style="--x:${10 + i * 15}%;--h:${[7.5, 10.5, 11, 8.5, 6.5][i]}vw" href="#${ROOM[i]}">${sprite(SHELF[i])}<span class="lbl"><span class="n num-tab">${esc(j.n)}</span>${esc(j.t)}</span></a>`).join('')}
@@ -105,12 +214,66 @@ export function mount(host) {
     <p>${esc(P.transition[0])} ${esc(P.transition[1])}</p>
     <p class="r1-pull d">${esc(P.transition[2])}</p>
     <a class="btn solid" href="#workshop">Tara, sa workshop →</a>
-  </section>`;
+  </section>
+  ${roomSeq({ next: { id: 'workshop', n: '02', t: 'Ang Sining ng Pagtitimpla' } })}`;
   host.append(pg);
+
+  // ---- Interactive Material Transformation controller ----
+  let matIdx = 0, routeIdx = 0;
+  const stagePanel = pg.querySelector('#r1-tx-panel');
+  const tabs = [...pg.querySelectorAll('.r1-tx-tab')];
+  function renderMaterial(animate = false) {
+    const m = MATERIALS[matIdx];
+    const r = m.routes[routeIdx] || m.routes[0];
+    tabs.forEach((t, i) => t.setAttribute('aria-selected', String(i === matIdx)));
+    stagePanel.innerHTML = `
+      <div class="r1-tx-visual ${animate ? 'morphing' : ''}">
+        <figure class="r1-tx-node from">
+          <div class="r1-tx-spr">${sprite(m.sprite)}</div>
+          <figcaption><span class="meta-k">Raw Harvest</span><b>${esc(m.name)}</b></figcaption>
+        </figure>
+        <div class="r1-tx-trace">
+          <span class="r1-tx-proc">${esc(r.process)}</span>
+          <span class="r1-tx-arrow" aria-hidden="true">→</span>
+          ${m.routes.length > 1 ? `<div class="r1-tx-forks" role="group" aria-label="Transformation paths for ${esc(m.name)}">
+            ${m.routes.map((rt, ri) => `<button type="button" class="r1-fork ${ri === routeIdx ? 'on' : ''}" data-fork="${ri}">${esc(rt.result)}</button>`).join('')}
+          </div>` : ''}
+        </div>
+        <figure class="r1-tx-node to">
+          <div class="r1-tx-spr">${sprite(r.vessel)}</div>
+          <figcaption><span class="meta-k">Resulting Vessel</span><b>${esc(r.result)}</b></figcaption>
+        </figure>
+      </div>
+      <div class="r1-tx-info">
+        <p class="meta-k">${esc(m.principle)} · ${esc(r.region)}</p>
+        <h3 class="d">${esc(m.name)} → ${esc(r.result)}</h3>
+        <p>${esc(r.note)}</p>
+        <div class="r1-tx-act">
+          <a class="btn solid" href="${esc(r.cta.href)}">${esc(r.cta.label)}</a>
+        </div>
+      </div>`;
+    stagePanel.querySelectorAll('[data-fork]').forEach(b => {
+      b.onclick = () => {
+        routeIdx = +b.dataset.fork;
+        sfx('tap');
+        renderMaterial(true);
+      };
+    });
+  }
+  tabs.forEach(t => {
+    t.onclick = () => {
+      matIdx = +t.dataset.matIdx;
+      routeIdx = 0;
+      sfx('tap');
+      renderMaterial(true);
+    };
+  });
+  renderMaterial(false);
 
   // ---- Opening doorway scale + subtle pointer parallax ----
   const open = pg.querySelector('.r1-open'), world = pg.querySelector('.r1-world');
   const bgImg = pg.querySelector('.r1-bg');
+  const ga = pg.querySelector('.r1-glass.a'), gb = pg.querySelector('.r1-glass.b'), hint = pg.querySelector('.r1-hint');
   let s = 1;
   const fit = () => {
     const vw = open.clientWidth, vh = open.clientHeight, narrow = vw / vh < 1.15;
@@ -137,7 +300,6 @@ export function mount(host) {
   open.addEventListener('pointermove', onMoveParallax);
 
   // ---- Two-glass toast ----
-  const ga = pg.querySelector('.r1-glass.a'), gb = pg.querySelector('.r1-glass.b'), hint = pg.querySelector('.r1-hint');
   let clinked = false;
   const clink = () => {
     unlock(); sfx('clink'); open.classList.remove('clinked'); void open.offsetWidth; open.classList.add('clinked');
@@ -167,7 +329,7 @@ export function mount(host) {
   const openNote = kind => {
     sfx('page');
     if (kind === 'curator') {
-      panel(`Curator’s Note · ${P.curator.h}`, `<div class="exh"><p class="principle">Room 01 · Curatorial Essay</p><h2>${esc(P.curator.h)}</h2>${paras(P.curator.p, 2)}<h3>${esc(N[5] ? 'The Shared Thread' : '')}</h3>${paras(N.slice(5, 7), 2)}</div>`, 'reader');
+      panel(`Curator’s Note · ${P.curator.h}`, `<div class="exh"><p class="principle">Room 01 · Curatorial Essay</p><h2>${esc(P.curator.h)}</h2>${paras(P.curator.p, 2)}<h3>The Shared Thread</h3>${paras(N.slice(5, 7), 2)}</div>`, 'reader');
     } else if (kind === 'lens') {
       panel(`Curator’s Note · ${P.lensTitle}`, `<div class="exh"><p class="principle">Theoretical Framework</p><h2>${esc(P.lensTitle)}</h2><h3>${esc(P.mingei.h)}</h3>${paras(P.mingei.p, 2)}<h3>${esc(P.special.h)}</h3>${paras(P.special.p, 2)}</div>`, 'reader');
     } else {
@@ -179,7 +341,7 @@ export function mount(host) {
 
   const io = new IntersectionObserver(es => es.forEach(x => {
     if (x.isIntersecting) { x.target.classList.add('seen'); io.unobserve(x.target); }
-  }), { threshold: 0.25 });
+  }), { threshold: 0.2 });
   if (still()) pg.querySelectorAll('.r1-hand').forEach(h => h.classList.add('seen'));
   else pg.querySelectorAll('.r1-hand').forEach(h => io.observe(h));
 

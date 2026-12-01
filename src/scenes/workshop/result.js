@@ -63,7 +63,7 @@ export function showResult(o) {
   const ov = el('div', { class: 'work', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Your composition' });
   ov.innerHTML = `<div class="work-in">
     <figure class="work-fig"><canvas width="900" height="1100" aria-label="Your finished composition in a ${esc(vName)}"></canvas></figure>
-    <div class="work-label">
+    <div class="work-label paper-surface">
       <p class="meta-k work-k">${o.apprentice ? (o.title === 'Mangganog' ? 'Recreated · documented contemporary composition' : 'Served at the bar · from Ang Aklat ng Timpla') : 'Bagong Likha · new work'}</p>
       <label class="work-t"><span class="sr">Title of your work</span><input value="${esc(o.title || (o.apprentice ? 'Mangganog' : 'Walang Pamagat'))}" maxlength="48" spellcheck="false"></label>
       <label class="work-a">by <input value="${esc(state.settings.artist || 'Bisita')}" maxlength="32" aria-label="Your name"></label>
@@ -109,15 +109,15 @@ export function showResult(o) {
 export async function labelCard(card, cv, { title, artist, line, words, obs, kicker = 'Tara, Inom? · Room 02 · Pagtitimpla' }) {
   const c = card.getContext('2d'), W = card.width;
   await document.fonts.ready;
-  c.fillStyle = '#FBF6EC'; c.fillRect(0, 0, W, card.height);
+  c.fillStyle = '#FCFAF6'; c.fillRect(0, 0, W, card.height);
   c.drawImage(cv, 0, 0, 900, 1100, 260, 40, 680, 831);
-  c.fillStyle = '#2A211A'; c.fillRect(100, 1000, W - 200, 1.5);
-  c.font = '600 20px "Plus Jakarta Sans", sans-serif'; c.fillStyle = '#8D492A'; c.fillText(kicker.toUpperCase(), 100, 1046);
-  c.font = 'italic 72px "Fraunces", Georgia, serif'; c.fillStyle = '#2A211A'; c.fillText(title || 'Walang Pamagat', 100, 1138);
+  c.fillStyle = '#302720'; c.fillRect(100, 1000, W - 200, 1.5);
+  c.font = '600 20px "Plus Jakarta Sans", sans-serif'; c.fillStyle = '#984D32'; c.fillText(kicker.toUpperCase(), 100, 1046);
+  c.font = 'italic 72px "Fraunces", Georgia, serif'; c.fillStyle = '#302720'; c.fillText(title || 'Walang Pamagat', 100, 1138);
   c.font = '500 28px "Plus Jakarta Sans", sans-serif'; c.fillText('by ' + (artist || 'Bisita'), 100, 1190);
-  c.font = '25px "Plus Jakarta Sans", sans-serif'; c.fillStyle = '#625345'; wrap(c, line, 100, 1248, W - 200, 34);
-  c.font = 'italic 32px "Fraunces", Georgia, serif'; c.fillStyle = '#8D492A'; c.fillText(words, 100, 1362);
-  c.font = '22px "Plus Jakarta Sans", sans-serif'; c.fillStyle = '#625345'; wrap(c, obs, 100, 1412, W - 200, 30);
+  c.font = '25px "Plus Jakarta Sans", sans-serif'; c.fillStyle = '#685B4F'; wrap(c, line, 100, 1248, W - 200, 34);
+  c.font = 'italic 32px "Fraunces", Georgia, serif'; c.fillStyle = '#984D32'; c.fillText(words, 100, 1362);
+  c.font = '22px "Plus Jakarta Sans", sans-serif'; c.fillStyle = '#685B4F'; wrap(c, obs, 100, 1412, W - 200, 30);
 }
 
 export function wrap(c, text, x, y, w, lh) {

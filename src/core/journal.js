@@ -61,7 +61,7 @@ async function body(forFile = false) {
 
 /** Open the journal in the side panel. */
 export async function openJournal() {
-  const p = panel('Your journal', '<p class="jn-wait">Opening your journal…</p>', 'reader wide jn-panel');
+  const p = panel('Your journal', '<p class="jn-wait">Opening your journal…</p>', 'reader wide jn-panel paper-surface');
   const html = await body();
   if (!p.querySelector('.jn-wait')) return;
   $('.pb', p).innerHTML = html + `<p class="jn-act"><button class="btn solid" data-print>Print</button><button class="btn" data-save>Save as a file</button><button class="linkish" data-wipe>Clear everything kept in this browser</button></p>`;
@@ -88,15 +88,15 @@ export async function printJournal() {
 /** Download one self-contained HTML file using Fraunces + Plus Jakarta Sans gallery typography. */
 export async function saveJournal() {
   const fonts = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..600&display=swap">`;
-  const css = `body{margin:0;background:#F3EADB;color:#2A211A;font:400 16px/1.6 "Plus Jakarta Sans",ui-sans-serif,system-ui,sans-serif}.jn{max-width:860px;margin:0 auto;padding:56px 32px}
-.jn-k{font:600 11.5px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8D492A;margin:0}.jn h2{font:400 52px/1 "Fraunces",Georgia,serif;margin:8px 0}.jn-d{color:#625345;font-style:italic;font-family:"Fraunces",Georgia,serif;font-size:18px}
-.jn h3{font:400 26px "Fraunces",Georgia,serif;border-top:1px solid rgba(42,33,26,.16);padding-top:18px;margin:36px 0 14px}.jn h3 span{color:#8D492A;font-size:17px;margin-left:6px;font-variant-numeric:tabular-nums}
-.jn-works{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}.jn-w{margin:0;break-inside:avoid}.jn-img{aspect-ratio:4/5;display:flex;align-items:flex-end;justify-content:center;background:#EFE3CF;border:1px solid rgba(42,33,26,.12)}
+  const css = `body{margin:0;background:#F8F5EE;color:#302720;font:400 16px/1.6 "Plus Jakarta Sans",ui-sans-serif,system-ui,sans-serif}.jn{max-width:860px;margin:0 auto;padding:56px 32px}
+.jn-k{font:600 11.5px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#984D32;margin:0}.jn h2{font:400 52px/1 "Fraunces",Georgia,serif;margin:8px 0}.jn-d{color:#685B4F;font-style:italic;font-family:"Fraunces",Georgia,serif;font-size:18px}
+.jn h3{font:400 26px "Fraunces",Georgia,serif;border-top:1px solid #D8CFC1;padding-top:18px;margin:36px 0 14px}.jn h3 span{color:#984D32;font-size:17px;margin-left:6px;font-variant-numeric:tabular-nums}
+.jn-works{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}.jn-w{margin:0;break-inside:avoid}.jn-img{aspect-ratio:4/5;display:flex;align-items:flex-end;justify-content:center;background:#E9DCC6;border:1px solid #D8CFC1}
 .jn-img img{max-width:100%;max-height:100%;object-fit:contain}.jn-w.k-memory .jn-img img,.jn-w.k-latte .jn-img img{width:100%;height:100%;object-fit:cover}.jn-img i{width:46%;aspect-ratio:1;border-radius:50%;margin:auto}
-.jn-w figcaption{display:flex;flex-direction:column;gap:3px;margin-top:10px}.jn-w b{font:400 21px "Fraunces",Georgia,serif}.jn-w span{font:400 12.5px/1.4 "Plus Jakarta Sans",sans-serif;color:#625345}.jn-w .meta{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8D492A}.jn-w .num{font-variant-numeric:tabular-nums}.jn-w .q{font:italic 15px "Fraunces",Georgia,serif;color:#2A211A}
+.jn-w figcaption{display:flex;flex-direction:column;gap:3px;margin-top:10px}.jn-w b{font:400 21px "Fraunces",Georgia,serif}.jn-w span{font:400 12.5px/1.4 "Plus Jakarta Sans",sans-serif;color:#685B4F}.jn-w .meta{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#984D32}.jn-w .num{font-variant-numeric:tabular-nums}.jn-w .q{font:italic 15px "Fraunces",Georgia,serif;color:#302720}
 .jn-cups{display:flex;flex-wrap:wrap;gap:20px}.jn-cups figure{margin:0;width:120px;font-size:12.5px}.jn-cups img,.jn-cups i{display:block;width:120px;height:120px;border-radius:50%;object-fit:cover;background:#5a3520;margin-bottom:6px}
-.jn-notes{display:grid;grid-template-columns:1fr 1fr;gap:18px}.jn-notes blockquote{margin:0;background:#FBF6EC;border:1px solid rgba(42,33,26,.14);padding:18px}.jn-notes p{margin:0 0 6px;font:italic 20px/1.3 "Fraunces",Georgia,serif}.jn-notes .b{font-size:15px;color:#625345}cite{font:600 11.5px "Plus Jakarta Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;font-style:normal;color:#8D492A}
-@media print{body{background:#fff}.jn-img{background:#f6f0e6}}`;
+.jn-notes{display:grid;grid-template-columns:1fr 1fr;gap:18px}.jn-notes blockquote{margin:0;background:#FCFAF6;border:1px solid #D8CFC1;padding:18px}.jn-notes p{margin:0 0 6px;font:italic 20px/1.3 "Fraunces",Georgia,serif}.jn-notes .b{font-size:15px;color:#685B4F}cite{font:600 11.5px "Plus Jakarta Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;font-style:normal;color:#984D32}
+@media print{body{background:#fff}.jn-img{background:#F8F5EE}}`;
   const html = `<!doctype html><html lang="fil"><head><meta charset="utf-8"><title>Tara, Inom? · My journal</title>${fonts}<style>${css}</style></head><body>${await body(true)}</body></html>`;
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' })); a.download = 'tara-inom-journal.html';
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); sfx('page');

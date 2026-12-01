@@ -1,0 +1,1667 @@
+# TARA, INOM? — Production-Level Website Refinement and Implementation
+
+## 1. Your Role and Primary Objective
+
+Act as a senior creative director, digital experience designer, UI/UX designer, interaction designer, and front-end engineer specializing in award-quality editorial websites, interactive cultural exhibitions, digital museums, and immersive web experiences.
+
+You are working on an existing website called **Tara, Inom?**, an interactive digital exhibition exploring Filipino beverage culture, craftsmanship, history, artistic reinterpretation, and personal memory.
+
+**Live website:** https://shaeee03.github.io/tara-inom/
+
+The existing repository contains the complete implementation, visual assets, written content, interaction mechanics, documentation, and five-room exhibition structure.
+
+The website already has a substantial functional and conceptual backbone. However, its current execution falls short of the visual sophistication, cohesion, usability, responsiveness, and interaction quality expected from a professionally designed website.
+
+Your task is to comprehensively refine and implement the website so that it becomes a polished, cohesive, immersive, production-ready digital exhibition suitable for public release.
+
+This is no longer a classroom prototype. Treat it as a publicly accessible cultural website commissioned by an independent creative studio or cultural institution.
+
+Do not merely produce recommendations, a design document, a wireframe, or a proposed implementation. **Implement the actual improvements directly in the existing repository, run the website, inspect the results using the browser, and iteratively correct the implementation.**
+
+---
+
+## 2. Working Philosophy
+
+The existing concept is strong. The primary problem is execution.
+
+Preserve approximately 80–90% of the existing conceptual and functional foundation while substantially improving its visual presentation, interaction design, information architecture, and technical implementation.
+
+Do not unnecessarily reinvent the project.
+
+### Preserve the following:
+
+- The five-room exhibition structure and overarching narrative.
+- Existing Filipino cultural subject matter.
+- Existing written research, source references, and factual information.
+- Existing Papakape photography and documented beverage descriptions.
+- Existing hand-painted illustrations and environmental assets.
+- The clinking-glasses opening interaction.
+- The interactive beverage-making workshop.
+- Guided and free-play workshop modes.
+- Historical exhibits, object hotspots, and comparisons.
+- Coffee preparation and latte art mechanics.
+- The Memory Studio and personalized artwork creation.
+- Visitor journal functionality.
+- Locally saved visitor creations and progress.
+- The final communal table.
+- Existing meaningful interactions and functional features.
+- GitHub Pages compatibility.
+
+You may restructure, recompose, refactor, or improve these elements where necessary. Do not remove meaningful features simply because improving them is difficult.
+
+### Avoid the following:
+
+- Starting from scratch without a compelling technical reason.
+- Replacing the existing project with a generic modern website template.
+- Introducing a new framework merely for convenience.
+- Turning the exhibition into a corporate landing page.
+- Turning the coffee gallery into an e-commerce catalogue.
+- Making everything look like a dashboard.
+- Generating unnecessary visual assets.
+- Introducing external assets that require additional sourcing, licensing, or manual work from me.
+- Adding nonfunctional buttons, placeholder interactions, incomplete features, or simulated functionality.
+- Removing content or functionality without identifying a clear reason.
+
+Work primarily with the assets and resources that already exist in the repository.
+
+---
+
+## 3. Initial Repository and Browser Audit
+
+Before implementing major changes, inspect the complete repository and understand its current architecture.
+
+Review, where present:
+
+- `README.md`
+- `DESIGN-SYSTEM.md`
+- Existing asset manifests
+- Changelogs and implementation notes
+- `index.html`
+- Global stylesheets and design tokens
+- Room-specific stylesheets
+- JavaScript scene modules
+- Navigation and routing
+- Asset loading
+- State management and local storage
+- Accessibility features
+- Canvas rendering
+- Animation and audio systems
+- Existing responsive breakpoints
+- All image and illustration assets
+
+Run the current website locally and inspect all five rooms using the browser.
+
+Examine the website at the following representative viewport sizes:
+
+- 1920 × 1080
+- 1440 × 900
+- 1366 × 768
+- 1280 × 800
+- 1024 × 768
+- 768 × 1024
+- 430 × 932
+- 390 × 844
+- 360 × 800
+
+Identify actual visual, functional, and responsive problems rather than making assumptions based solely on the code.
+
+Establish a short internal implementation plan, then proceed directly with implementation. Do not stop after the audit or planning phase.
+
+---
+
+# PART I — CREATIVE DIRECTION AND DESIGN SYSTEM
+
+## 4. Overall Creative Direction
+
+The desired aesthetic is:
+
+**Contemporary Filipino cultural exhibition × Independent editorial publication × Hand-painted interactive experience.**
+
+The website should feel like a carefully curated digital museum in which visitors can touch, investigate, create, and participate.
+
+It should have the visual maturity of a professional editorial website, the warmth of a Filipino gathering space, and the tactility of an illustrated interactive experience.
+
+The experience should be:
+
+- Warm
+- Human
+- Contemporary
+- Culturally grounded
+- Tactile
+- Intimate
+- Quietly expressive
+- Editorial
+- Immersive
+- Playful when appropriate
+- Visually sophisticated without being unnecessarily elaborate
+
+Avoid making Filipino culture look universally antique, rustic, nostalgic, or sepia-toned. The exhibition should present Filipino culture as something living, evolving, and continually reinterpreted.
+
+### Creative references
+
+Study the following references for specific qualities:
+
+- **SBS — The Boat:** Integration of illustration, environmental motion, sound, and storytelling.
+- **Google Arts & Culture Experiments:** Meaningful interaction with cultural and educational material.
+- **Rijksmuseum:** Museum-quality object presentation, collection organization, and editorial hierarchy.
+- **NOWNESS:** Photography, art direction, negative space, and cultural storytelling.
+- **Awwwards-quality independent cultural websites:** Creative interaction, deliberate visual hierarchy, and polished transitions.
+- **Bartender: The Right Mix:** Intuitive, playful, object-oriented beverage experimentation.
+
+These are references for design principles, not templates to reproduce.
+
+Do not copy their branding, assets, or layouts. Tara, Inom? must retain its own identity.
+
+---
+
+## 5. Establish Three Complementary Visual Modes
+
+Do not force every room and section to use the exact same visual treatment.
+
+Create three complementary modes that share the same underlying design system.
+
+### Mode A — Editorial
+
+For reading, introductions, historical narratives, essays, and photographic collections.
+
+Characteristics:
+
+- Restrained backgrounds
+- Strong editorial typography
+- Generous negative space
+- Carefully aligned photography
+- Deliberate reading widths
+- Clear visual hierarchy
+- Subtle section dividers
+- Museum-quality captions
+
+### Mode B — Immersive Painted Environments
+
+For the entrance, workshop, coffee-making interactions, creative studio, and final table.
+
+Characteristics:
+
+- Existing hand-painted environments
+- Tactile objects
+- Consistent perspective
+- Believable lighting
+- Subtle environmental movement
+- Meaningful object interaction
+- Minimal interface obstruction
+- Clear interactive affordances
+
+### Mode C — Museum Object Displays
+
+For cultural artifacts, historical comparisons, material transformations, and individual beverage exhibits.
+
+Characteristics:
+
+- Carefully composed object displays
+- Restrained gallery surfaces
+- Object labels
+- Contextual annotations
+- Interactive examination
+- Clear separation between the object and its explanation
+
+All three modes should share typography, colors, spacing, navigation, controls, and interaction conventions.
+
+---
+
+## 6. Replace the Universal Parchment Treatment
+
+One of the most significant problems is the excessive reliance on textured cream paper.
+
+The current paper treatment makes otherwise distinct sections feel repetitive and visually flat. It also risks presenting every aspect of Filipino culture as historical or nostalgic.
+
+Review the global body background and any globally applied `paper.jpg` or equivalent texture.
+
+Remove the universal parchment treatment.
+
+Use a restrained material-based color system:
+
+| Token | Suggested color | Application |
+|---|---|---|
+| Gallery ivory | #F8F5EE | Primary editorial background |
+| Warm white | #FCFAF6 | Photography and reading surfaces |
+| Natural linen | #E9DCC6 | Secondary sections |
+| Coffee ink | #302720 | Primary text and dark surfaces |
+| Burnay clay | #984D32 | Primary accent |
+| Botanical green | #344F3C | Environmental and secondary accents |
+| Harvest gold | #D4A45B | Carefully selected highlights |
+| Muted ink | #706357 | Secondary text |
+| Hairline border | #D8CFC1 | Dividers and subtle boundaries |
+
+These colors are a starting point. Adjust them in the actual implementation where necessary to achieve accessibility, contrast, and visual cohesion.
+
+Use paper texture only where it has a meaningful physical association:
+
+- Recipe books
+- Visitor journals
+- Handwritten notes
+- Artwork surfaces
+- Historical documents
+- Selected exhibition labels
+
+Do not cover every screen in paper texture.
+
+Use natural transitions between different room environments instead of creating a visually repetitive continuous background.
+
+Avoid generic gradients, excessive glassmorphism, neon effects, large rounded cards, and unnecessary shadows.
+
+---
+
+## 7. Typography System
+
+Typography requires a comprehensive refinement.
+
+The current implementation appears to use Fraunces and Plus Jakarta Sans, while existing design documentation may specify Instrument Serif and Geist.
+
+Inspect the actual fonts and resolve this inconsistency.
+
+Choose one authoritative typography pairing for the entire website. My preference is to retain Fraunces and Plus Jakarta Sans if they can be refined into a cohesive editorial system.
+
+Do not introduce additional font families unless absolutely necessary.
+
+### Typography roles
+
+**Display serif**
+
+Use for exhibition titles, room entrances, important section headings, and selected artistic statements.
+
+**Sans-serif**
+
+Use for body copy, instructions, navigation, interface controls, metadata, and explanatory text.
+
+**Editorial serif**
+
+Use the same serif family at smaller, more restrained sizes for artwork titles and beverage names.
+
+### Suggested typography scale
+
+| Role | Desktop | Mobile |
+|---|---|---|
+| Exhibition hero | 80–112px | 48–60px |
+| Room title | 56–72px | 38–48px |
+| Section heading | 36–48px | 28–36px |
+| Subsection heading | 28–36px | 24–28px |
+| Object or beverage title | 24–28px | 22–24px |
+| Lead paragraph | 19–22px | 18–20px |
+| Body | 16–18px | 16px |
+| Interface text | 13–15px | 14–16px |
+| Metadata | 12–13px | 12–13px |
+
+Implement fluid typography using appropriate `clamp()` values, but do not rely exclusively on viewport-relative sizing.
+
+Typography inside narrow columns must respond to the available container width.
+
+Use container queries where appropriate.
+
+### Mandatory typography refinements
+
+- Prevent headings from overflowing into adjacent columns.
+- Prevent awkward line breaks in Filipino headings.
+- Do not arbitrarily split Filipino words.
+- Establish intentional heading line heights.
+- Improve kerning and tracking.
+- Keep paragraph widths approximately 55–75 characters where practical.
+- Use body line heights around 1.55–1.7.
+- Avoid excessive uppercase labels.
+- Avoid oversized headings in minor sections.
+- Keep metadata visually subordinate.
+- Use typographic contrast rather than decorative elements to communicate hierarchy.
+- Inspect headings at every representative viewport size.
+
+Specifically correct the overflowing **Mga Lasang Kinalakihan** heading. Do not merely hide the overflow or reduce the font size until the problem disappears. Recompose the section appropriately.
+
+---
+
+## 8. Layout, Grid, and Spacing
+
+Establish a consistent responsive layout system.
+
+Use a coherent spacing scale such as:
+
+4, 8, 12, 16, 24, 32, 48, 64, 80, 96, and 128 pixels.
+
+Use CSS custom properties for spacing, typography, colors, borders, and motion.
+
+Where appropriate, establish:
+
+- A 12-column desktop editorial grid.
+- An 8-column tablet grid.
+- A 4-column mobile grid.
+- Consistent outer gutters.
+- A controlled maximum content width.
+- Full-bleed exceptions for immersive painted environments.
+- Comfortable reading widths.
+- Clearly defined relationships between headings, illustrations, photography, and controls.
+
+Avoid excessive horizontal padding at smaller desktop resolutions.
+
+Avoid large empty areas that serve no compositional purpose.
+
+Do not use identical section layouts simply because they are easier to implement. Different types of content require different compositions.
+
+Use alignment, typography, visual weight, negative space, and rhythm to create a professional appearance.
+
+---
+
+# PART II — GLOBAL EXPERIENCE AND COMPONENTS
+
+## 9. Navigation and Exhibition Architecture
+
+Redesign the global navigation so that visitors can understand the exhibition structure without prior knowledge.
+
+The current use of room numbers without sufficiently visible room names makes navigation unnecessarily ambiguous.
+
+On desktop, display concise room names alongside their numbers:
+
+01 — Entrance  
+02 — Workshop  
+03 — Histories  
+04 — Coffee House  
+05 — The Table
+
+The active room should be identifiable through a restrained underline, stronger text treatment, or another consistent visual indicator.
+
+Include:
+
+- A recognizable Tara, Inom? wordmark.
+- Clear room navigation.
+- Sound control.
+- Visitor journal access.
+- Reading or accessibility mode, where already supported.
+- A mobile navigation experience.
+- Appropriate navigation between subsections within rooms.
+
+Do not create multiple competing sticky headers.
+
+On mobile, use a compact masthead with a room selector or exhibition menu.
+
+Ensure:
+
+- Direct links to individual rooms work.
+- Browser back and forward navigation work.
+- Refreshing a room does not unexpectedly return the visitor to the entrance.
+- Navigating to a room updates its active navigation state.
+- The visitor's focus is appropriately managed after navigation.
+- Skip links do not conflict with hash-based room routing.
+- Previously saved progress remains intact.
+
+Add meaningful previous-room and next-room transitions.
+
+Visitors should be able to explore sequentially or independently.
+
+---
+
+## 10. Shared Component System
+
+Create consistent component styles for:
+
+- Primary actions
+- Secondary actions
+- Text links
+- Icon buttons
+- Object labels
+- Museum captions
+- Collection labels
+- Interactive hotspots
+- Tooltips
+- Dialogs
+- Drawers
+- Source annotations
+- Recipe pages
+- Progress indicators
+- Tabs
+- Selection controls
+- Feedback messages
+- Artwork controls
+- Journal entries
+
+Primary actions should be unmistakable.
+
+Secondary actions should not compete with them.
+
+Avoid surrounding every piece of content with a bordered rectangle. Avoid making every element resemble a generic UI card.
+
+Use borders, shadows, and corner radii intentionally.
+
+Interactive painted objects should look and behave differently from ordinary editorial illustrations.
+
+Provide visible hover, focus, active, selected, disabled, loading, and completed states where applicable.
+
+Do not use hover as the only indication that an element is interactive.
+
+---
+
+# PART III — ROOM-BY-ROOM IMPLEMENTATION
+
+## 11. Room 01 — The Entrance
+
+### Objective
+
+Make the entrance immediately memorable, understandable, and inviting.
+
+Retain the opening clinking-glasses interaction. It should become a recognizable signature of the website.
+
+### Opening experience
+
+Create a cinematic but restrained opening composition using the existing painted assets.
+
+The exhibition title, short introduction, and primary action should be clearly visible without overwhelming the illustration.
+
+Within the first screen, visitors should understand:
+
+- What Tara, Inom? is.
+- That the exhibition concerns Filipino beverage culture.
+- That they can explore, interact, create, and discover.
+- How to enter or begin.
+
+Use one clear primary action and one secondary action.
+
+Do not require visitors to complete the clinking-glasses interaction before they can access the exhibition. Preserve it as an invitation rather than an obstacle.
+
+Improve glass movement, collision feedback, sound, and animation where possible.
+
+Use subtle environmental movement, such as light movement or gentle atmospheric changes, only where it complements the existing artwork.
+
+### From Harvest to Vessel
+
+Comprehensively redesign the existing section.
+
+The current layout resembles a static infographic, with inconsistent object scales, awkward arrows, uneven spacing, and secondary buttons competing with the primary content.
+
+Transform this section into an interactive material transformation exhibit.
+
+Use existing illustrations for:
+
+- Coconut sap
+- Sugarcane
+- Rice
+- Coffee
+- Tuba
+- Lambanog
+- Basi
+- Tapuy
+- Coffee vessels
+
+Allow visitors to select a material.
+
+Selecting it should:
+
+1. Visually emphasize the selected material.
+2. Reveal or animate the corresponding transformation.
+3. Present a concise explanation of the documented process.
+4. Reveal the resulting beverage or beverages.
+5. Offer a contextual link to the relevant workshop or historical exhibit.
+
+For coconut sap, clearly distinguish fermentation into tuba from the additional distillation involved in producing lambanog.
+
+Preserve factual accuracy and existing research.
+
+The visual layout should feel like a museum installation rather than a generic accordion or tab component.
+
+Normalize the apparent visual scale of the illustrations while respecting their natural proportions.
+
+The existing About the Exhibition, Why Beverages?, and Looking at the Ordinary Differently content should remain accessible, but it should have a more subordinate editorial presentation.
+
+### Exhibition directory
+
+Refine the five-room navigation into a miniature exhibition directory or illustrated map of experiences.
+
+Use the existing painted objects as meaningful visual entrances.
+
+Each room entry should communicate what the visitor can discover or do.
+
+---
+
+## 12. Room 02 — The Workshop
+
+### Objective
+
+Make the workshop feel like an actual interactive workbench rather than a collection of images and controls.
+
+Preserve its existing guided and free-play modes, beverage recipes, ingredients, tools, and functional mechanics.
+
+The workshop should draw inspiration from the intuitive object interaction of Bartender: The Right Mix, while retaining the exhibition's own hand-painted Filipino visual identity.
+
+### Physical composition
+
+The workbench should be the dominant interface.
+
+Review:
+
+- Bottle positioning
+- Object proportions
+- Shelf alignment
+- Workbench perspective
+- Contact shadows
+- Pouring destinations
+- Active vessels
+- Ingredient labels
+- Control placement
+- Recipe instructions
+
+Objects should appear grounded in the painted environment.
+
+Avoid the appearance of unrelated transparent PNGs floating above a background.
+
+### Object interactions
+
+Where appropriate, implement or refine:
+
+- Subtle object lift when hovered or focused.
+- Clear selection feedback.
+- Grab and grabbing cursors.
+- Dragging with believable positioning.
+- Touch-friendly selection.
+- Tap-to-select alternatives to dragging.
+- Visual highlighting of valid destinations.
+- Contextual tooltips.
+- Pouring animation.
+- Visible liquid accumulation.
+- Responsive mixing effects.
+- Appropriate clinking and pouring sounds.
+- Undo and reset operations.
+- Serving feedback.
+
+Use the existing assets and mechanics as the foundation.
+
+Where technically feasible, the source container should respond when liquid is poured, and the destination vessel should visibly reflect the added ingredient.
+
+Avoid physically implausible liquid movement.
+
+Do not implement excessive game-like particle effects that clash with the artwork.
+
+### Guided mode
+
+Make guided mode a short, intuitive sequence of meaningful actions.
+
+Instructions should appear at the moment they are relevant.
+
+Visually emphasize the currently required object or action without obscuring the rest of the environment.
+
+Allow visitors to learn through doing rather than reading an extensive instruction manual.
+
+### Free-play mode
+
+Make the distinction between guided mode and free play clear.
+
+Free play should encourage exploration and experimentation using existing documented mechanics.
+
+Provide feedback that helps visitors understand what they have created.
+
+Do not present fictional combinations as documented traditional Filipino recipes.
+
+Clearly distinguish authentic beverages, experimental creations, and historical interpretation.
+
+### Recipe book
+
+Refine the existing recipe book into a tactile, well-designed companion to the workshop.
+
+Completed discoveries should be added with satisfying but restrained feedback.
+
+Do not interrupt the visitor's workflow with unnecessary large popups.
+
+---
+
+## 13. Room 03 — Histories
+
+### Objective
+
+Make history something that visitors actively investigate rather than passively read.
+
+This room should have a more restrained, contemporary museum aesthetic.
+
+Preserve the existing historical content, references, chapters, comparison interactions, artifacts, and object hotspots.
+
+### Historical presentation
+
+Use a combination of:
+
+- Editorial chapter introductions.
+- Large object presentations.
+- Contextual labels.
+- Expandable annotations.
+- Interactive object examination.
+- Before-and-after or historical comparisons.
+- Chronological navigation where appropriate.
+- Meaningful source references.
+
+Do not convert every historical paragraph into a card.
+
+Allow some sections to be quiet and text-driven.
+
+### Artifact examination
+
+Present existing cultural artifacts as objects worthy of examination.
+
+Where hotspots already exist, improve:
+
+- Their positioning.
+- Their visual discoverability.
+- Their keyboard accessibility.
+- The clarity of associated explanations.
+- Their behavior on touchscreens.
+- Their relationship to the actual illustrated object.
+
+Selecting a hotspot should reveal relevant information about the material, craftsmanship, cultural use, or historical significance.
+
+Do not fabricate historical information to fill visual gaps.
+
+Clearly distinguish:
+
+- Documented historical facts.
+- Curatorial interpretation.
+- Illustrative reconstruction.
+
+### Source presentation
+
+Keep citations accessible and close to the claims they support.
+
+Use unobtrusive source markers or expandable source details rather than presenting dense academic citations throughout the reading experience.
+
+Preserve the full source list.
+
+Do not remove existing references during the redesign.
+
+---
+
+## 14. Room 04 — The Coffee House
+
+### Objective
+
+Unify coffee preparation, the Papakape collection, and the Memory Studio into one continuous artistic argument.
+
+The narrative progression is:
+
+**Craftsmanship → Reinterpretation → Personal Expression**
+
+Visitors first experience how beverages are made, then discover how contemporary Filipino creators reinterpret familiar cultural experiences, and finally produce an artistic expression of their own.
+
+These three experiences should not feel like unrelated projects placed inside the same room.
+
+### Coffee preparation
+
+Preserve the existing coffee-making and latte art mechanics.
+
+Refine the painted environment, tool interactions, object shadows, liquid feedback, instructions, and transitions.
+
+Use subtle steam animation, realistic tool movement, and context-appropriate sounds.
+
+Ensure every interaction works with both mouse and touch.
+
+The visitor should understand what to do through clear affordances and contextual instructions.
+
+Upon completion, provide a meaningful transition to the Papakape exhibition.
+
+### Papakape collection
+
+This section requires a substantial editorial redesign.
+
+The existing photography is one of the website's strongest visual resources. Treat it as an artistic collection rather than a café menu.
+
+#### Fix existing composition problems
+
+- The Mga Lasang Kinalakihan heading currently overlaps the adjacent photography.
+- Collection headings occupy disproportionate space.
+- Photography and text are not consistently aligned.
+- Image sizes and aspect ratios do not establish a deliberate visual rhythm.
+- The layout does not clearly communicate which elements can be interacted with.
+- The section lacks the hierarchy expected from a professional editorial gallery.
+
+Review `styles/coffee.css` and its associated templates.
+
+In particular, inspect `.pk-col`, `.pk-col-h h2`, and any viewport-based heading size tokens.
+
+Do not resolve these issues through clipping or arbitrary font-size reductions.
+
+Recompose the collection.
+
+#### Recommended gallery structure
+
+Use a collection header above the photographic grid where appropriate.
+
+The header may contain:
+
+- Collection number.
+- Filipino collection title.
+- Concise curatorial introduction.
+- A restrained divider.
+- Collection navigation, if helpful.
+
+Use photography-led compositions.
+
+On desktop, use a three-column photographic grid where appropriate.
+
+On tablet, use two columns.
+
+On mobile, use a single-column or carefully designed two-column layout depending on available width and image legibility.
+
+Use consistent photographic dimensions within each collection.
+
+Preserve the integrity of the photographs. Do not crop away important beverage details.
+
+Avoid large borders, rounded product cards, and generic shopping interfaces.
+
+#### Individual beverage exhibits
+
+When a visitor selects a beverage, present a carefully designed editorial exhibit.
+
+Where supported by the original content, include:
+
+- Original photograph.
+- Beverage name.
+- Collection information.
+- The original Filipino food, ritual, or memory that inspired it.
+- How the inspiration was reinterpreted.
+- The resulting beverage or artistic creation.
+- Relevant source attribution.
+- Previous and next exhibit navigation.
+- An optional journal action if consistent with the existing system.
+
+The visitor should understand why the beverage is an example of contemporary Filipino artistic reinterpretation.
+
+Use the original Papakape descriptions and research. Do not invent ingredients, creative intentions, or cultural claims.
+
+Do not replace existing photographs with generated lookalikes or externally sourced images.
+
+Retain credit information and flag any unresolved public-use permissions.
+
+### Memory Studio — Comprehensive Redesign
+
+The current Memory Studio resembles a long questionnaire with a canvas placed beside it.
+
+This is not the intended final experience.
+
+Transform it into a genuine interactive creative workspace.
+
+The visitor should feel that they are composing an artwork, not completing a form.
+
+#### Desktop workspace
+
+Create a deliberate two-part workspace:
+
+**Artwork area**
+
+- Large, permanently visible artwork canvas.
+- Painted environment.
+- Clear artwork boundaries.
+- Composition controls where appropriate.
+- Undo and redo.
+- Reset with confirmation where necessary.
+- Immediate preview updates.
+
+**Creative tools**
+
+- Compact, contextual tool interface.
+- Clearly identified stages.
+- Only the tools relevant to the current creative decision.
+- Accessible selection controls.
+- Visual swatches and object previews.
+- Back and continue controls.
+- Ability to revisit previous decisions without losing work.
+
+Do not render all steps as a single extremely long questionnaire.
+
+Use a progressive workflow.
+
+Suggested stages:
+
+1. Memory
+2. Atmosphere and palette
+3. Vessel and beverage
+4. Details and personal marks
+5. Title, reflection, and completion
+
+Adapt these stages to the existing feature set. Preserve existing meaningful customization options.
+
+Allow visitors to move between stages freely.
+
+#### Artwork quality
+
+The existing studio appears to combine hand-painted vessels with flat programmatically rendered backgrounds, flat brown tables, simple geometric suns, and artificial elliptical shadows.
+
+This creates a visible inconsistency.
+
+Review the rendering implementation in `studio.js` and related files.
+
+Replace or refine the inconsistent elements using available painted assets, compositing, masking, textured surfaces, and appropriate rendering techniques.
+
+The entire artwork should feel as though it belongs to one painted world.
+
+Specifically improve:
+
+- Surface textures.
+- Table materials.
+- Lighting direction.
+- Contact shadows.
+- Vessel positioning.
+- Liquid appearance.
+- Layer blending.
+- Relative object scale.
+- Environmental composition.
+- Foreground and background relationships.
+- Personal marks and decorative elements.
+
+Use existing painted assets whenever possible.
+
+Do not create a collection of simplistic geometric illustrations merely to replace the existing artwork.
+
+If a required painted asset is missing, first determine whether the effect can be achieved through existing imagery, cropping, compositing, masks, filters, or procedural rendering.
+
+Do not require additional asset generation from me.
+
+#### Memory-based atmospheric changes
+
+Selecting a memory should meaningfully change the artwork environment.
+
+For example:
+
+- Sa Probinsya: warm afternoon light, natural tones, and quiet surroundings.
+- Tag-ulan: cooler light, subtle rainfall, and a more subdued atmosphere.
+- Pasko: warm illumination and restrained festive details.
+
+These changes should be artistic and subtle, not generic background filters.
+
+Reuse existing memory scenes, assets, and documented options wherever possible.
+
+Environmental animation should complement the scene without distracting from the creative task.
+
+#### Creative interactions
+
+Improve existing interactions involving:
+
+- Vessel selection.
+- Color selection.
+- Beverage composition.
+- Artwork marks.
+- Dragging and repositioning.
+- Layer manipulation where already supported.
+- Undo and redo.
+- Artwork naming.
+- Artwork completion.
+- Saving to the journal.
+- Image export.
+
+Visitors should be able to understand and manipulate the artwork directly.
+
+Provide keyboard and touch alternatives.
+
+#### Completion experience
+
+At the end, present the completed artwork as a meaningful artistic object.
+
+Where appropriate, include:
+
+- Artwork title.
+- Visitor's chosen name or signature, if voluntarily provided.
+- Date.
+- Short artist statement or reflection.
+- A small, restrained Tara, Inom? exhibition mark.
+- Save to journal.
+- Download artwork.
+- Return to the studio.
+- Continue to the final table.
+
+The exported artwork must accurately match the visitor's actual creation.
+
+Do not advertise export options that are not implemented.
+
+Do not introduce public accounts, databases, or server-side uploads unnecessarily.
+
+---
+
+## 15. Room 05 — The Table
+
+### Objective
+
+Create a personal and emotionally satisfying conclusion to the exhibition.
+
+This room should bring together the things the visitor has actually made, discovered, and chosen.
+
+The existing local persistence and personalized table are valuable features. Make them central to the final experience.
+
+### Personalized table
+
+Use the visitor's saved state to populate the table with applicable objects:
+
+- Workshop creations.
+- Discovered beverages.
+- Coffee creations.
+- Memory Studio artwork.
+- Journal entries.
+- Other existing meaningful collected objects.
+
+Present these objects within the painted environment.
+
+Where possible, use subtle staggered appearances or another restrained reveal.
+
+Each object should be examinable.
+
+Selecting an object can reveal its name, description, creation history, or associated reflection.
+
+Do not populate the table with fictional visitor accomplishments.
+
+### Incomplete visits
+
+Visitors who have skipped earlier rooms should still be welcomed.
+
+Do not make the final room inaccessible because they have not completed every activity.
+
+Offer contextual invitations to revisit earlier experiences.
+
+Avoid presenting the exhibition as a compulsory checklist or achievement system.
+
+### Personal exhibition catalogue
+
+Refine the visitor journal into a personal exhibition catalogue.
+
+Use an editorial, tactile design.
+
+Allow visitors to review what they actually experienced and export existing supported creations.
+
+Clearly explain that locally saved data remains in the current browser unless exported.
+
+### Narrative closure
+
+Return to the visual language of the opening toast.
+
+If appropriate, reintroduce the opening glasses or a related existing painted object.
+
+The visitor began with an invitation to drink and ends at a table containing experiences and memories of their own.
+
+Create an emotionally coherent ending without excessive sentimental writing.
+
+---
+
+# PART IV — INTERACTION AND MOTION DESIGN
+
+## 16. Motion as a Meaningful Design Language
+
+The website should be highly interactive and alive.
+
+However, animation should communicate atmosphere, physical behavior, causality, discovery, or feedback.
+
+Do not add movement simply because movement is technically possible.
+
+Establish a shared motion system:
+
+| Motion category | Approximate duration |
+|---|---|
+| Hover and focus feedback | 150–250ms |
+| Selection feedback | 200–350ms |
+| Small interface transitions | 200–300ms |
+| Room transitions | 250–450ms |
+| Completion reveals | 500–800ms |
+| Physical transformations | Determined by the interaction |
+| Ambient movement | Slow and continuous |
+
+Use consistent easing functions.
+
+### Environmental motion
+
+Where appropriate, implement:
+
+- Rising coffee steam.
+- Subtle rainfall.
+- Gentle changes in light.
+- Slow-moving sunlight or shadows.
+- Carefully restrained environmental movement.
+- Small atmospheric details that complement the painted environments.
+
+Only implement environmental movement that fits the scene.
+
+### Object motion
+
+Interactive objects should respond to visitors through:
+
+- Slight lifting.
+- Believable movement.
+- Appropriate shadow changes.
+- Rotation during pouring.
+- Physical contact feedback.
+- Movement toward valid destinations.
+- Clear selected and unselected states.
+
+### Transformation motion
+
+Where appropriate, show:
+
+- Ingredients entering vessels.
+- Liquids changing levels.
+- Mixing.
+- Coffee extraction.
+- Latte art formation.
+- Material transformations.
+- Artwork composition.
+- Objects being added to the final table.
+
+The result of a visitor's action should be visible and understandable.
+
+### Prohibited animation patterns
+
+Avoid:
+
+- Every paragraph fading in on scroll.
+- Constantly floating cards.
+- Excessive parallax.
+- Generic animated blobs.
+- Unnecessary cursor-following effects.
+- Large particle systems.
+- Excessive bouncing.
+- Decorative spinning elements.
+- Animations that repeatedly interrupt reading.
+- Scroll hijacking.
+- Long blocking transitions.
+- Motion that exists solely to make the website appear impressive.
+
+Respect `prefers-reduced-motion`.
+
+Ensure essential interactions remain understandable when animations are disabled.
+
+Pause unnecessary animations when scenes are off-screen or inactive.
+
+Do not allow animation to materially degrade responsiveness.
+
+---
+
+# PART V — RESPONSIVE DESIGN AND ACCESSIBILITY
+
+## 17. Design Mobile Experiences Intentionally
+
+The website must be genuinely usable on mobile devices.
+
+Do not simply shrink desktop layouts.
+
+The immersive workshop's large coordinate-based environment may work on desktop but become unusably small on mobile.
+
+Create dedicated responsive compositions for interaction-heavy sections.
+
+### Mobile workshop
+
+Where appropriate:
+
+- Reframe the workspace around the active vessel.
+- Show a close-up of the relevant part of the environment.
+- Move ingredients into a horizontal or expandable tray.
+- Use contextual bottom sheets.
+- Present concise instructions.
+- Support tap-based interactions as alternatives to dragging.
+- Keep important tools within comfortable reach.
+
+### Mobile Memory Studio
+
+- Keep the artwork prominent.
+- Place creative controls beneath it or inside a well-designed bottom sheet.
+- Preserve immediate feedback.
+- Ensure the visitor can access the artwork while modifying it.
+- Avoid requiring excessive scrolling between the canvas and its controls.
+
+### Mobile editorial sections
+
+- Maintain comfortable text sizes.
+- Use deliberate reading widths.
+- Preserve photography quality.
+- Avoid awkwardly cropped headings.
+- Avoid excessive section spacing.
+- Prevent horizontal overflow.
+
+### Responsive acceptance criteria
+
+Across all representative viewport sizes:
+
+- No unintended horizontal scrolling.
+- No overlapping headings.
+- No inaccessible controls.
+- No clipped buttons or dialogs.
+- No text extending outside intended boundaries.
+- No interaction objects that become too small to use.
+- No sticky headers obscuring content.
+- No accidental viewport-sized gaps.
+- No layout shifts caused by incorrectly sized images.
+
+Test both portrait and landscape orientations where relevant.
+
+---
+
+## 18. Accessibility
+
+Aim for WCAG 2.2 AA accessibility wherever reasonably applicable.
+
+Do not treat accessibility as a final cosmetic adjustment.
+
+Implement or preserve:
+
+- Semantic HTML.
+- Appropriate heading hierarchy.
+- Meaningful accessible names.
+- Descriptive alt text for informative imagery.
+- Appropriate treatment of decorative imagery.
+- Visible keyboard focus.
+- Sufficient color contrast.
+- Keyboard navigation.
+- Non-drag interaction alternatives.
+- Accessible dialogs and drawers.
+- Focus management.
+- Escape-key dismissal where appropriate.
+- Reduced-motion preferences.
+- Accessible tooltips and source annotations.
+- Meaningful status announcements for interactive operations.
+- Touch-friendly controls.
+- Clear instructions that do not rely exclusively on color.
+
+Aim for comfortable touch targets of approximately 44 × 44 CSS pixels for important controls.
+
+Canvas-based and visual interactions should have equivalent accessible controls where practical.
+
+Sound must not be necessary to understand the experience.
+
+Prefer explicit visitor activation of audio rather than unexpected playback.
+
+Preserve the existing Reading mode if available, and ensure it remains functional after the redesign.
+
+---
+
+# PART VI — CONTENT AND EDITORIAL REFINEMENT
+
+## 19. Writing and Content Quality
+
+Preserve the substance of the existing research.
+
+Do not rewrite the entire exhibition into generic marketing copy.
+
+The current writing sometimes relies too heavily on abstract, poetic descriptions.
+
+Use a more deliberate balance of:
+
+- Concrete cultural explanation.
+- Sensory detail.
+- Historical information.
+- Artistic interpretation.
+- Concise interaction instructions.
+- Occasional reflective writing.
+
+Not every paragraph needs to be profound or sentimental.
+
+Avoid repetitive constructions involving memory, quiet moments, familiarity, transformation, and ordinary experiences when they do not add new meaning.
+
+For example:
+
+Instead of using only:
+
+“An ordinary morning, remembered differently.”
+
+Provide concrete context where supported:
+
+“Inspired by the morning ritual of buying taho, Tahoat brings a familiar childhood experience into the coffee house.”
+
+Preserve the original creative intent while making descriptions more informative and individualized.
+
+Do not invent factual details.
+
+Maintain consistent naming conventions for:
+
+- Filipino beverages.
+- Room titles.
+- Cultural objects.
+- Papakape creations.
+- Navigation labels.
+- Interactive controls.
+
+Use Filipino and English deliberately and consistently.
+
+Do not introduce unnecessary translations or remove meaningful Filipino terminology.
+
+Do not silently alter research claims or citations.
+
+---
+
+# PART VII — ENGINEERING AND PRODUCTION QUALITY
+
+## 20. Technical Architecture
+
+Retain the existing modular architecture wherever practical.
+
+Refactor duplicated or inconsistent implementation where necessary.
+
+Review the relevant files, including their actual equivalents if names differ:
+
+- `styles/tokens.css`
+- `styles/base.css`
+- `styles/rooms.css`
+- `styles/coffee.css`
+- `styles/workshop.css`
+- `src/main.js`
+- `src/core/dom.js`
+- `src/core/assets.js`
+- `src/scenes/coffee/studio.js`
+- `src/content.js`
+- `index.html`
+
+Centralize:
+
+- Color tokens.
+- Typography tokens.
+- Spacing tokens.
+- Motion tokens.
+- Shared component styles.
+- Responsive conventions.
+
+Remove obsolete styles and conflicting rules after verifying that they are no longer required.
+
+Avoid introducing extensive CSS overrides that conceal underlying structural problems.
+
+Avoid unnecessary `!important` declarations.
+
+Maintain understandable, maintainable code.
+
+Preserve GitHub Pages deployment compatibility, relative asset paths, and existing routing behavior.
+
+Do not introduce a backend unless a required feature genuinely cannot be implemented otherwise.
+
+---
+
+## 21. Asset Management
+
+Work with the existing repository assets.
+
+Before requesting or generating any new visual material, inspect the full asset inventory.
+
+Reuse, recompose, crop, mask, or layer existing assets wherever possible.
+
+Do not introduce:
+
+- Stock photographs.
+- Random externally hosted images.
+- Placeholder artwork.
+- Unlicensed illustrations.
+- Unnecessary icon libraries.
+- New assets that require manual sourcing.
+- Generated photography replacing authentic Papakape photographs.
+
+Optimize existing images where appropriate.
+
+Consider WebP or AVIF for suitable photographs and backgrounds.
+
+Preserve transparency and visual quality for painted object assets.
+
+Do not aggressively compress the hand-painted textures until they become visibly degraded.
+
+Use consistent asset naming and loading behavior.
+
+Remove unused assets only after verifying that they are not referenced dynamically.
+
+---
+
+## 22. Performance
+
+The website must feel responsive even on ordinary mobile connections.
+
+Inspect and improve:
+
+- Initial page loading.
+- Image sizes.
+- Responsive image delivery.
+- Lazy loading.
+- Critical asset prioritization.
+- Font loading.
+- Room-specific asset preloading.
+- Animation performance.
+- Canvas rendering.
+- Event listener cleanup.
+- Memory usage.
+- Layout shifts.
+- Browser console errors.
+
+Avoid loading every room's assets at initial startup.
+
+Prioritize the entrance and immediately relevant interaction assets.
+
+Preload future room assets intelligently without overwhelming the connection.
+
+Use `requestAnimationFrame` where appropriate.
+
+Prefer efficient CSS transform and opacity animations where suitable.
+
+Avoid repeated expensive layout calculations.
+
+Ensure that leaving a room stops unnecessary timers, listeners, animations, or audio.
+
+Use Lighthouse or equivalent browser diagnostics where available.
+
+Aim for strong Core Web Vitals and accessibility results, but do not fabricate performance scores. Report measured results.
+
+---
+
+## 23. State, Data Integrity, and Reliability
+
+Preserve existing visitor data.
+
+Do not invalidate saved journals, creations, discoveries, or progress through unnecessary local storage changes.
+
+If state schemas need to change, implement safe migration or compatibility handling.
+
+Handle:
+
+- Missing stored data.
+- Invalid or corrupted stored data.
+- First-time visitors.
+- Returning visitors.
+- Refreshing during an activity.
+- Navigating away from an activity.
+- Reopening saved creations.
+- Resetting individual activities.
+- Exporting artworks.
+
+Avoid unexpected data loss.
+
+Provide clear feedback when a creation has been saved.
+
+Do not claim something has been saved or exported when the operation fails.
+
+---
+
+## 24. Public Release Readiness
+
+Prepare the website for an audience outside the classroom.
+
+Review and improve:
+
+- Page title.
+- Meta description.
+- Favicon.
+- Open Graph metadata.
+- Social sharing previews.
+- Deep links to rooms where supported.
+- Credits.
+- Source references.
+- Asset attributions.
+- Accessibility information.
+- Loading and error states.
+- Local storage disclosures.
+- No-JavaScript fallback where practical.
+
+Do not claim that public-use permissions for Papakape photography or other third-party materials have been obtained unless the repository contains evidence of those permissions.
+
+Preserve authentic photographs and attribution while documenting unresolved licensing requirements as a release blocker.
+
+Do not conceal unresolved issues.
+
+---
+
+# PART VIII — IMPLEMENTATION WORKFLOW
+
+## 25. Execute the Refinement in Controlled Passes
+
+Do not make hundreds of unrelated changes simultaneously without validating them.
+
+Implement the work in the following order.
+
+### Pass 1 — Design foundations
+
+- Repository and browser audit.
+- Definitive creative direction.
+- Global color, typography, spacing, and motion tokens.
+- Global background refinement.
+- Editorial grid.
+- Shared component improvements.
+- Navigation redesign.
+- Responsive foundation.
+
+### Pass 2 — Editorial experience
+
+- Entrance composition.
+- From Harvest to Vessel interaction.
+- Exhibition directory.
+- Historical exhibit refinement.
+- Papakape gallery redesign.
+- Individual beverage presentation.
+- Editorial content cleanup.
+
+### Pass 3 — Immersive interaction
+
+- Workshop interactions and affordances.
+- Coffee preparation.
+- Environmental motion.
+- Memory Studio redesign.
+- Artwork presentation.
+- Journal refinement.
+- Final personalized table.
+
+### Pass 4 — Responsive refinement
+
+- Dedicated mobile workshop composition.
+- Mobile Memory Studio.
+- Tablet layouts.
+- Responsive typography.
+- Touch interactions.
+- Overflow and alignment corrections.
+
+### Pass 5 — Production validation
+
+- Keyboard accessibility.
+- Reduced motion.
+- Audio behavior.
+- State persistence.
+- Performance optimization.
+- Browser testing.
+- Metadata.
+- Final visual QA.
+- Documentation updates.
+
+Continue through the implementation passes without stopping unnecessarily to request confirmation.
+
+Exercise reasonable design judgment when minor implementation details are unspecified.
+
+If an important dependency is unavailable, use the best available existing resources and document the limitation rather than abandoning the entire task.
+
+---
+
+## 26. Browser-Based Visual Quality Assurance
+
+This requirement is mandatory.
+
+Do not consider a change successful simply because the source code compiles or a page loads.
+
+Use the browser to visually inspect the actual implemented website.
+
+Capture screenshots of every major section at desktop and mobile viewport sizes.
+
+Inspect:
+
+- Typography.
+- Alignment.
+- Grid composition.
+- Image scale.
+- Image cropping.
+- Heading line breaks.
+- Negative space.
+- Interactive affordances.
+- Button hierarchy.
+- Object placement.
+- Environmental consistency.
+- Canvas rendering.
+- Dialogs.
+- Navigation.
+- Responsive behavior.
+- Accessibility states.
+
+If an implementation looks awkward, visually inconsistent, or unfinished, revise it.
+
+Repeat the inspection after substantial changes.
+
+Specifically compare the three supplied screenshots with the corresponding revised sections.
+
+### Screenshot 1 — From Harvest to Vessel
+
+The revised section must no longer resemble a static, awkwardly spaced infographic.
+
+It should have balanced composition, consistent visual scales, a clear hierarchy, and a meaningful interactive transformation.
+
+### Screenshot 2 — Mga Lasang Kinalakihan
+
+The revised section must have no overlapping typography, awkward image alignment, inconsistent caption placement, or oversized heading competing with the photography.
+
+It should feel like an editorial cultural collection.
+
+### Screenshot 3 — Memory Studio
+
+The revised section must no longer resemble an unnecessarily long questionnaire.
+
+It should feel like a professional creative workspace with a prominent live artwork preview, contextual tools, and cohesive painted art direction.
+
+---
+
+## 27. Functional Regression Testing
+
+Test all existing and revised major interactions.
+
+At minimum, verify:
+
+- Entering the exhibition.
+- Clinking the opening glasses.
+- Navigating among all five rooms.
+- Direct room links.
+- Browser back and forward behavior.
+- Material transformation selection.
+- Guided workshop interactions.
+- Free-play workshop interactions.
+- Ingredient selection.
+- Pouring and mixing.
+- Serving.
+- Undo and reset.
+- Recipe discoveries.
+- Historical object examination.
+- Comparison controls.
+- Coffee preparation.
+- Latte art.
+- Papakape collection navigation.
+- Individual beverage exhibits.
+- Memory Studio customization.
+- Artwork marks and manipulation.
+- Artwork completion.
+- Artwork export.
+- Saving to the journal.
+- Reopening saved creations.
+- Final table population.
+- Audio controls.
+- Reading mode.
+- Reduced-motion support.
+- Keyboard navigation.
+- Mobile interaction alternatives.
+
+Correct regressions introduced by the redesign.
+
+Do not declare a feature complete if it has only been visually redesigned but no longer functions correctly.
+
+---
+
+# PART IX — FINAL DESIGN STANDARD
+
+## 28. Avoid the Appearance of AI-Generated Design
+
+The finished website must not feel like a collection of independently generated components.
+
+Common symptoms to eliminate:
+
+- Excessive parchment backgrounds.
+- Generic modern UI cards.
+- Unnecessary decorative borders.
+- Repeated oversized serif headings.
+- Arbitrary spacing.
+- Inconsistent typography.
+- Inconsistent object proportions.
+- Images floating without believable grounding.
+- Simplistic geometric elements mixed with hand-painted assets.
+- Repetitive layouts.
+- Generic poetic descriptions.
+- Decorative motion without purpose.
+- Inconsistent interaction conventions.
+- Excessive instructions.
+- Unnecessary features.
+- Placeholder content.
+- Unfinished mobile layouts.
+
+Every visual and interactive decision should feel intentional.
+
+Allow the content and artwork to determine the composition.
+
+The website should have a recognizable design identity without making every section visually identical.
+
+**Do not confuse sophistication with complexity.**
+
+A quiet, beautifully composed section is preferable to a crowded section full of unnecessary animation.
+
+A meaningful interaction is preferable to five decorative interactions.
+
+A coherent existing asset is preferable to a newly generated asset that introduces another visual style.
+
+---
+
+## 29. Definition of Done
+
+The task is complete only when:
+
+1. The existing website has been comprehensively refined in the actual repository.
+2. All five rooms remain functional.
+3. Existing meaningful content and mechanics are preserved.
+4. The design system is consistent and documented.
+5. The three specifically identified problematic sections have been substantially improved.
+6. The website has a stronger editorial and artistic identity.
+7. Painted environments and interactive objects feel visually cohesive.
+8. Interactions have clear, satisfying feedback.
+9. Navigation is understandable to first-time visitors.
+10. Mobile experiences are intentionally designed.
+11. No unintended overlapping, clipping, or horizontal overflow remains at tested viewport sizes.
+12. Accessibility features are functional.
+13. Saved visitor data remains compatible or has been safely migrated.
+14. Existing research and source attributions remain intact.
+15. No unnecessary externally sourced assets have been introduced.
+16. No major interaction has been replaced by a placeholder.
+17. The website remains compatible with GitHub Pages.
+18. Browser-based visual and functional testing has been conducted.
+19. Remaining limitations and public release blockers are documented accurately.
+
+---
+
+## 30. Final Deliverables
+
+Provide:
+
+- The complete revised, runnable website within the existing project directory.
+- All modified source files and stylesheets.
+- Updated design-system documentation reflecting the actual implementation.
+- An updated README where necessary.
+- A concise changelog organized by room and global system.
+- A record of desktop and mobile viewport testing.
+- Before-and-after screenshots of the major redesigned sections.
+- Measured performance and accessibility results where tools are available.
+- A list of any unresolved bugs, limitations, or permissions.
+- Confirmation of which major interactions were tested successfully.
+
+Do not provide only a report or recommendations.
+
+Do not leave alternative versions of the same unfinished feature scattered throughout the repository.
+
+Do not leave placeholder TODOs for major requested functionality.
+
+Do not deploy publicly or push irreversible changes to a remote repository without my authorization. Make the revised local implementation ready for review and deployment.
+
+---
+
+## Final Instruction
+
+Approach this project as though your professional reputation depends on the quality of the finished experience.
+
+Tara, Inom? already has a meaningful cultural concept, a substantial collection of assets, and a functional interactive foundation.
+
+Your responsibility is to bring these together into a coherent, mature, beautifully composed experience.
+
+The final website should feel like something visitors would voluntarily explore, interact with, learn from, share with others, and remember afterward.
+
+It should feel like a Filipino cultural exhibition that happens to exist on the web, rather than a website that happens to contain information about Filipino culture.
+
+Begin by inspecting the existing repository and running the current website. Then proceed with the actual implementation, browser inspection, iterative refinement, and final validation.
+
+Do not stop at planning. Build the finished experience.

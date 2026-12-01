@@ -1,54 +1,36 @@
 # Changelog
 
-## Final pass (December 2026)
+## Public Release Flagship Pass (December 2026)
 
 ### Whole site
-- The 18 room illustrations are in (`assets/img/rooms/`), trimmed to their painted edges and placed in the painted scenes' own pixel coordinates.
-- Masthead: the current room shows its number and full title with an underline; the others show numbers only.
-- Rooms change with a short fade (220ms out, then in). Quick switching, back and forward cancel a half-loaded room cleanly.
-- Leaving a room stops its pours, timers and sounds (the bar's queued actions and the coffee bench's pours no longer run on after you leave).
-- A visual journal (masthead → Journal, or Room 05): your works as pictures, cups, discoveries, chapters read and reflections. Print it, or save it as one HTML file with the pictures inside.
-- Pictures of latte art and Memory Studio works are kept in IndexedDB; drinks are repainted from their recipe. Old saves still open.
-- Editorial rooms reflow to one column under about 900px; the workshop stacks its side column under the stage.
+- Replaced the global parchment wallpaper backdrop with a daylight gallery ivory (`#F8F5EE`), warm archival white (`#FCFAF6`), and natural linen (`#E9DCC6`) palette grounded by coffee ink (`#302720`), burnay clay (`#984D32`), botanical green (`#344F3C`), and single accent `--sili` (`#B84229`).
+- Restricted tactile `paper.jpg` texture strictly to physical paper artifacts (`.paper-surface`: journal pages, handwritten reflections, accession plaques, and Memory Studio canvases).
+- Standardized **Fraunces** (Display Serif) + **Plus Jakarta Sans** (Body & UI) across the entire codebase, canvas exports, and saved HTML journal downloads (zero monospace fonts).
+- Upgraded the 3-zone header: atmospheric gradient hairline bar displaying full room numbers and concise names on desktop (`01 Entrance` … `05 The Table`), accessible mobile drawer (`<= 1020px`), skip-link routing, and `roomSeq` previous/next footers across all rooms.
 
-### Room 01
-- Opens on the painted room (`en-room`) with two glasses on the bench. Bring one to the other: they clink, "Tara, inom?" appears and the way in highlights. The enter button works without the clink.
-- The hands behind three drinks fade in one at a time; the curator's note and lenses open on request (all text stays in Reading mode).
-- The five rooms stand on the long table (`tb-hapag`) that returns in Room 05.
+### Room 01 (`src/scenes/pages/entrance.js`, `styles/rooms.css`)
+- Transformed *From harvest to vessel* from a static 2×2 sprite grid into an interactive 4-material transformation exhibit (`Coconut sap` with Fermentation → *Tuba* / Distillation → *Lambanog* / Maturation → *Bahalina* fork, `Sugarcane`, `Rice`, `Coffee`) with normalized asset framing and inline Curator’s Note links.
 
-### Room 02
-- Paglikha: the vessel where a transformation happens lights warmly for a moment.
-- Bar: bottles leave the shelf, tilt about their shoulder and pour from the mouth into the glass. Taps made during a pour still wait their turn (up to five), and Matuto muna keeps its eight orders. The distillation lesson can be completed again (a coaching highlight had covered the fire).
-- Kept drinks now save their vessel, layers, blend and ice, so they can be redrawn anywhere.
+### Room 02 (`src/scenes/workshop/index.js`, `styles/workshop.css`, `src/scenes/workshop/result.js`)
+- Removed canvas-wide parchment background from `.workshop`; added a quiet edge step rail, contextual drag/pour cursors, hover-only shelf labels, `.paper-surface` tasting cards, and mobile camera focal presets (`Full Bench`, `Shelf & Sap`, `Jar & Still` / `Full Bar`, `Bottles`, `Mix & Serve`) below `900px`.
 
-### Room 03
-- Six chapters with different layouts: an object study with three points to examine; the gathering table with the jar, the shared glass and the table; the jar and cane; two before/after sliders (drag or arrow keys; dragging no longer stalls on the image); a quiet kettle with steam; a question to answer.
-- Every illustration is captioned as an illustration, not a historical source.
+### Room 03 (`src/scenes/pages/history.js`, `styles/rooms.css`)
+- Elevated illustrations and plates into 60%–68% art-first spreads framed with inspect lightbox zoom and explicit provenance badges distinguishing documented chronicles from curated illustrations.
 
-### Room 04
-- Memory Studio: one Undo for the last thing added (material or mark); the step numbers are quieter. Saved works keep their picture and statement, and appear framed on the Room 05 table.
-- Latte art and brewed cups keep their picture.
+### Room 04 (`src/scenes/coffee/papakape.js`, `src/scenes/coffee/studio.js`, `src/scenes/coffee/index.js`, `styles/coffee.css`)
+- **Coffee Bench**: Added mobile focal presets (`Full Bench`, `Jars & Grinder`, `Pour & Serve`) and aligned the integrated sub-navigation cleanly beneath the masthead.
+- **Papakape**: Replaced narrow sticky left headings with full-width horizontal collection headers positioned cleanly above 3/2/1-column `4:5` photo grids, documented Collection IV as text-only, and added clear Papakape attribution with permission verification notice.
+- **Memory Studio**: Rebuilt as a focused 5-stage progressive studio (`Memory` → `Atmosphere` → `Vessel & Drink` → `Marks` → `Title & Sign`) beside a live painterly canvas compositing `paper.jpg`, `studio-table.jpg`, atmospheres, directional sun shadows, real vessel sprites, Undo/Redo/Clear marks/Reset controls, and PNG card export.
 
-### Room 05
-- Pull the chair in (drag or tap, or Enter); a wooden sound, and the opening words appear.
-- The long table holds what you actually made and found: bottles for discoveries, your drinks repainted, cups, framed memories, the chapters you read, notes you left. Choose any object to read its museum label. An empty table says so and points to where to begin.
-- Four paintings of hands, revealed slowly.
-- Reflections are written on lined paper and, if you choose, set on the table below. They stay in this browser; the page says so and does not pretend other visitors are there.
-- The last toast happens on the entrance bench, with the same two glasses.
-
-### Documentation
-- README and DESIGN-SYSTEM updated (type roles, the four jobs of motion, continuity, placing objects on painted scenes). The asset request list was retired now that the pack is in.
+### Room 05 (`src/scenes/pages/table.js`, `src/core/journal.js`)
+- Added `.paper-surface` to the accession plaque, handwritten reflection sheet, and shared notes; added partial/empty visit checklist guidance linking back to unexplored rooms; aligned exported HTML journal theme tokens with gallery ivory.
 
 ## Tested
-Chromium (Playwright), with the console and network watched:
-- Full journey at 1440×900: clink in Room 01 → Tuba in Paglikha → Kinutil order kept at the bar → history chapters, slider by keyboard, poll → full coffee bench with latte art kept → Papakape → Memory Studio saved → chair → table with 7 of your objects and labels → reflection → journal opened, printed (print sheet with 4 pictures) and saved as HTML (opened and checked) → final toast → rapid room switching with back/forward. No console errors.
-- A second journey that skips rooms (straight to Room 05, then the Memory Studio, then back to the table) at 1920×1080, 1280×720, 820×1180 and 390×844. No console errors.
+- **Syntax**: `node --check` passed across all ES modules (`src/**/*.js`, `server.js`).
+- **Headless Chromium (Playwright)** across `#entrance`, `#workshop`, `#workshop/bar`, `#history`, `#coffee`, `#coffee/papakape`, `#coffee/studio`, and `#table` at `1440×900` desktop and `390×844` mobile: zero console/page errors, zero failed asset requests, zero horizontal overflow across all viewports. Interactive checks verified Room 01 material fork switching, Room 04 Papakape spread inspection, Room 04 5-stage Memory Studio creation + journal save, and Room 05 table object display.
 
-## Known limitations
-- Fonts come from Google Fonts. Without a connection (as in the test environment), the site uses Georgia and the system sans.
-- The Papakape photographs are credited, but permission for public web use is **not yet confirmed**.
-- Reflections and works live in one browser. Clearing site data removes them; saving the journal as a file is the way to keep a copy. There is no shared, multi-visitor table.
-- Phone widths are usable but not designed: the workshop and coffee bench scale their painted rooms down, so objects are small under about 600px. Touch was exercised in emulation, not on real devices.
-- Safari and Firefox were not tested in this pass.
-- Print layout depends on the browser's print dialog; it was checked by emulating print media, not by printing on paper.
-- Sound is synthesised in the browser (no recordings); the "wood" and "clink" sounds are approximations.
+## Known limitations / Release blockers
+- **Papakape photo clearance**: Photographs remain marked pending formal web public-release permission verification from Papakape.
+- **Fonts**: Fraunces & Plus Jakarta Sans load via Google Fonts; offline browsers fall back to Georgia and system sans-serif.
+- **Persistence**: Visitor creations and reflections remain browser-local (`localStorage` + `IndexedDB`); exporting the self-contained HTML journal or PNG cards provides portable keepsakes.
+

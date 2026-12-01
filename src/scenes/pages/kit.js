@@ -1,5 +1,5 @@
 // Shared pieces for the editorial rooms (01, 03, 05): paragraphs from the one-line-per-sentence script, optional
-// illustrations with designed fallbacks, a heading parser, and the two-glass "Tara!" toast.
+// illustrations with designed fallbacks, a heading parser, room continuity footer, and the two-glass "Tara!" toast.
 import { esc, inline, still } from '../../core/dom.js';
 import { MANIFEST } from '../../assets/manifest.js';
 import { extra } from '../../assets/extra.js';
@@ -26,6 +26,13 @@ export function pic(id, fallbackIds = [], cls = '') {
   const x = extra(id);
   if (x) return `<figure class="xpic ${cls}"><img src="${x.file}" alt="" loading="lazy"></figure>`;
   return `<figure class="xpic fb ${cls}">${fallbackIds.map((f, i) => sprite(f, 'f' + i)).join('')}</figure>`;
+}
+/** Explicit previous / next room footer bar for clear cross-room continuity. */
+export function roomSeq({ prev, next }) {
+  return `<nav class="room-seq" aria-label="Exhibition sequence">
+    ${prev ? `<a class="prev" href="#${esc(prev.id)}"><span>← Previous room · ${esc(prev.n)}</span><b>${esc(prev.t)}</b></a>` : '<span></span>'}
+    ${next ? `<a class="next" href="#${esc(next.id)}"><span>Next room · ${esc(next.n)} →</span><b>${esc(next.t)}</b></a>` : ''}
+  </nav>`;
 }
 /** Two glasses on a table: drag one to the other (or tap either) and they clink. */
 export function toast(root, onClink) {

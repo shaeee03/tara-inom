@@ -1,13 +1,21 @@
-// Room 04 · Mula sa Alaala — the Papakape visual archive. Concise gallery intro + Curator's Note drawer + full-screen photo spreads.
+// Room 04 · Mula sa Alaala — the Papakape visual archive.
+// Horizontal Collection Headers sit ABOVE photography-led 3/2/1-column grids (zero heading-to-photo collision),
+// paired with full-screen spreads, Collection IV text-only transparency, and explicit attribution & clearance notice.
 import T from '../../content.js';
 import { el, esc, inline, md, panel, still } from '../../core/dom.js';
 import { MANIFEST } from '../../assets/manifest.js';
 import { sfx } from '../../core/audio.js';
 import { discover } from '../../core/state.js';
+import { roomSeq } from '../pages/kit.js';
 
 const slug = n => n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const COLNAME = { I: 'Mga Lasang Kinalakihan', II: 'Mga Kuwento ng Lugar', III: 'Sa Pagitan ng Tagay at Tasa', IV: 'Mga Lasang Malapit sa Tahanan' };
-export const CREDIT = 'Photograph: Papakape signature creations archive.';
+const COLNAME = {
+  I: 'Mga Lasang Kinalakihan',
+  II: 'Mga Kuwento ng Lugar',
+  III: 'Sa Pagitan ng Tagay at Tasa',
+  IV: 'Mga Lasang Malapit sa Tahanan',
+};
+export const CREDIT = 'Photograph: Papakape signature creations archive (public-release permission verification pending).';
 
 export function mountPapakape(box) {
   const P = T.p4, D = P.drinks, A3 = P.act3;
@@ -25,12 +33,17 @@ export function mountPapakape(box) {
   const pg = el('article', { class: 'page papakape' });
   const introA = A3.slice(2, A3.indexOf('---')).filter(l => !l.startsWith('[') && !l.startsWith('#'));
   const introB = A3.slice(i0 + 2, A3.indexOf('---', i0)).filter(l => !l.startsWith('[') && !l.startsWith('#'));
-  const para = (ls, n) => { const out = []; for (let k = 0; k < ls.length; k += n) out.push(ls.slice(k, k + n).join(' ')); return out.map(t => `<p>${inline(t)}</p>`).join(''); };
+  const para = (ls, n) => {
+    const out = [];
+    for (let k = 0; k < ls.length; k += n) out.push(ls.slice(k, k + n).join(' '));
+    return out.map(t => `<p>${inline(t)}</p>`).join('');
+  };
   const stack = withPhoto.slice(0, 5);
+  const place = d => (d.meta.find(([k]) => k === 'Collection') || ['', ''])[1].replace('Crafted in ', '');
 
   pg.innerHTML = `<header class="pk-hero">
       <div class="pk-hero-t">
-        <p class="kick">Room 04 · ${esc(A3[0].replace('# ', ''))}</p>
+        <p class="kick">Room 04 · Part II · Reinterpretation</p>
         <h1 class="d">${esc(A3[i0 + 1].replace('## ', ''))}</h1>
         <p class="tagline">${esc(A3[1].replace(/\*/g, ''))}</p>
         <div class="lede">${para(introB.slice(0, 2), 2)}</div>
@@ -40,7 +53,7 @@ export function mountPapakape(box) {
           <button class="linkish" data-pk-note>Read Curator’s Note →</button>
         </div>
       </div>
-      <div class="pk-stack" aria-label="A few Papakape creations">${stack.map(([d, i], k) => `<button class="pk-snap s${k}" data-i="${i}"><img src="${photo(d).file}" alt="${esc(d.name)} by Papakape"><span>${esc(d.name)}</span></button>`).join('')}</div>
+      <div class="pk-stack" aria-label="Featured Papakape creations">${stack.map(([d, i], k) => `<button class="pk-snap s${k}" data-i="${i}"><img src="${photo(d).file}" alt="${esc(d.name)} by Papakape"><span>${esc(d.name)}</span></button>`).join('')}</div>
     </header>
 
     <section class="pk-quote">
@@ -56,22 +69,40 @@ export function mountPapakape(box) {
     ${['I', 'II', 'III'].map(c => {
       const xs = withPhoto.filter(([d]) => d.col === c);
       return `<section class="pk-col" id="pk-${c}">
-        <div class="pk-col-h"><p class="num">Collection ${c}</p><h2 class="d">${esc(COLNAME[c])}</h2><p>${esc(colDesc[c] || '')}</p></div>
-        <div class="pk-grid">${xs.map(([d, i]) => `<button class="pk" data-i="${i}"><img src="${photo(d).file}" alt="${esc(d.name)} by Papakape" loading="lazy"><span class="pk-n">${esc(d.name)}</span><span class="pk-t">${esc(d.tag)}</span></button>`).join('')}</div>
+        <header class="pk-col-h">
+          <div class="pk-col-title">
+            <p class="num">Collection ${c} · ${xs.length} ${xs.length === 1 ? 'creation' : 'creations'}</p>
+            <h2 class="d">${esc(COLNAME[c])}</h2>
+          </div>
+          <p class="pk-col-deck">${esc(colDesc[c] || '')}</p>
+        </header>
+        <div class="pk-grid">${xs.map(([d, i]) => `<button class="pk" data-i="${i}">
+          <span class="pk-frame"><img src="${photo(d).file}" alt="${esc(d.name)} by Papakape" loading="lazy"></span>
+          <span class="pk-meta">${esc(place(d))}${d.principles ? ` · ${esc(d.principles.split(',')[0])}` : ''}</span>
+          <span class="pk-n">${esc(d.name)}</span>
+          <span class="pk-t">${esc(d.tag)}</span>
+        </button>`).join('')}</div>
       </section>`;
     }).join('')}
 
-    <section class="pk-col text-only">
-      <div class="pk-col-h"><p class="num">Collection IV</p><h2 class="d">${esc(COLNAME.IV)}</h2><p>${esc(colDesc.IV || '')}</p><p class="src">Presented in words only.</p></div>
-      <div class="pk-text">${textOnly.map(([d]) => `<details><summary><span class="pk-n">${esc(d.name)}</span><span class="pk-t">${esc(d.tag)}</span></summary><dl>${d.meta.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+    <section class="pk-col text-only" id="pk-IV">
+      <header class="pk-col-h">
+        <div class="pk-col-title">
+          <p class="num">Collection IV · Text-only archive</p>
+          <h2 class="d">${esc(COLNAME.IV)}</h2>
+        </div>
+        <p class="pk-col-deck">${esc(colDesc.IV || '')} Presented in words only — no archival photographs were supplied for these three creations.</p>
+      </header>
+      <div class="pk-text">${textOnly.map(([d]) => `<details><summary><span class="pk-sum-left"><span class="pk-n">${esc(d.name)}</span><span class="pk-t">${esc(d.tag)}</span></span><span class="meta-k pk-sum-k">Read note</span></summary><dl>${d.meta.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
         <h4>Ang alaala</h4>${d.memory.map(l => `<p>${inline(l)}</p>`).join('')}<h4>Ang bagong anyo</h4>${d.creation.map(l => `<p>${inline(l)}</p>`).join('')}<h4>The artistic interpretation</h4>${d.art.map(l => `<p>${inline(l)}</p>`).join('')}<p class="q">${esc(d.q)}</p><p class="src">${esc(d.source)}</p></details>`).join('')}</div>
     </section>
 
     <section class="pk-close prose">
       <p class="d pk-close-q">${esc(P.papakapeClose.filter(l => !l.startsWith('['))[0] || '')}</p>
       <p class="src">${esc(CREDIT)}</p>
-      <p class="pk-cta"><a class="btn solid" href="#coffee/studio">Create from your own memory →</a> <a class="btn" href="#coffee">Back to coffee bench</a></p>
-    </section>`;
+      <p class="pk-cta"><a class="btn solid" href="#coffee/studio">Continue to Memory Studio →</a> <a class="btn" href="#coffee">Back to Coffee Bench</a></p>
+    </section>
+    ${roomSeq({ prev: { id: 'history', n: '03', t: 'Sa Bawat Salin, May Kasaysayan' }, next: { id: 'table', n: '05', t: 'Sandali Lang, Maupo Ka Muna' } })}`;
   box.append(pg);
 
   pg.querySelectorAll('.pk,.pk-snap,.pk-th').forEach(b => b.onclick = () => spread(+b.dataset.i, withPhoto.map(x => x[1])));
@@ -96,7 +127,7 @@ function spread(i, order, step = 0) {
       <section class="mv m1"><h3>Ang bagong anyo</h3>${d.creation.map(l => `<p>${inline(l)}</p>`).join('')}</section>
       <section class="mv m2"><h3>The artistic interpretation</h3>${d.art.map(l => `<p>${inline(l)}</p>`).join('')}<p><b>Principles:</b> ${esc(d.principles)}</p><p class="q">${esc(d.q)}</p><p class="src">${esc(d.source)}</p></section>
       <p class="sp-act"><button class="btn solid" data-next-step></button></p>
-      <nav class="sp-nav"><button class="btn" data-prev aria-label="Previous creation">←</button><button class="btn" data-next aria-label="Next creation">→</button><button class="btn" data-close>Back to collection</button></nav></div>`;
+      <nav class="sp-nav"><button class="btn" data-prev aria-label="Previous creation">← Previous</button><button class="btn" data-next aria-label="Next creation">Next →</button><button class="btn" data-close>Back to collection</button></nav></div>`;
   document.body.append(sp); document.body.classList.add('lock');
   const labels = ['Tingnan ang bagong anyo →', 'Discover the artistic interpretation →', 'Back to collection'];
   const set = s => {

@@ -5,13 +5,14 @@
   height: 100svh;
   padding-top: 66px;
   box-sizing: border-box;
-  background: var(--paper) url("../assets/img/paper.jpg") center/cover;
+  background: var(--paper);
 }
 .ws-stage { position: relative; min-height: 0; transition: opacity 0.24s var(--ease); }
 .ws-stage.fading { opacity: 0; }
 .ws-stage .stage-view { height: 100%; background: transparent; }
 .world[data-half="paglikha"] { clip-path: inset(0 1600px 0 0); }
 .world[data-half="bar"] { clip-path: inset(0 0 0 1600px); }
+.ws-cam { display: none; }
 
 /* Hover-only / focus-only labels on shelf bottles & counter ingredients (keeps tabletop clean) */
 .workshop .obj .name {
@@ -262,8 +263,32 @@ body[data-room="workshop"] .find h3 { font-size: 2.2rem; }
 @keyframes becomes { 0% { opacity: 0; scale: 0.6; } 25% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: 1.15; } }
 
 @media (max-width: 900px) {
-  .workshop { grid-template-columns: 1fr; grid-template-rows: minmax(56svh, auto) auto; height: auto; min-height: 100svh; }
-  .ws-stage { order: -1; height: 62svh; }
+  .workshop { grid-template-columns: 1fr; grid-template-rows: minmax(52svh, auto) auto; height: auto; min-height: 100svh; padding-top: 56px; }
+  .ws-stage { order: -1; height: 56svh; min-height: 360px; }
+  .ws-cam {
+    position: absolute;
+    left: 12px;
+    top: 10px;
+    z-index: 36;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .ws-cam button {
+    border: 1px solid var(--line-strong);
+    background: color-mix(in srgb, var(--card) 92%, transparent);
+    backdrop-filter: blur(6px);
+    color: var(--ink);
+    font: 500 0.78rem/1 var(--text);
+    padding: 8px 12px;
+    min-height: 36px;
+    border-radius: var(--r-sm);
+  }
+  .ws-cam button[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--card);
+    border-color: var(--ink);
+  }
   .ws-side { border-right: 0; border-top: 1px solid var(--line); overflow: visible; }
   .work-in { grid-template-columns: 1fr; gap: 24px; }
 }

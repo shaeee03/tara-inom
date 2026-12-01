@@ -1,12 +1,12 @@
 // Room 03 · Sa Bawat Salin, May Kasaysayan — Art-first visual exhibition archive.
-// Photography and illustrations occupy 60–70% of each spread with zoom inspection, hotspots, and before/after sliders;
-// extended essays, archival manuscripts, and artistic lens notes open in optional Curator's Note drawers.
+// Photography and illustrations occupy 60–70% of each spread with zoom inspection, hotspots, before/after sliders,
+// explicit source-status markers (Documented Record vs Curatorial Lens vs Illustrative Plate), and room continuity footer.
 import T from '../../content.js';
 import { el, esc, inline, panel, still } from '../../core/dom.js';
 import { state, save, discover } from '../../core/state.js';
 import { sfx } from '../../core/audio.js';
 import { extra } from '../../assets/extra.js';
-import { paras, parts, find, sprite, pic, go } from './kit.js';
+import { paras, parts, find, sprite, pic, go, roomSeq } from './kit.js';
 
 const ERA = ['Before 1521', 'Across communities', 'Ilocos, 1807', 'From workshop to factory', 'From the farm to the café', '2013, 2021, today'];
 const clean = ls => ls.filter(l => l && l !== '---' && !l.startsWith('['));
@@ -38,7 +38,8 @@ export function mount(host) {
       <ol>${CH.map((c, i) => `<li><a href="#ch${i + 1}" data-go="#ch${i + 1}"><span class="meta-k">${c.n}</span>${esc(c.lines[0].replace('# ', ''))}</a></li>`).join('')}</ol>
     </nav>
     <div class="r3-chs">${CH.map((c, i) => chapter(c, i, P, notesMap)).join('')}</div>
-  </div>`;
+  </div>
+  ${roomSeq({ prev: { id: 'workshop', n: '02', t: 'Ang Sining ng Pagtitimpla' }, next: { id: 'coffee', n: '04', t: 'Mula Tagay Hanggang Tasa' } })}`;
   host.append(pg);
 
   notesMap.set('intro', {
@@ -61,6 +62,7 @@ export function mount(host) {
     const onK = e => { if (e.key === 'Escape') close(); };
     document.addEventListener('keydown', onK);
     z.addEventListener('click', e => { if (e.target === z || e.target.closest('.r3-zoom-close')) close(); });
+    z.querySelector('.r3-zoom-close').focus();
   };
 
   pg.querySelectorAll('[data-zoom]').forEach(btn => {
@@ -126,7 +128,7 @@ export function mount(host) {
 
   // ---- Beverage rail gauge (sap -> basi -> coffee) ----
   const gauge = pg.querySelector('.gauge i'), chs = [...pg.querySelectorAll('.r3-ch')], links = [...pg.querySelectorAll('.r3-rail a')];
-  const COLS = [[239, 230, 200], [224, 209, 160], [142, 59, 43], [170, 120, 70], [90, 55, 33], [58, 35, 23]];
+  const COLS = [[239, 230, 200], [224, 209, 160], [152, 77, 50], [170, 120, 70], [90, 55, 33], [48, 39, 32]];
   const onScroll = () => {
     const wrap = pg.querySelector('.r3-chs').getBoundingClientRect();
     const f = Math.max(0, Math.min(1, (innerHeight * 0.5 - wrap.top) / wrap.height));
@@ -152,9 +154,9 @@ export function mount(host) {
   };
 }
 
-function head(c, i) {
+function head(c, i, statusLabel) {
   const title = c.lines[0].replace('# ', ''), tag = (c.lines[1] || '').replace(/\*/g, '');
-  return `<header class="r3-ch-h"><p class="meta-k r3-num">Chapter ${c.n} · <span>${ERA[i]}</span></p><h2 class="d">${esc(title)}</h2><p class="r3-tag">${esc(tag)}</p></header>`;
+  return `<header class="r3-ch-h"><p class="meta-k r3-num">Chapter ${c.n} · <span>${ERA[i]}</span> · <span>${esc(statusLabel)}</span></p><h2 class="d">${esc(title)}</h2><p class="r3-tag">${esc(tag)}</p></header>`;
 }
 
 function lensHTML(p) {
@@ -168,6 +170,14 @@ function lensHTML(p) {
 function chapter(c, i, P, notesMap) {
   const ps = parts(c.lines), intro = c.lines.slice(1, c.lines.indexOf('---')), id = 'ch' + (i + 1), title = c.lines[0].replace('# ', '');
   const after = h => { const k = ps.findIndex(p => p.h.startsWith(h)); return k < 0 ? [] : ps.slice(k + 1); };
+  const statusMap = [
+    'Documented Chronicle + Illustrative Plate',
+    'Cultural Practice + Curatorial Lens',
+    'Documented Uprising + Catalogue Record',
+    'Historical Economics + Visual Comparison',
+    'Agricultural Origins + Illustrative Plate',
+    'Documented Data + Curatorial Reflection',
+  ];
   let body = '';
 
   if (i === 0) {
@@ -178,7 +188,7 @@ function chapter(c, i, P, notesMap) {
       ['70%', '76%', 'A bamboo tube', 'Hollow bamboo is light, strong and close at hand: a natural container.'],
     ];
     notesMap.set(`${id}-cur`, {
-      k: `Chapter ${c.n} · ${ERA[i]}`,
+      k: `Chapter ${c.n} · ${ERA[i]} · Curatorial Interpretation`,
       title,
       html: `${paras(intro.slice(1), 2)}<h3>${esc(enc.h)}</h3>${paras(enc.lines, 2)}<h3>${esc(note.h)}</h3>${paras(note.lines, 2)}<h3>${esc(know.h)}</h3>${paras(know.lines, 2)}${lensHTML(lz)}`
     });
@@ -187,14 +197,14 @@ function chapter(c, i, P, notesMap) {
       <div class="r3-plate-wrap">
         <div class="study-img">
           <div class="study-pic">${pic('hs-ch1', ['wk-sap', 'wk-jar'])}${notes.map(([x, y, h, t], k) => `<button class="spot" style="left:${x};top:${y}" data-note="${k}" aria-label="${h}"><i></i></button>`).join('')}</div>
-          <button class="r3-inspect" data-zoom="hs-ch1" data-alt="Early vessels: bamboo tube, clay jar, coconut shell" data-cap="Illustrations of early vessels in this exhibition, not historical artifacts.">Inspect plate ↗</button>
+          <button class="r3-inspect" data-zoom="hs-ch1" data-alt="Early vessels: bamboo tube, clay jar, coconut shell" data-cap="Illustrative reconstruction for this exhibition, not a surviving 1521 artifact.">Inspect plate ↗</button>
         </div>
         <p class="study-note" aria-live="polite"><b>Look closer.</b> Select a marker on the plate.</p>
       </div>
       <div class="r3-caption">
         ${paras(intro.slice(1, 3), 2)}
-        <div class="card-archive">
-          <p class="meta-k">From the archive</p>
+        <div class="card-archive paper-surface">
+          <p class="meta-k">Documented Archive</p>
           <p class="date d">${esc(clean(arc.lines)[0].replace(/\*/g, ''))}</p>
           <ul>${li(clean(arc.lines).slice(1, 4))}</ul>
         </div>
@@ -205,7 +215,7 @@ function chapter(c, i, P, notesMap) {
   } else if (i === 1) {
     const objs = [['The Jar', 'wk-jar', null], ['The Shared Glass', 'bar-tagayan', null], ['The Table', null, 'hs-table']];
     notesMap.set(`${id}-cur`, {
-      k: `Chapter ${c.n} · ${ERA[i]}`,
+      k: `Chapter ${c.n} · ${ERA[i]} · Curatorial Interpretation`,
       title,
       html: `${paras(intro.slice(1), 2)}${objs.map(([h]) => `<h3>${esc(h)}</h3>${paras(find(ps, h).lines, 2)}`).join('')}${lensHTML(after('The Artistic Lens'))}`
     });
@@ -217,7 +227,7 @@ function chapter(c, i, P, notesMap) {
           <button data-obj="0" aria-pressed="true" class="hs" style="left:11%;top:32%"><b>The Jar</b></button>
           <button data-obj="1" aria-pressed="false" class="hs" style="left:62%;top:20%"><b>The Shared Glass</b></button>
           <button data-obj="2" aria-pressed="false" class="hs" style="left:55%;top:70%"><b>The Table</b></button>
-          <button class="r3-inspect" data-zoom="hs-table" data-alt="The gathering table and communal vessels" data-cap="The table holding the vessels of tagayan.">Inspect table ↗</button>
+          <button class="r3-inspect" data-zoom="hs-table" data-alt="The gathering table and communal vessels" data-cap="Illustrative table depicting the vessels of tagayan.">Inspect table ↗</button>
         </div>
       </div>
       <div class="r3-caption">
@@ -230,7 +240,7 @@ function chapter(c, i, P, notesMap) {
     const rev = ps.find(p => p.h === 'A Revolt Remembered Through Art'), rec = clean(rev.lines).slice(0, 7), txt = clean(rev.lines).slice(7);
     const look = find(ps, 'Looking Closer'), tabs = ['Composition', 'Color', 'Scale and Space', 'Narrative', 'Perspective'];
     notesMap.set(`${id}-cur`, {
-      k: `Chapter ${c.n} · ${ERA[i]}`,
+      k: `Chapter ${c.n} · ${ERA[i]} · Catalogue & Essay`,
       title,
       html: `${paras(intro.slice(1), 2)}<h3>${esc(rev.h)}</h3>${paras(txt, 2)}<h3>${esc(look.h)}</h3>${tabs.map(t => `<h4>${esc(t)}</h4>${paras(find(ps, t).lines, 2)}`).join('')}${lensHTML(after('The Artistic Lens'))}`
     });
@@ -238,12 +248,12 @@ function chapter(c, i, P, notesMap) {
     <div class="r3-spread hero-left">
       <div class="r3-plate-wrap r3-plate-frame">
         ${pic('hs-ch3', ['wk-cane', 'bar-basi', 'wk-jar'], 'r3-pic big')}
-        <button class="r3-inspect" data-zoom="hs-ch3" data-alt="1807 Basi Revolt archival illustration" data-cap="Illustration referencing the 1807 Ilocos uprising; the fourteen Esteban Villanueva paintings are not reproduced here.">Inspect plate ↗</button>
+        <button class="r3-inspect" data-zoom="hs-ch3" data-alt="1807 Basi Revolt archival illustration" data-cap="Illustrative scene referencing the 1807 Ilocos uprising; Esteban Villanueva’s 1821 paintings are not reproduced.">Inspect plate ↗</button>
       </div>
       <div class="r3-caption">
         <p class="r3-year d">1807</p>
         ${paras(intro.slice(1, 3), 2)}
-        <div class="card-label">
+        <div class="card-label paper-surface">
           <p class="meta-k">Catalogue record</p>
           <p class="t d">${esc(rec[0].replace(/\*/g, ''))}</p>
           <dl>${['Artist', 'Date', 'Medium', 'Size', 'Collection', 'Status'].map((k, j) => `<dt>${k}</dt><dd>${inline(rec[j + 1] || '')}</dd>`).join('')}</dl>
@@ -259,7 +269,7 @@ function chapter(c, i, P, notesMap) {
   } else if (i === 3) {
     const a = find(ps, 'The Artisanal'), b = find(ps, 'The Industrial'), q = find(ps, 'Compare the Two');
     notesMap.set(`${id}-cur`, {
-      k: `Chapter ${c.n} · ${ERA[i]}`,
+      k: `Chapter ${c.n} · ${ERA[i]} · Economic History`,
       title,
       html: `${paras(intro.slice(1), 2)}<h3>${esc(a.h)}</h3><ul>${li(a.lines)}</ul><h3>${esc(b.h)}</h3><ul>${li(b.lines)}</ul>${lensHTML(after('The Artistic Lens'))}`
     });
@@ -279,7 +289,7 @@ function chapter(c, i, P, notesMap) {
   } else if (i === 4) {
     const h = find(ps, 'From the Household');
     notesMap.set(`${id}-cur`, {
-      k: `Chapter ${c.n} · ${ERA[i]}`,
+      k: `Chapter ${c.n} · ${ERA[i]} · Origins & Cultivation`,
       title,
       html: `${paras(intro.slice(1), 2)}<h3>${esc(h.h)}</h3>${paras(h.lines, 2)}${lensHTML(after('The Artistic Lens'))}`
     });
@@ -294,7 +304,7 @@ function chapter(c, i, P, notesMap) {
       <div class="r3-plate-wrap steamy">
         ${pic('hs-ch5', ['cf-jar-barako', 'cf-cup'], 'r3-pic big')}
         <span class="steam" aria-hidden="true"><i></i><i></i><i></i></span>
-        <button class="r3-inspect" data-zoom="hs-ch5" data-alt="Coffee cultivation and cup illustration" data-cap="The four Philippine coffee varieties carried into contemporary cafés.">Inspect plate ↗</button>
+        <button class="r3-inspect" data-zoom="hs-ch5" data-alt="Coffee cultivation and cup illustration" data-cap="Illustrative plate representing the four Philippine coffee varieties.">Inspect plate ↗</button>
       </div>
     </div>
     <div class="r3-four">
@@ -306,7 +316,7 @@ function chapter(c, i, P, notesMap) {
     const n = s => +(s.match(/(\d+)%/) || [0, 0])[1], y = s => (s.match(/(\d{4})/) || [0, ''])[1];
     const opts = qs.lines.filter(l => l.startsWith('[Option:')).map(l => l.slice(9, -1).trim());
     notesMap.set(`${id}-cur`, {
-      k: `Chapter ${c.n} · ${ERA[i]}`,
+      k: `Chapter ${c.n} · ${ERA[i]} · Contemporary Culture`,
       title,
       html: `${paras(intro.slice(1), 2)}<h3>${esc(st.h)}</h3>${paras(sl.slice(4), 2)}<h3>${esc(tp.h)}</h3>${paras(tp.lines, 2)}<h3>${esc(ch.h)}</h3><ul>${li(ch.lines)}</ul><h3>${esc(re.h)}</h3><ul>${li(re.lines)}</ul>${paras(tr.lines, 2)}`
     });
@@ -338,7 +348,7 @@ function chapter(c, i, P, notesMap) {
     </div>`;
   }
 
-  return `<section class="r3-ch" id="${id}" data-title="${esc(title)}">${head(c, i)}${body}</section>`;
+  return `<section class="r3-ch" id="${id}" data-title="${esc(title)}">${head(c, i, statusMap[i])}${body}</section>`;
 }
 
 function compare(box) {

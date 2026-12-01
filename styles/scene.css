@@ -174,23 +174,29 @@ body.is-dragging .target.drag-target::after,
 }
 @media (max-width: 960px) {
   .edge-rail {
+    position: absolute;
     top: auto;
-    bottom: 14px;
-    right: 14px;
-    left: 14px;
+    bottom: 10px;
+    right: 10px;
+    left: 10px;
     width: auto;
     translate: none;
-    padding: 10px 14px;
+    padding: 8px 12px;
   }
+  .edge-rail .er-k { margin-bottom: 4px; font-size: 0.68rem; }
   .edge-rail ol {
     flex-direction: row;
-    flex-wrap: wrap;
-    gap: 8px 14px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 10px;
+    scrollbar-width: none;
   }
   .edge-rail li {
+    flex: none;
     border-top: 0;
     padding-top: 0;
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto auto;
+    white-space: nowrap;
   }
   .edge-rail li small { display: none; }
 }

@@ -1,63 +1,47 @@
 # Design system
 
-*Tara, Inom?* final build. The look in one line: **a bright, contemporary Filipino workroom in daylight, painted in gouache.** It should feel like a well-lit studio or a new café, not a museum basement or an old tavern. The editorial rooms (01, 03, 05) sit on warm paper and use the same painted objects as the workshop.
+*Tara, Inom?* flagship release build. The visual language centers on **an illuminated Filipino craft gallery in natural daylight**: clean gallery ivory (`#F8F5EE`) and warm white (`#FCFAF6`) archival surfaces, grounded by coffee ink (`#302720`), burnay clay (`#984D32`), botanical green (`#344F3C`), harvest gold (`#D4A45B`), and single crisp accent `--sili` (`#B84229`). Tactile `paper.jpg` texture is restricted strictly to physical paper artifacts (`.paper-surface` journal sheets, handwritten notes, artwork mats, and Memory Studio canvases) rather than used as a universal page backdrop.
 
 ## Principles
 
-1. **The room is the interface.** Visitors act on objects (pick up, pour, tilt, shake, stir, grind, open). There are no control panels. Buttons only appear where a real decision is being made, such as keeping or downloading a work.
-2. **Text belongs to the place.** Notes appear as museum tags beside objects, plaques on the wall, a guide's subtitle, or a caption in the room's voice. Long reading happens in the side panel or in Reading mode.
-3. **Daylight, not nostalgia.** Use clean whites, plaster, concrete, light hardwood and one or two material colours per room. Avoid sepia, parchment, vignettes and "vintage" textures.
-4. **One painted world.** Every object is a separate painted cut-out in the same gouache style and from the same light direction (upper left). Until a painting exists, a flat silhouette in the object's colour holds its place.
-5. **Honest sources.** Never generate a historical painting, an archival document, a Papakape product or a coffee bean. Where no real image was supplied, the feature is presented in text only, with no empty slot (see REMOVE-DEPENDENCIES.csv).
+1. **The room is the interface.** Visitors act directly on physical objects (pick up, pour, tilt, stir, grind, open). Contextual pointer states (`grab`, `grabbing`, `pour`) and drag-only target glows replace cluttered tabletop hint badges, paired with a quiet edge step rail.
+2. **Text belongs to the place.** Primary copy sits in concise editorial measures (45ch–60ch); extended essays live inside collapsible **Curator’s Note** drawers and *Ang Aklat ng Timpla*.
+3. **Daylight gallery surfaces.** Clean gallery ivory (`#F8F5EE`), natural linen (`#E9DCC6`), and warm archival white (`#FCFAF6`) keep photography and gouache illustrations crisp without heavy brown/amber cards or monospace metadata.
+4. **One painted world.** Every vessel, bottle, and hand illustration shares cohesive gouache lighting from the upper left.
+5. **Honest sources.** Never fabricate archival records, Papakape permission status, or missing product photographs. Collection IV creations and unillustrated historical episodes are explicitly presented in text only (`docs/REMOVE-DEPENDENCIES.csv`).
 
-## Type: two families
+## Type: two editorial families (zero monospace)
 
 | Role | Family | Use |
 |---|---|---|
-| Display | **Instrument Serif** (regular and italic) | Room titles, object names, Mang Isko's subtitles, artwork titles, big numbers (days, months) |
-| Text | **Geist** (400, 500) | Everything else: body, labels, buttons, metadata |
+| Display | **Fraunces** (300–500, roman and italic) | Room titles, section headings, object names, Mang Isko subtitles, artwork titles, big numerals |
+| Text & UI | **Plus Jakarta Sans** (400–700) | Body copy, buttons, tracked archival labels (`.meta-k`, `0.08em`), tabular numbers (`tabular-nums`) |
 
-- Sizes live in `styles/tokens.css`: `--t-hero` 56–132px, `--t-h1` 40–72px, `--t-h2` 28–40px, body 17px, small 14px.
-- Sentence case everywhere. No all-caps micro-labels and no letter-spaced kickers. A kicker is a short line in Geist at 13–15px in `--burnay`.
-- Italic display is reserved for titles of works (the visitor's or a collection's), room taglines, and handwriting (reflection notes on paper). Nowhere else.
+- Sizes live in `styles/tokens.css`: `--t-hero` 48–104px, `--t-h1` 32–52px, `--t-h2` 24–34px, body `--t-body` 16–17.5px, archival metadata `--t-meta` 11.5–12.5px.
+- Monospace fonts are deliberately excluded across the entire app, canvas exports, and journal HTML downloads.
 
-| Role | Style |
-|---|---|
-| Room title | display, 60–140px, tight leading (.9) |
-| Pull line | display roman, 28–44px; one per screen at most |
-| Tagline | display italic, 21–28px, `--ink-2` |
-| Body | text, 17–18px, line-height 1.6, measure ≤ 40em |
-| Kicker / label | text 500, 12.5–15px, `--burnay`, sentence case |
-| Museum label (on a work) | kicker + display 30px title + 15.5px text, on `#fbf5ea` with a `--burnay` rule at the left |
-| Handwriting | display italic in a blue-black ink (`#3a2a6a`) on lined `#fffaf0` paper with a strip of tape |
-- Filipino first, English beside it, never translated word for word. Example: *Ikaw naman.* above *Artisan Mode*.
-
-## Colour
+## Colour (`styles/tokens.css`)
 
 | Token | Hex | Meaning / where |
 |---|---|---|
-| `--sap` | `#F4EFE6` | default page (coconut-sap white) |
-| `--plaster` | `#ECE4D6` | workshop wall |
-| `--ceramic` | `#F7F6F2` | coffee-house white, cards, tags |
-| `--concrete` | `#D8D5CE` | plinths, counters |
-| `--ink` | `#1C1B18` | text, primary buttons |
-| `--ink-2` | `#55504A` | secondary text |
-| `--burnay` | `#9C5634` | earthenware; kickers, key notes |
-| `--indigo` | `#25336B` | inabel weave; bar counter |
-| `--palay` | `#E2B13C` | ripe rice; "this is a target" glow |
-| `--sili` | `#CF4429` | chili; the single sharp accent (focus, selection, pins) |
-| `--dahon` | `#2D5A44` | leaf |
-| `--calamansi` | `#B5C23C` | citrus |
-| `--kape` | `#3A2317` | coffee |
-| `--narra` | `#C69A6B` | light hardwood: shelves, counters |
-
-Rules: `--sili` is the only bright accent and appears in small amounts. Every room uses its surface colours plus one or two material colours: Room 02 is plaster, narra and indigo; Room 04 is ceramic, concrete and narra. Text on any surface must reach 4.5:1 contrast.
+| `--bg-ivory` (`--paper`) | `#F8F5EE` | default gallery canvas across all rooms |
+| `--surface-white` (`--card`) | `#FCFAF6` | archival labels, plaques, Studio panel |
+| `--surface-linen` (`--paper-2`) | `#E9DCC6` | recessed photography frames & tabletop mats |
+| `--ink` | `#302720` | primary coffee-ink typography & primary controls |
+| `--ink-2` | `#685B4F` | muted secondary ink (`>= 4.5:1` AA contrast) |
+| `--burnay` | `#984D32` | terracotta clay; kickers, active indicators |
+| `--dahon` | `#344F3C` | botanical green; completion states |
+| `--palay` | `#D4A45B` | harvest gold; ambient drag-target highlights |
+| `--sili` | `#B84229` | sharp chili accent (focus rings, active selection) |
+| `--line` / `--line-strong` | `#D8CFC1` / `#BFAEA0` | crisp 1px structural hairlines |
 
 ## Space and layout
 
-- **Scenes** are fixed logical worlds that scale to the screen (`src/core/stage.js`). Each object has a rectangle for the *wide* layout (landscape screens and projectors, 1600×900 per shot) and the *tall* layout (phones, 900×1600 per shot). The world sits on the floor of the screen; any spare height becomes wall.
-- **Reading surfaces** (panels, spreads, the studio column) use a 62–68ch measure, generous top padding (80–90px) and hairline rules (`--line`) instead of boxes.
-- Avoid rounded cards in grids, three-column feature rows, pills used as decoration, badges, glows and gradient buttons. The masthead nav and scene chips are the only pill shapes.
+- **Global 3-zone header**: minimal atmospheric gradient + hairline framing displaying brand title, centered clickable 5-room index (`01 Entrance` … `05 The Table`) on desktop, mobile room drawer (`<= 1020px`), plus Journal / Reading / Settings controls.
+- **Room continuity**: every room concludes with explicit Previous/Next room navigation (`roomSeq`).
+- **Editorial grids**: Room 04 *Papakape* places full-width horizontal collection headers (`.pk-col-h`) cleanly above responsive `3 / 2 / 1`-column `4:5` photo grids.
+- **5-stage progressive studio**: Room 04 *Memory Studio* pairs a sticky/docked painterly canvas (compositing `paper.jpg`, `studio-table.jpg`, atmospheres, sun shadows, vessels, and marks) with a focused 5-step wizard (`Memory` → `Atmosphere` → `Vessel & Drink` → `Marks` → `Title & Sign`) featuring Undo, Redo, Clear marks, and Reset.
+- **Responsive stages**: Rooms 02 and 04 provide focal camera presets (`.ws-cam`, `.bench-cam`) below `960px` so shelves, grinders, and vessels stay comfortably interactive on narrow screens.
 
 ## Affordances
 

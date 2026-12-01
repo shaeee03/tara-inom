@@ -10,7 +10,7 @@ import { sfx, unlock } from '../../core/audio.js';
 import { thumbURL } from '../../core/thumbs.js';
 import { collect, openJournal, printJournal, saveJournal } from '../../core/journal.js';
 import { drinkCanvas } from '../../components/artwork.js';
-import { paras, parts, find, sprite, go } from './kit.js';
+import { paras, parts, find, sprite, go, roomSeq } from './kit.js';
 
 const BOTTLE = { Tuba: 'bar-tuba', Lambanog: 'bar-lambanog', Bahalina: 'bar-bahalina', Basi: 'bar-basi', Tapuy: 'bar-tapuy', Laksoy: 'bar-laksoy', Kinutil: 'bar-tuba', Mangganog: 'bar-coupe' };
 const ARTS = [
@@ -72,7 +72,7 @@ export function mount(host) {
       <div class="r5-objs" role="list"></div>
     </div>
     <div class="r5-under">
-      <div class="r5-label" aria-live="polite"></div>
+      <div class="r5-label paper-surface" aria-live="polite"></div>
       <div class="r5-hp">
         <p class="r5-pull d">${esc(P.hapag[7])} ${esc(P.hapag[8])}</p>
         <p>${esc(P.hapag[2])} ${esc(P.hapag[3])}</p>
@@ -116,7 +116,7 @@ export function mount(host) {
       <p>${esc(find(H, 'Leave Something').lines.slice(0, 2).join(' '))}</p>
       <p class="src">Kept in this browser only.</p>
     </div>
-    <form class="r5-form">
+    <form class="r5-form paper-surface">
       ${H.filter(p => p.level === 3 && p.lines.some(l => /text field/i.test(l))).map((p, i) => `<label><span>${esc(p.h)}</span><textarea rows="2" name="f${i}" ${i < 2 ? 'required' : ''} maxlength="400"></textarea></label>`).join('')}
       <fieldset><legend>Where should it rest?</legend>${opt.map((l, i) => `<label class="opt"><input type="radio" name="share" value="${i}" ${i ? 'checked' : ''}> ${i ? 'Set it on the table below, without my name' : esc(l)}</label>`).join('')}</fieldset>
       <button class="btn solid">Iwan ang aking kuwento</button>
@@ -147,6 +147,7 @@ export function mount(host) {
       <button class="btn" data-curators>Meet the curators</button>
       <button class="btn" data-read>Explore our sources</button>
     </div>
+    ${roomSeq({ prev: { id: 'coffee', n: '04', t: 'Mula Tagay Hanggang Tasa' } })}
   </footer>`;
   host.append(pg);
 
@@ -264,16 +265,25 @@ function things() {
 
 async function drawTable(pg, alive) {
   const box = pg.querySelector('.r5-objs'), label = pg.querySelector('.r5-label');
-  const xs = things();
+  const m = collect(), xs = things();
+  const guide = () => {
+    const rooms = [
+      ['Room 02 · Workshop & Bar', m.ex.length + m.works.filter(w => w.kind === 'drink').length > 0, '#workshop'],
+      ['Room 03 · Histories', m.hist.length > 0, '#history'],
+      ['Room 04 · Coffee & Memory Studio', m.cups.length + m.works.filter(w => w.kind !== 'drink').length > 0, '#coffee'],
+    ];
+    if (rooms.every(r => r[1])) return '';
+    return `<div class="r5-guide"><p class="meta-k">Gathered across the rooms</p><ul class="r5-guide-list">${rooms.map(([name, ok, href]) => `<li class="${ok ? 'done' : ''}"><span>${ok ? '✓ ' : ''}${esc(name)}</span><a href="${href}">${ok ? 'Revisit →' : 'Explore →'}</a></li>`).join('')}</ul></div>`;
+  };
   if (!xs.length) {
     box.innerHTML = `<div class="r5-empty" role="listitem"><span class="obj" style="left:24%;bottom:${STAND}%;height:17%">${sprite('bar-tagayan')}</span>
-      <span class="r5-card" style="left:41%;bottom:${STAND - 1}%"><b>Wala pa rito.</b> The table is set and waiting. What you find and make in the other rooms will be laid out here.</span></div>`;
-    label.innerHTML = `<p class="meta-k lk">The table</p><h3>Nothing yet</h3><p>One glass, waiting. Start at the workbench in Room 02 or the coffee bench in Room 04; whatever you keep comes back here.</p><p><a href="#workshop">Go to the workshop →</a></p>`;
+      <span class="r5-card paper-surface" style="left:41%;bottom:${STAND - 1}%"><b>Wala pa rito.</b> The table is set and waiting. What you find and make in the other rooms will be laid out here.</span></div>`;
+    label.innerHTML = `<p class="meta-k lk">The table</p><h3>Nothing gathered yet</h3><p>One glass, waiting. Whatever you ferment, brew, draw, or compose in the other rooms will return here.</p>${guide()}`;
     return;
   }
   const n = xs.length, L = 6, R = 70, step = n > 1 ? (R - L) / (n - 1) : 0;
   box.innerHTML = xs.map((x, i) => `<button class="obj ${x.t}" role="listitem" data-i="${i}" style="left:${(n > 1 ? L + i * step : 38).toFixed(1)}%;bottom:${x.t === 'note' ? STAND - 4 : STAND}%;height:${x.h}%;${x.t === 'note' ? `--r:${i % 2 ? 5 : -4}deg` : ''}" aria-label="${esc(x.title || '')}: ${esc(x.k)}">${
-    x.t === 'note' ? `<span class="paper">${esc(String(x.title || '').slice(0, 50))}</span>` : x.t === 'frame' ? '<span class="fr"><i></i></span>' : x.t === 'drink' ? '' : sprite(x.id)}</button>`).join('');
+    x.t === 'note' ? `<span class="paper paper-surface">${esc(String(x.title || '').slice(0, 50))}</span>` : x.t === 'frame' ? '<span class="fr"><i></i></span>' : x.t === 'drink' ? '' : sprite(x.id)}</button>`).join('');
 
   await Promise.all(xs.map(async (x, i) => {
     const b = box.querySelector(`[data-i="${i}"]`);
@@ -289,7 +299,7 @@ async function drawTable(pg, alive) {
   };
   box.onclick = e => { const b = e.target.closest('.obj'); if (b) { sfx('tap'); show(+b.dataset.i); } };
   box.onfocusin = e => { const b = e.target.closest('.obj'); if (b) show(+b.dataset.i); };
-  label.innerHTML = `<p class="meta-k lk">The table</p><h3>${xs.length} ${xs.length === 1 ? 'thing' : 'things'} from your visit</h3><p>Choose anything on the table to read its accession label.</p>`;
+  label.innerHTML = `<p class="meta-k lk">The table</p><h3>${xs.length} ${xs.length === 1 ? 'thing' : 'things'} from your visit</h3><p>Select any object on the table to inspect its accession label.</p>${guide()}`;
 }
 
 async function drawJournal(pg, alive) {
@@ -322,6 +332,6 @@ async function drawJournal(pg, alive) {
 
 function drawNotes(pg, fresh = false) {
   const rs = (state.reflections || []).filter(r => r.share), box = pg.querySelector('.r5-shared .notes');
-  box.innerHTML = rs.length ? rs.slice(-6).reverse().map((r, i) => `<blockquote class="${fresh && !i ? 'new' : ''}" style="--r:${[-1.4, 1.1, -0.8, 1.5, -1.1, 0.6][i]}deg"><p>${esc(r.a)}</p>${r.b ? `<p class="b">${esc(r.b)}</p>` : ''}${r.c ? `<cite>Para kay ${esc(r.c)}</cite>` : ''}</blockquote>`).join('')
+  box.innerHTML = rs.length ? rs.slice(-6).reverse().map((r, i) => `<blockquote class="paper-surface ${fresh && !i ? 'new' : ''}" style="--r:${[-1.4, 1.1, -0.8, 1.5, -1.1, 0.6][i]}deg"><p>${esc(r.a)}</p>${r.b ? `<p class="b">${esc(r.b)}</p>` : ''}${r.c ? `<cite>Para kay ${esc(r.c)}</cite>` : ''}</blockquote>`).join('')
     : '<p class="empty">No notes on this table yet.</p>';
 }

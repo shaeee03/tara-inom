@@ -45,9 +45,24 @@ export function mount(host, sub) {
 function bench(box) {
   const scene = el('section', { class: 'scene coffee', 'aria-label': 'The coffee bench' });
   box.append(scene);
-  const SHOT = { bench: [160, 100, 3040, 1710] };
-  const stage = createStage(scene, { worlds: { wide: [3200, 1800], tall: [3200, 1800] }, shots: { wide: SHOT, tall: SHOT }, start: 'bench' });
+  const WIDE = { bench: [160, 100, 3040, 1710], jars: [160, 100, 3040, 1710], brew: [160, 100, 3040, 1710] };
+  const TALL = { bench: [160, 100, 3040, 1710], jars: [860, 320, 2260, 1180], brew: [960, 800, 2140, 1000] };
+  const stage = createStage(scene, { worlds: { wide: [3200, 1800], tall: [3200, 1800] }, shots: { wide: WIDE, tall: TALL }, start: 'bench' });
   stage.world.prepend(el('img', { class: 'room-bg', src: img('cf-bg'), alt: '', draggable: 'false' }));
+
+  const cam = el('div', { class: 'bench-cam', role: 'group', 'aria-label': 'Coffee bench view' },
+    `<button type="button" data-cam="bench" aria-pressed="true">Full Bench</button>
+     <button type="button" data-cam="jars" aria-pressed="false">Jars &amp; Grinder</button>
+     <button type="button" data-cam="brew" aria-pressed="false">Pour &amp; Serve</button>`);
+  scene.append(cam);
+  cam.querySelectorAll('button').forEach(b => {
+    b.onclick = () => {
+      sfx('tap');
+      stage.go(b.dataset.cam);
+      cam.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    };
+  });
+
   const K = kit(stage);
   const ctx = { stage, scene, K };
   ctx.say = caption(stage, { wide: [900, 260, 860, 300], tall: [900, 260, 860, 300] });

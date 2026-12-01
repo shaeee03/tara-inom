@@ -6,21 +6,20 @@ All five rooms are built on the consolidated asset library (67 images) plus the 
 
 | Room | What you do |
 |---|---|
-| 01 Tara, Inom? | A painted room with a bench and two glasses: bring one glass to the other and they clink ("Tara, inom?"); the way in is always open. The hands behind three drinks appear as you scroll; the curator's note and lenses open on request; the five rooms stand on the same table that returns in Room 05 |
-| 02 Ang Sining ng Pagtitimpla | Two separate rooms, switched from the side column (which also holds the Aklat ng Timpla). **Paglikha:** a five-step first lesson (sap → cloth → wait → still → fire), then free exploration; each transformation lights the vessel it happened in. **Pagtitimpla:** *Matuto muna* (default) has one order for each of the eight drinks in the Aklat; *Ikaw naman* is free play. Bottles leave the shelf, tilt about their shoulder and pour from the mouth |
-| 03 Sa Bawat Salin, May Kasaysayan | Six chapters, each laid out differently: an object study with three points to examine, a gathering table, the Basi Revolt with the jar and cane, two before/after sliders (drag or arrow keys), a quiet kettle with steam, and a question to answer. The illustrations are labelled as illustrations, not historical sources |
-| 04 Mula Tagay Hanggang Tasa | Coffee bench (beans → grind → bloom and pour → serve → latte art on a real fluid surface), the Papakape case study, and the Memory Studio (undo, saved with its picture) |
-| 05 Sandali Lang, Maupo Ka Muna | Pull the chair in; the long table holds what you actually made and found (bottles, your drinks repainted from their recipes, cups, framed memories, notes), each with a museum label; six ways craftsmanship approaches art; four paintings of hands; your visual journal (print or save as one HTML file); a handwritten reflection kept in this browser; a last toast on the entrance bench with the same two glasses |
+| 01 Tara, Inom? | A painted room with a bench and two glasses: bring one glass to the other and they clink ("Tara, inom?"); the way in is always open. Includes the interactive 4-material transformation exhibit (*From harvest to vessel*), curator's note drawers, and the five-room map over the long table |
+| 02 Ang Sining ng Pagtitimpla | Two stations switched from the side rail (which also holds *Ang Aklat ng Timpla*), guided by a quiet edge step rail and contextual cursors. **Paglikha:** five-step first lesson then free exploration with fermentation, barok aging, and distillation. **Pagtitimpla:** *Matuto muna* (eight orders) and *Ikaw naman* (free pour) |
+| 03 Sa Bawat Salin, May Kasaysayan | Six art-first chapters led by large framed archival illustrations & plates with inspect lightbox zoom, hotspots, gathering table, before/after comparison sliders, quiet steaming kettle, and interactive poll |
+| 04 Mula Tagay Hanggang Tasa | **Coffee Bench** (beans → grind → bloom & pour → serve → latte art), **Papakape Case Study** (horizontal collection headers above 3/2/1-col 4:5 spreads + Collection IV text-only archive), and the **5-stage Memory Studio** (progressive workspace, painterly canvas, Undo/Redo/Reset, PNG card export) |
+| 05 Sandali Lang, Maupo Ka Muna | Pull the chair in; inspect your saved drinks, cups, discoveries, and framed memories on *ang hapag* with incomplete-visit room guidance; four paintings of hands; printable/exportable visual journal; handwritten reflection sheet; closing two-glass toast |
 
 ## Run it
 
 ```bash
-cd tara-inom
-python3 -m http.server 8000      # ES modules need http://, not file://
-# open http://localhost:8000
+npm install
+npm start       # runs Express server on http://localhost:3000 (or npx serve .)
 ```
 
-There is no build step. To deploy, upload the folder to any static host. The site is designed for laptops and projectors.
+There is no build step—pure ES modules run directly in the browser. Both desktop (`1920×1080` down to `1024px`) and mobile (`<= 1020px`, with drawer navigation and Workshop/Bench focal camera presets) are supported.
 
 ## How the bar works
 
