@@ -40,7 +40,7 @@ export function mountStudio(box) {
   ov.innerHTML = `<div class="st-canvas"><canvas width="900" height="1100" aria-label="Your composition. Drag materials into the vessel, marks anywhere, and the sun along the sky."></canvas>
       <p class="st-under"><button class="linkish" data-undo>Undo</button> · <button class="linkish" data-clear-marks>Clear marks</button> · <span>Drag a mark off the picture to remove it.</span></p></div>
     <div class="st-col">
-      <header><p class="k">Room 04 · Mula sa Alaala</p><h2 class="d">${esc(head)}</h2><p class="tg">${esc(sub)}</p>${S.slice(2, 6).filter(l => l !== '---').map(l => `<p>${inline(l)}</p>`).join('')}</header>
+      <header><p class="meta-k">Room 04 · Mula sa Alaala</p><h2 class="d">${esc(head)}</h2><p class="tg">${esc(sub)}</p>${S.slice(2, 6).filter(l => l !== '---').map(l => `<p>${inline(l)}</p>`).join('')}</header>
       <section><h3><span>I</span> ${esc(sec.I.h)}</h3>${sec.I.p.map(l => `<p>${inline(l)}</p>`).join('')}
         <ul class="words one" data-k="insp">${Object.keys(INSP).map(k => `<li><button aria-pressed="false" data-v="${esc(k)}"><b>${esc(k)}</b><small>${esc(sec.I.opts[k] || '')}</small></button></li>`).join('')}</ul>
         <label class="field"><span>Tell us about your memory.</span><textarea rows="3" data-f="text" maxlength="400"></textarea></label></section>
@@ -139,7 +139,7 @@ export function mountStudio(box) {
     const fin = ov.querySelector('.st-final'); const mats = M.layers.map(l => l.name); const insp = M.insp === 'Sariling Alaala' || !M.insp ? (M.text || 'A memory of my own') : M.insp + (M.text ? ` — ${M.text}` : '');
     const after = S.slice(S.indexOf('Collection: Mga Alaala Natin') + 2).filter(l => !l.startsWith('[') && l !== '---');
     const disclaimer = after.pop();
-    fin.hidden = false; fin.innerHTML = `<div class="work-label"><p class="work-k">${esc(S[96].replace('## ', ''))}</p><h2 class="d"><i>${esc(M.title || 'Walang Pamagat')}</i></h2><p class="work-a">by ${esc(M.artist || 'Bisita')}</p>
+    fin.hidden = false; fin.innerHTML = `<div class="work-label"><p class="meta-k work-k">${esc(S[96].replace('## ', ''))}</p><h2 class="d"><i>${esc(M.title || 'Walang Pamagat')}</i></h2><p class="work-a">by ${esc(M.artist || 'Bisita')}</p>
       <dl><dt>Medium</dt><dd>Virtual sensory composition</dd><dt>Materials</dt><dd>${esc([...new Set(mats)].join(', '))}</dd><dt>Inspiration</dt><dd>${esc(insp)}</dd>${M.ded ? `<dt>Dedication</dt><dd>${esc(M.ded)}</dd>` : ''}${M.stmt ? `<dt>Statement</dt><dd>${esc(M.stmt)}</dd>` : ''}<dt>Character</dt><dd>${esc([M.color, ...M.senses, M.texture, M.atmos].filter(Boolean).join(', ') || 'Left open')}</dd><dt>Collection</dt><dd>Mga Alaala Natin</dd></dl>
       ${after.map(l => `<p>${inline(l)}</p>`).join('')}<p class="src">${esc(disclaimer || '')}</p>
       <div class="work-act"><button class="btn solid" data-save>Save my artwork to the journal</button><button class="btn" data-dl>Download the card</button><button class="btn" data-again>Create another memory</button><a class="btn" href="#table">Continue to the shared table</a></div><p class="work-saved" hidden></p></div>`;
