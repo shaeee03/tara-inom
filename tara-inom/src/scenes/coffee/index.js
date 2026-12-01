@@ -1,0 +1,51 @@
+// Room 04 · Mula Tagay Hanggang Tasa. Three views, one room:
+//   #coffee            the coffee bench (painted scene, cf-bg)
+//   #coffee/papakape   the Papakape case study (paper page with the ten supplied photographs)
+//   #coffee/studio     the Memory Studio (on the painted studio table, st-bg)
+import T from '../../content.js';
+import { el, esc, md, panel, inline, $ } from '../../core/dom.js';
+import { createStage } from '../../core/stage.js';
+import { img } from '../../core/assets.js';
+import { ambience, sfx } from '../../core/audio.js';
+import { kit, caption } from '../../components/kit.js';
+import { mountBench } from './bench.js';
+import { mountPapakape } from './papakape.js';
+import { mountStudio } from './studio.js';
+
+export function mount(host, sub) {
+  host.innerHTML = '';
+  const room = el('div', { class: 'room coffee-room' }); host.append(room);
+  const nav = el('nav', { class: 'subnav', 'aria-label': 'Room 04' }, `<a href="#coffee" data-v="">Mula sa Kamay <small>the coffee bench</small></a><a href="#coffee/papakape" data-v="papakape">Mula sa Alaala <small>Papakape</small></a><a href="#coffee/studio" data-v="studio">Ano ang Lasa ng Alaala Mo? <small>Memory Studio</small></a><button class="chip" data-room>About this room</button>`);
+  room.append(nav);
+  nav.querySelector('[data-room]').onclick = () => panel('Room 04 · Mula Tagay Hanggang Tasa', roomHTML(), 'reader');
+  let view = null, stop = null;
+  const show = v => {
+    v = v || ''; if (v === view) return; stop && stop(); stop = null; view = v; room.querySelector('.view')?.remove(); $('.find')?.remove();
+    nav.querySelectorAll('a').forEach(a => a.dataset.v === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    const box = el('div', { class: 'view' }); room.append(box); scrollTo(0, 0);
+    if (v === 'papakape') stop = mountPapakape(box); else if (v === 'studio') stop = mountStudio(box); else stop = bench(box);
+  };
+  show(sub); ambience('coffee');
+  const cleanup = () => { stop && stop(); $('.find')?.remove(); document.querySelector('.latte')?.remove(); ambience(null); room.remove(); };
+  cleanup.sub = show; return cleanup;
+}
+
+function bench(box) {
+  const scene = el('section', { class: 'scene coffee', 'aria-label': 'The coffee bench' }); box.append(scene);
+  const SHOT = { bench: [160, 100, 3040, 1710] };
+  const stage = createStage(scene, { worlds: { wide: [3200, 1800], tall: [3200, 1800] }, shots: { wide: SHOT, tall: SHOT }, start: 'bench' });
+  stage.world.prepend(el('img', { class: 'room-bg', src: img('cf-bg'), alt: '', draggable: 'false' }));
+  const K = kit(stage); const ctx = { stage, scene, K };
+  ctx.say = caption(stage, { wide: [900, 270, 860, 300], tall: [900, 270, 860, 300] });
+  ctx.card = (html, actions = []) => {
+    let c = $('.find'); if (!c) { c = el('div', { class: 'find light', role: 'status' }); document.body.append(c); }
+    c.className = 'find light on'; c.innerHTML = `${html}<div class="row">${actions.map((a, i) => `<button class="${i ? 'ghost' : ''}" data-a="${i}">${esc(a[0])}</button>`).join('')}</div>`;
+    c.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { c.classList.remove('on'); actions[+b.dataset.a][1](); });
+  };
+  const stopB = mountBench(ctx);
+  return () => { stopB(); stage.destroy(); scene.remove(); };
+}
+function roomHTML() {
+  const P = T.p4; const c = P.coffees.map(x => `<h4>${esc(x.no)} · ${esc(x.name)}</h4><p class="tagline">${esc(x.tag)}</p>${x.origin.map(l => `<p>${inline(l)}</p>`).join('')}`).join('');
+  return md(P.entrance) + md(P.act1) + md(P.collectionIntro) + c + md(P.coffeeClose) + md(P.sensory) + md(P.act2) + md(P.latte) + md(P.act3) + md(P.papakapeClose) + md(P.studio.slice(0, 6)) + md(P.return);
+}

@@ -1,0 +1,33 @@
+/* Tara, Inom? — design tokens. The painted workshop (wk-bg) sets the palette for the whole site. */
+:root{
+  /* paper and plaster */
+  --paper:#F3EADB;      /* page: warm ivory paper */
+  --paper-2:#EADCC5;    /* deeper paper, rules, plinths */
+  --plaster:#EFE3CF;    /* painted wall */
+  --card:#FBF6EC;       /* tags, labels */
+  --ink:#2A211A;        /* text: warm near-black */
+  --ink-2:#6A5A4B;      /* secondary text */
+  --line:#2A211A22;
+  /* materials from the painting */
+  --honey:#B86F35;      /* narra counter, honey wood */
+  --honey-2:#D89A5B;
+  --indigo:#2E3D72;     /* tiled counter front, inabel */
+  --burnay:#9A5332;     /* earthenware */
+  --chalk:#2D3338;      /* chalkboard */
+  --sili:#B7412A;       /* the single sharp accent: focus, selection */
+  --dahon:#4E6B3A;
+  --kape:#3A2317;
+  /* type: two families */
+  --display:"Instrument Serif",ui-serif,Georgia,serif;
+  --text:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --t-hero:clamp(64px,9vw,140px);
+  --t-h1:clamp(44px,5vw,76px);
+  --t-h2:clamp(30px,3vw,42px);
+  --t-body:18px;
+  /* motion */
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --ease-back:cubic-bezier(.3,1.5,.5,1);
+  --fast:.18s;--mid:.45s;--slow:.9s;
+  /* aliases kept for older rules */
+  --sap:var(--paper);--ceramic:var(--card);--concrete:var(--paper-2);--narra:var(--honey);--palay:#D9A441;
+}
