@@ -96,6 +96,7 @@ export function mountStudio(box) {
     layers: [],
     marks: [],
     vessel: 'bar-baso',
+    mixed: false,
     sun: 0.28,
     title: '',
     ded: '',
@@ -107,6 +108,8 @@ export function mountStudio(box) {
   let undoStack = [];
   let redoStack = [];
   let signed = false;
+  let swirlPhase = 0.4;
+  let swirlRAF = null;
 
   const snap = () => JSON.stringify(M);
   const pushUndo = () => {
@@ -117,9 +120,10 @@ export function mountStudio(box) {
   };
   const restore = json => {
     M = JSON.parse(json);
+    M.mixed = !!M.mixed;
     syncControls();
-    render();
     syncToolbar();
+    render();
   };
 
   const wrapEl = el('div', { class: 'studio-wrap' });
@@ -278,6 +282,27 @@ export function mountStudio(box) {
   prevBtn.onclick = () => { sfx('tap'); setStage(curStage - 1); };
   nextBtn.onclick = () => { sfx('tap'); setStage(curStage + 1); };
 
+  function animateSwirl() {
+    if (swirlRAF) cancelAnimationFrame(swirlRAF);
+    if (still()) {
+      swirlPhase += 1.6;
+      render();
+      return;
+    }
+    const startPhase = swirlPhase;
+    const t0 = performance.now();
+    const dur = 520;
+    const step = now => {
+      const p = Math.min(1, (now - t0) / dur);
+      const ease = 1 - Math.pow(1 - p, 3);
+      swirlPhase = startPhase + ease * 2.4;
+      render();
+      if (p < 1) swirlRAF = requestAnimationFrame(step);
+      else swirlRAF = null;
+    };
+    swirlRAF = requestAnimationFrame(step);
+  }
+
   function syncToolbar() {
     ov.querySelector('[data-undo]').disabled = undoStack.length === 0;
     ov.querySelector('[data-redo]').disabled = redoStack.length === 0;
@@ -286,18 +311,55 @@ export function mountStudio(box) {
     if (cnt) cnt.textContent = `(${M.layers.length} / 8 layers)`;
     const layerBox = ov.querySelector('.st-layers');
     if (layerBox) {
-      layerBox.innerHTML = M.layers.length
-        ? `<p class="meta-k">Layers in vessel</p><div class="st-chips">${M.layers.map((l, i) => `<button type="button" class="st-chip" data-rm-layer="${i}" aria-label="Remove ${esc(l.name)}"><i style="background:${l.color}"></i>${esc(l.name)} <span aria-hidden="true">×</span></button>`).join('')}</div>`
-        : '<p class="src">No beverage layers added yet — pick or drag a flavor above.</p>';
+      if (!M.layers.length) {
+        layerBox.innerHTML = '<p class="src">No beverage layers added yet — pick or drag a flavor above.</p>';
+        return;
+      }
+      const canMix = M.layers.length >= 2;
+      const mixState = M.layers.length < 2
+        ? 'Single pour · add another flavor to mix'
+        : M.mixed
+          ? 'Mixed · swirled blend'
+          : 'Unmixed · distinct layers';
+      layerBox.innerHTML = `
+        <p class="meta-k">Layers in vessel</p>
+        <div class="st-chips">${M.layers.map((l, i) => `<button type="button" class="st-chip" data-rm-layer="${i}" aria-label="Remove ${esc(l.name)}"><i style="background:${l.color}"></i>${esc(l.name)} <span aria-hidden="true">×</span></button>`).join('')}</div>
+        <div class="st-mix-row">
+          <button type="button" class="btn${M.mixed ? '' : ' solid'}" data-mix ${canMix ? '' : 'disabled'}>${M.mixed ? 'Stir again · Haluin' : 'Haluin · Mix drink'}</button>
+          ${M.mixed && canMix ? '<button type="button" class="linkish" data-unmix>Separate back into layers</button>' : ''}
+          <span class="st-mix-state">${esc(mixState)}</span>
+        </div>`;
       layerBox.querySelectorAll('[data-rm-layer]').forEach(b => {
         b.onclick = () => {
           pushUndo();
           M.layers.splice(+b.dataset.rmLayer, 1);
+          if (M.layers.length < 2) M.mixed = false;
           sfx('drop');
           syncToolbar();
           render();
         };
       });
+      const mixBtn = layerBox.querySelector('[data-mix]');
+      if (mixBtn) {
+        mixBtn.onclick = () => {
+          if (M.layers.length < 2) return;
+          pushUndo();
+          M.mixed = true;
+          sfx('plop');
+          syncToolbar();
+          animateSwirl();
+        };
+      }
+      const unmixBtn = layerBox.querySelector('[data-unmix]');
+      if (unmixBtn) {
+        unmixBtn.onclick = () => {
+          pushUndo();
+          M.mixed = false;
+          sfx('tap');
+          syncToolbar();
+          render();
+        };
+      }
     }
   }
 
@@ -441,12 +503,14 @@ export function mountStudio(box) {
     c.fillStyle = 'rgba(48, 39, 32, 0.18)';
     c.fillRect(0, tableY, W, 2);
 
-    // Directional shadow cast opposite the sun position
+    // Directional shadow cast opposite the sun position (scaled per vessel footprint)
     const dx = (W / 2 - sx) * 0.45;
+    const shadowRX = M.vessel === 'bar-tagayan' ? 104 : M.vessel === 'bar-baso' ? 116 : M.vessel === 'cf-cup' ? 142 : 128;
+    const footOffsetX = M.vessel === 'cf-cup' ? -24 : 0;
     c.save();
-    c.fillStyle = 'rgba(38, 26, 18, 0.22)';
+    c.fillStyle = 'rgba(38, 26, 18, 0.18)';
     c.beginPath();
-    c.ellipse(W / 2 + dx * 0.6, tableY + 12, 168 + Math.abs(dx) * 0.25, 22, 0, 0, Math.PI * 2);
+    c.ellipse(W / 2 + footOffsetX + dx * 0.55, tableY + 10, shadowRX + Math.abs(dx) * 0.16, 17, 0, 0, Math.PI * 2);
     c.fill();
     c.restore();
 
@@ -456,7 +520,8 @@ export function mountStudio(box) {
     await paintWork(off, {
       vessel: M.vessel,
       layers: layers.map(l => ({ ...l, amount: Math.min(2.4, 9.5 / layers.length) })),
-      blended: M.texture !== 'Layered' && layers.length > 0 && M.texture !== '',
+      blended: !!M.mixed && layers.length > 0,
+      swirlPhase,
       bg: null,
       plinth: false,
       texture: M.texture,
@@ -544,6 +609,10 @@ export function mountStudio(box) {
       } else {
         const on = M[k] !== v;
         M[k] = on ? v : '';
+        if (k === 'texture' && v === 'Layered' && on) {
+          M.mixed = false;
+          syncToolbar();
+        }
         ul.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(on && x === b)));
       }
       sfx('drop');
@@ -573,6 +642,7 @@ export function mountStudio(box) {
     if (!m || M.layers.length >= 8) return;
     pushUndo();
     M.layers.push({ key: id, color: m[2], name: m[1], amount: 1 });
+    M.mixed = false;
     sfx('plop');
     syncToolbar();
     render();
@@ -785,11 +855,14 @@ export function mountStudio(box) {
         title: M.title || 'Walang Pamagat',
         artist: M.artist,
         materials: mats,
+        layers: M.layers.map(l => ({ color: l.color, amount: +(Math.min(2.4, 9.5 / M.layers.length)).toFixed(3) })),
         color: mix(M.layers),
         inspiration: insp,
         statement: M.stmt || '',
         dedication: M.ded || '',
         vesselId: M.vessel,
+        mixed: !!M.mixed,
+        blended: !!M.mixed,
         date: Date.now(),
       });
       putThumb(id, cv, 560);
@@ -809,7 +882,7 @@ export function mountStudio(box) {
         title: M.title || 'Walang Pamagat',
         artist: M.artist || 'Bisita',
         line: `Virtual sensory composition. ${[...new Set(mats)].join(', ')}. Inspired by ${insp}.`,
-        words: [M.atmos, M.texture].filter(Boolean).join(' · ') || 'Mga Alaala Natin',
+        words: [M.atmos, M.texture, M.layers.length > 1 ? (M.mixed ? 'Mixed (swirled)' : 'Layered') : ''].filter(Boolean).join(' · ') || 'Mga Alaala Natin',
         obs: M.stmt || (M.ded ? 'For ' + M.ded : ''),
         kicker: 'Tara, Inom? · Room 04 · Mga Alaala Natin',
       });
@@ -837,7 +910,10 @@ export function mountStudio(box) {
     };
   };
 
-  return () => wrapEl.remove();
+  return () => {
+    if (swirlRAF) cancelAnimationFrame(swirlRAF);
+    wrapEl.remove();
+  };
 }
 
 function steps(S) {

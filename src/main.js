@@ -3,8 +3,10 @@ import T from './content.js';
 import { $, el, esc, inline, md, panel, initFootnotes, still } from './core/dom.js';
 import { preload } from './core/assets.js';
 import { state, save, on } from './core/state.js';
-import { setSound, setVolume, unlock, sfx } from './core/audio.js';
+import { setSound, setVolume, unlock, sfx, ambience } from './core/audio.js';
 import { openJournal } from './core/journal.js';
+import { initStains, clearStains } from './core/stains.js';
+import { curatorsHTML } from './scenes/pages/kit.js';
 
 const ROOMS = [
   { n: '01', id: 'entrance', short: 'Entrance', t: 'Tara, Inom?', preload: ['en-room'], load: () => import('./scenes/pages/entrance.js') },
@@ -113,6 +115,7 @@ async function route() {
 
   document.body.dataset.room = room.id;
   document.title = `${room.t} · Tara, Inom?`;
+  ambience(room.id);
   if (current === room.id && cleanup && cleanup.sub) { cleanup.sub(sub); return; }
 
   const token = ++routeToken;
@@ -127,6 +130,7 @@ async function route() {
 
   cleanup && cleanup();
   cleanup = null;
+  clearStains();
   root.innerHTML = '';
   current = room.id;
   scrollTo(0, 0);
@@ -182,7 +186,7 @@ function reader(goto) {
   const refs = Object.entries(T.refs).map(([i, r]) => `<li id="ref-${i}">[${i}] ${esc(r.t)}${r.u ? ` <a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.l || 'Link')}</a>` : ''}</li>`).join('');
   panel('Reading mode', `<nav class="rtoc">${sec.map((s, i) => `<a href="#" data-go="r${i}">${esc(s[0])}</a>`).join('')}<a href="#" data-go="rrefs">References</a></nav>
     ${sec.map((s, i) => `<section id="r${i}" class="rsec"><h2 class="d">${esc(s[0])}</h2>${render(s[1])}</section>`).join('')}
-    <section class="rsec">${md(T.global.disclaimer)}${md(T.global.about)}${md(T.global.ack)}</section>
+    <section class="rsec">${md(T.global.disclaimer)}${curatorsHTML()}</section>
     <section id="rrefs" class="rsec"><h2 class="d">References</h2><ol class="refs">${refs}</ol></section>`, 'reader wide');
   if (goto) setTimeout(() => document.getElementById(goto)?.scrollIntoView(), 350);
   $('#panel .rtoc').onclick = e => {
@@ -212,13 +216,14 @@ document.body.classList.toggle('still', !!state.settings.still);
 addEventListener('pointerdown', unlock, { once: true });
 addEventListener('keydown', unlock, { once: true });
 initFootnotes();
+initStains();
 route();
 document.addEventListener('ti:open', e => ({
   journal,
   settings,
   reader: () => reader(),
   sources: () => reader('rrefs'),
-  curators: () => panel('Meet the curators', md(T.global.about) + md(T.global.ack) + md(T.global.disclaimer), 'reader')
+  curators: () => panel('Meet the curators', curatorsHTML() + md(T.global.disclaimer), 'reader')
 }[e.detail]?.()));
 on(type => {
   if (type === 'creation' || type === 'found') {

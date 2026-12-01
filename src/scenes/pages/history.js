@@ -30,12 +30,12 @@ export function mount(host) {
         <button class="linkish" data-open-note="intro">Read Curator’s Note →</button>
       </div>
     </div>
-    <ol class="r3-index">${CH.map((c, i) => `<li><a href="#ch${i + 1}" data-go="#ch${i + 1}"><span class="meta-k">${c.n}</span><b>${esc(c.lines[0].replace('# ', ''))}</b><i>${ERA[i]}</i></a></li>`).join('')}</ol>
+    <ol class="r3-index">${CH.map((c, i) => `<li style="--i:${i}"><a href="#ch${i + 1}" data-go="#ch${i + 1}"><span class="meta-k">${c.n}</span><b>${esc(c.lines[0].replace('# ', ''))}</b><i>${ERA[i]}</i></a></li>`).join('')}</ol>
   </header>
   <div class="r3-wrap">
     <nav class="r3-rail" aria-label="Chapters">
       <div class="gauge"><i></i></div>
-      <ol>${CH.map((c, i) => `<li><a href="#ch${i + 1}" data-go="#ch${i + 1}"><span class="meta-k">${c.n}</span>${esc(c.lines[0].replace('# ', ''))}</a></li>`).join('')}</ol>
+      <ol>${CH.map((c, i) => `<li style="--i:${i}"><a href="#ch${i + 1}" data-go="#ch${i + 1}"><span class="meta-k">${c.n}</span>${esc(c.lines[0].replace('# ', ''))}</a></li>`).join('')}</ol>
     </nav>
     <div class="r3-chs">${CH.map((c, i) => chapter(c, i, P, notesMap)).join('')}</div>
   </div>

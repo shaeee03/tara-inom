@@ -7,9 +7,9 @@ import { MANIFEST } from '../assets/manifest.js';
 /** A canvas of the drink in its glass, transparent background. */
 export async function drinkCanvas(c, size = 300) {
   const cv = document.createElement('canvas'); cv.width = size; cv.height = Math.round(size * 1.22);
-  const v = c.vesselId || ({ Baso: 'bar-baso', Tagayan: 'bar-tagayan', Coupe: 'bar-coupe' }[c.vessel]) || 'bar-baso';
+  const v = c.vesselId || ({ Baso: 'bar-baso', Tagayan: 'bar-tagayan', Coupe: 'bar-coupe', 'Ceramic cup': 'cf-cup' }[c.vessel]) || 'bar-baso';
   const layers = c.layers && c.layers.length ? c.layers : [{ color: c.color || '#d9c7a6', amount: 6 }];
-  await paintWork(cv, { vessel: v, layers, blended: c.blended ?? true, cubes: c.cubes || 0, bg: null, plinth: false, base: .97, scale: .92 });
+  await paintWork(cv, { vessel: v, layers, blended: c.blended ?? c.mixed ?? true, cubes: c.cubes || 0, bg: null, plinth: false, base: .95, scale: .88, maxWidthFrac: .84, maxTopMargin: .05 });
   cv.className = 'art-drink'; return cv;
 }
 /** Any creation as a small visual: an element you can put on a page. */

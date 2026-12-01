@@ -31,7 +31,7 @@ export function mountBar(ctx) {
   state.barOrders = state.barOrders || {};
   const tutorialComplete = () => R.TUTORIAL_ORDERS.every(o => state.barOrders[o.name]);
   const firstOpen = () => Math.max(0, R.TUTORIAL_ORDERS.findIndex(o => !state.barOrders[o.name]));
-  const S = { parts: [], stirred: false, mode: 'apprentice', order: firstOpen(), busy: false, hist: [], done: false };
+  const S = { parts: [], stirred: false, mode: ctx.wsMode === 'freepour' ? 'artisan' : 'apprentice', order: firstOpen(), busy: false, hist: [], done: false };
   const order = () => R.TUTORIAL_ORDERS[S.order] || R.TUTORIAL_ORDERS[0];
 
   // ---------- objects with contextual cursors & hover-only labels ----------
@@ -128,12 +128,25 @@ export function mountBar(ctx) {
     ctx.drawEdgeRail && ctx.drawEdgeRail();
   }
 
-  function setMode(m) {
+  function setMode(m, fromHost = false) {
     if (m === S.mode || S.busy) return;
-    S.mode = m; sfx('page'); empty(true); guide();
+    S.mode = m;
+    if (!fromHost && ctx.setWsMode) ctx.setWsMode(m === 'artisan' ? 'freepour' : 'guided', true);
+    sfx('page'); empty(true); guide();
     if (m === 'apprentice') announce();
-    else isko.say('Free Pour: all eight bottles and counter ingredients are now unlocked.', 'curious');
+    else isko.say('Ikaw Naman (Free Pour): all eight bottles and counter ingredients are now unlocked.', 'curious');
   }
+  ctx.setBarMode = nextWsMode => setMode(nextWsMode === 'freepour' ? 'artisan' : 'apprentice', true);
+  ctx.replayBarDrink = name => {
+    if (S.busy) return;
+    const idx = R.TUTORIAL_ORDERS.findIndex(o => o.name === name);
+    S.order = idx >= 0 ? idx : 0;
+    S.mode = 'apprentice';
+    ctx.setWsMode && ctx.setWsMode('guided', true);
+    empty(true);
+    guide();
+    announce();
+  };
   function setOrder(i) { if (S.busy) return; S.order = i; sfx('page'); empty(true); guide(); announce(); }
   function announce() {
     const o = order(), x = R.exhibit(o.name);

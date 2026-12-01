@@ -1,0 +1,776 @@
+# TARA, INOM? — Final Iteration, Interaction Polish, and Release Preparation
+
+This is the final refinement pass for Tara, Inom?
+
+Work directly on the latest implementation in the existing repository. The website already has its established visual identity, five-room structure, content, assets, and interaction mechanics.
+
+**Do not overhaul the website again.** Preserve the current art direction, typography, layouts, content, and working functionality unless a specific instruction below requires modification.
+
+The objective of this iteration is to resolve the remaining visual issues, improve interaction discoverability, refine the sensory experience, and ensure that the exhibition feels complete.
+
+Implement all the following changes directly, test them in the browser, and correct any regressions.
+
+---
+
+# 01 — THE ENTRANCE
+
+## 1. Improve the title reveal after the glass-clinking interaction
+
+The appearance of the "Tara, Inom?" title after the glasses clink is currently not sufficiently visible.
+
+This should be one of the most memorable visual moments of the entire exhibition.
+
+Improve the composition, animation, contrast, and positioning of the title.
+
+Requirements:
+
+- Ensure the complete title is visible within the viewport after the glasses clink.
+- Prevent the glasses, foreground assets, navigation, or other elements from obstructing the title.
+- Establish a clear visual separation between the title and the background.
+- Ensure the title remains legible across different screen sizes.
+- Allow the title to remain visible long enough for the visitor to appreciate it.
+- Create a smooth transition from the clinking animation to the title reveal.
+- Preserve the existing hand-painted aesthetic.
+
+Consider having the glasses gently settle toward opposite sides of the composition after they clink, naturally revealing the title in the center.
+
+The interaction should feel like the opening title sequence of an illustrated film.
+
+Avoid excessive glow, generic particle effects, or exaggerated entrance animations.
+
+## 2. Clearly communicate the two workshop experiences
+
+Visitors should understand from the entrance that they can either learn how to make traditional Filipino beverages or freely experiment with ingredients.
+
+Present two clearly differentiated entry points to the workshop:
+
+**Matuto Muna**
+Learn how traditional Filipino beverages are prepared through a guided experience.
+
+**Ikaw Naman**
+Explore the ingredients and create a drink of your own through free pouring.
+
+Use the existing terminology and routes if the current implementation uses different labels.
+
+Both options should be immediately recognizable as interactive choices.
+
+Selecting either option should take the visitor directly to the corresponding workshop mode, without requiring unnecessary intermediate steps.
+
+Do not hide these choices inside tooltips, secondary menus, or ambiguous text links.
+
+---
+
+# 02 — THE WORKSHOP
+
+## 3. Improve the discoverability of Tutorial and Free Pour
+
+The distinction between the guided tutorial and free-pour experience is currently not apparent enough.
+
+Redesign the mode-selection interface so that visitors immediately understand that they have two options.
+
+Use two visually distinct, carefully composed choices.
+
+### Guided experience
+
+- Learn traditional preparation methods.
+- Follow contextual, step-by-step instructions.
+- Discover the cultural significance of each beverage.
+
+### Free Pour
+
+- Choose ingredients independently.
+- Experiment with combinations.
+- Create and discover personal interpretations.
+
+Each option should have a concise title, short description, and recognizable visual or illustrated object.
+
+Use existing assets wherever possible.
+
+Once inside the workshop, provide a visible but unobtrusive way to switch between the two modes.
+
+Switching modes should not accidentally erase existing discoveries or saved creations.
+
+## 4. Add a continuation button after the first completed drink in Paglilikha
+
+After the visitor successfully completes their first drink in the Paglilikha section, display a clear continuation action:
+
+**Tumuloy sa Pagtitimpla →**
+
+The button should appear as part of the completion experience, rather than being hidden elsewhere on the page.
+
+Suggested interaction sequence:
+
+1. The visitor completes the drink.
+2. The completed beverage receives a brief visual reveal.
+3. The visitor receives confirmation that the beverage has been created.
+4. The corresponding discovery is recorded in the journal.
+5. The "Tumuloy sa Pagtitimpla" button appears.
+6. Selecting the button takes the visitor to the Pagtitimpla experience.
+
+The transition should be smooth and meaningful.
+
+Do not force the visitor to continue automatically. Allow them to remain in Paglilikha and explore the other beverages if they wish.
+
+The continuation button should remain accessible after its initial appearance.
+
+## 5. Preserve instructions for completed beverages
+
+Currently, completing a beverage causes its instructional content to be replaced or reduced to a simple "Nagawa" status.
+
+This creates an unnecessary usability problem.
+
+Visitors should still be able to revisit the preparation process after completing a drink.
+
+Separate completion status from instructional content.
+
+For every completed beverage:
+
+- Retain the original preparation instructions.
+- Retain the ingredient information.
+- Allow the tutorial to be replayed.
+- Allow the visitor to prepare the beverage again.
+- Preserve its completed or discovered status.
+- Do not create duplicate journal entries unnecessarily.
+
+The "Nagawa" label should serve as a secondary completion indicator rather than replace the educational content.
+
+The workshop should function as both an interactive experience and a revisitable cultural reference.
+
+## 6. Replace generic bullets with discovered beverage illustrations
+
+When a visitor completes a drink in Paglilikha, visually represent the achievement using the corresponding existing beverage asset.
+
+Instead of displaying a plain bullet or generic completion marker beside the beverage title, use a miniature illustration of the actual completed drink.
+
+For example:
+
+- Completing Tuba reveals the Tuba illustration.
+- Completing Lambanog reveals the Lambanog illustration.
+- Completing Basi reveals the Basi illustration.
+- Completing Tapuy reveals the Tapuy illustration.
+
+Apply this to the actual beverage list supported by the current implementation.
+
+Before completion, the beverage may use a restrained placeholder marker, outline, or muted illustration.
+
+After completion, reveal its full-color painted illustration through a short, satisfying animation.
+
+Ensure consistent apparent scale and alignment among the miniature beverage assets.
+
+Optionally, allow the completed beverage illustration to appear briefly in the workspace or recipe book before settling into its corresponding position.
+
+The interaction should feel like the visitor has collected an actual cultural object rather than merely checked off a task.
+
+Preserve this discovery state when the website is refreshed.
+
+---
+
+# 03 — THE HISTORIES
+
+## 7. Correct the chronological sequence of the titles
+
+The titles in this room should follow the intended chronological narrative sequence.
+
+Specifically, the relevant historical title arrangement should progress **from bottom to top**, beginning with the earliest historical period or foundational stage at the bottom and moving upward toward subsequent periods.
+
+Inspect the current historical timeline, chapter arrangement, title positioning, and animation logic.
+
+Correct the sequence using the existing documented historical content.
+
+Requirements:
+
+- Arrange the titles in the correct intended order.
+- Ensure the visual progression is consistent with the historical narrative.
+- Preserve the existing title wording.
+- Ensure that animations reveal titles in the correct sequence.
+- Keep the relationship between titles, illustrations, and corresponding historical content clear.
+- Ensure the mobile presentation preserves the same narrative logic.
+
+Do not reverse the entire page, arbitrarily rearrange historical information, or introduce unsupported dates.
+
+The bottom-to-top requirement applies to the relevant visual title sequence and historical progression.
+
+---
+
+# 04 — THE COFFEE HOUSE
+
+## 8. Fix the obstructive title bar
+
+The title bar in the Coffee House currently obstructs too much of the experience.
+
+This is particularly problematic in sections where the visitor needs to see and interact with the painted environment.
+
+Inspect the positioning, height, stacking order, sticky behavior, and responsive behavior of the title bar and any secondary navigation.
+
+Resolve the obstruction structurally rather than simply lowering the z-index.
+
+Requirements:
+
+- Prevent the title bar from covering interactive objects.
+- Prevent it from obscuring the coffee-making workspace.
+- Prevent overlapping fixed or sticky navigation elements.
+- Ensure all relevant scene content remains visible.
+- Reduce unnecessary vertical space consumed by navigation.
+- Preserve access to the current section and room navigation.
+- Ensure that dialogs and tooltips appear in the correct stacking context.
+
+Consider allowing the full room title to appear only at the entrance to the Coffee House, then transition into a more compact navigation treatment once visitors begin interacting.
+
+Alternatively, allow secondary navigation to collapse into a restrained section indicator.
+
+The visitor should be immersed in the coffee-making experience rather than constantly looking at a large interface header.
+
+Test this at shorter desktop viewport heights as well as on mobile.
+
+## 9. Improve the coffee-pouring asset in Paggiling
+
+The coffee asset being poured during the Paggiling interaction is not visually convincing enough.
+
+Inspect the actual interaction to determine the material being transferred, whether it is whole coffee beans, ground coffee, or liquid coffee.
+
+Create a replacement asset appropriate to that specific stage of preparation.
+
+Do not depict liquid coffee if the interaction is transferring beans or grounds.
+
+### Asset art direction
+
+The new asset must match the existing hand-painted visual language of the coffee workshop.
+
+Characteristics:
+
+- Hand-painted gouache or watercolor-like rendering.
+- Warm, natural coffee tones.
+- Subtle irregularities and visible material texture.
+- Consistent lighting direction.
+- Consistent perspective.
+- Organic edges.
+- Believable movement.
+- Transparent background where required.
+
+Avoid:
+
+- Photorealistic imagery.
+- Flat vector shapes.
+- Artificially glossy textures.
+- Simplistic brown geometric streams.
+- Heavy outlines.
+- Assets that appear visually disconnected from the existing workshop.
+
+If the interaction involves pouring ground coffee, the asset should depict small, irregular particles with natural density variation.
+
+If it involves whole beans, preserve their recognizable shapes.
+
+If it involves liquid, create a continuous stream with believable curvature, tonal variation, and subtle transparency where appropriate.
+
+Generate only the assets necessary for this improvement.
+
+Use the existing illustrations as the primary art-style reference.
+
+If image generation is available, generate the asset directly and integrate it into the website. Otherwise, use the existing coffee textures and illustrations to create a visually coherent replacement through compositing and rendering.
+
+### Integration
+
+Do not simply generate an image and leave it unused.
+
+Integrate the replacement asset into the actual Paggiling interaction.
+
+Ensure that:
+
+- The transfer originates from the correct container.
+- The stream or particles enter the intended destination.
+- The asset appears only during the relevant action.
+- The transferred material accumulates visibly where appropriate.
+- The animation stops correctly.
+- The asset does not clip through unrelated objects.
+- The interaction remains functional on mobile.
+
+## 10. Memory Studio — Fix vessel framing
+
+The vessel in the Memory Studio currently extends outside its intended artwork frame.
+
+This must be corrected for all vessel options and artwork configurations.
+
+Inspect:
+
+- Canvas dimensions.
+- Image natural dimensions.
+- Object bounding boxes.
+- Rendering coordinates.
+- Aspect ratios.
+- Scaling logic.
+- Canvas clipping.
+- Vessel anchors.
+- Responsive canvas resizing.
+- Export rendering.
+
+Implement a consistent artwork composition system.
+
+Establish an internal safe area within the canvas.
+
+Scale vessels proportionally and position them relative to a consistent visual anchor, preferably the point where the vessel meets the table.
+
+Different vessel types should retain their natural proportions while fitting entirely within the artwork.
+
+Requirements:
+
+- No vessel should extend beyond the artwork unintentionally.
+- The entire vessel should remain visible.
+- Handles, rims, stems, and bases should not be clipped.
+- The vessel should appear physically grounded.
+- Shadows should remain aligned with the vessel.
+- Changing vessels should not cause unexpected changes in composition.
+- Mobile resizing should preserve the artwork.
+- The exported artwork should match the visible composition.
+
+Do not fix this merely by shrinking every asset to an excessively small size.
+
+The vessel should remain the central subject of the artwork.
+
+## 11. Memory Studio — Fix beverage mixing
+
+The drink in the Memory Studio currently does not visibly mix.
+
+This is a functional and experiential problem.
+
+Inspect the existing beverage composition state, ingredient-selection logic, rendering pipeline, liquid layers, and mixing implementation.
+
+Ensure that combining ingredients produces a meaningful visual change in the beverage.
+
+### Desired behavior
+
+When the visitor adds an ingredient:
+
+- The ingredient should be registered in the underlying state.
+- The visible beverage should respond.
+- The liquid level or composition should change where appropriate.
+- The selected ingredient should contribute to the beverage's resulting appearance.
+
+When the visitor mixes the beverage:
+
+- The liquid layers should visibly interact.
+- Colors should gradually blend where appropriate.
+- Subtle swirling or stirring motion should communicate the mixing process.
+- The final appearance should reflect the ingredients that were actually selected.
+
+Avoid simply placing unrelated, opaque rectangles or colored shapes on top of the vessel.
+
+Use vessel-specific liquid masks, appropriate alpha blending, and compositing techniques.
+
+The liquid must remain inside the vessel's intended interior boundaries.
+
+Preserve glass highlights, rims, reflections, and other foreground vessel details.
+
+### Important
+
+The visual mixing effect must correspond to the actual ingredient and artwork state.
+
+Do not create an animation that visually mixes the drink while leaving the underlying composition unchanged.
+
+Ensure that the final beverage appearance is preserved when:
+
+- Changing studio steps.
+- Undoing an action.
+- Revisiting previous selections.
+- Saving the artwork.
+- Exporting the artwork.
+- Reopening a saved creation.
+
+Test multiple ingredient combinations and all available vessel types.
+
+---
+
+# 05 — GLOBAL INTERACTIVE EFFECT
+
+## 12. Introduce interactive beverage stains throughout the exhibition
+
+Add a subtle, playful interactive effect across all five rooms.
+
+When a visitor clicks or taps an unoccupied area of a light-colored editorial background, leave a small coffee, wine, or beverage stain on the surface.
+
+The exhibition should feel like a physical collection of pages that visitors can leave traces on as they explore.
+
+### Visual direction
+
+Create several restrained stain variations using existing texture assets or newly generated minimal transparent textures where necessary.
+
+Possible variations:
+
+- Coffee cup rings.
+- Partial coffee rings.
+- Small coffee droplets.
+- Dark wine stains.
+- Muted burgundy splashes.
+- Amber beverage stains.
+- Subtle translucent liquid marks.
+
+The stains should resemble naturally absorbed liquid on paper or another porous material.
+
+They should have:
+
+- Irregular edges.
+- Subtle pigment variation.
+- Natural absorption.
+- Appropriate translucency.
+- Soft, organic texture.
+
+Avoid generic paint splatter graphics, perfectly circular CSS borders, cartoon splashes, or large dramatic spills.
+
+### Interaction behavior
+
+- Place the stain near the position of the click or tap.
+- Randomize the available stain variation.
+- Introduce subtle variation in size, rotation, and opacity.
+- Allow the stain to appear gradually, as though liquid is being absorbed into the surface.
+- Keep the effect restrained and visually pleasing.
+
+Where appropriate, use beverage types that correspond to the current room. For example, coffee stains may be more common in the Coffee House, while wine or amber beverage stains may appear in the Workshop and Histories.
+
+### Layering and readability
+
+This is essential:
+
+**The stains must never obstruct text or reduce the readability of the website.**
+
+Render them above the background surface but below all text, controls, photographs, and meaningful content.
+
+Use an appropriately isolated stacking context.
+
+The stain layer must use `pointer-events: none`.
+
+The stain effect must not:
+
+- Intercept clicks.
+- Prevent text selection.
+- Obstruct buttons.
+- Interfere with dragging.
+- Interrupt pouring or mixing.
+- Affect canvas-based interactions.
+- Appear above dialogs.
+- Cover important illustrations or photographs.
+- Cause layout shifts.
+- Create unintended horizontal scrolling.
+
+The stains should feel like part of the physical material underneath the content.
+
+### When the effect should activate
+
+Only create stains when visitors intentionally click or tap an eligible, unoccupied background area.
+
+Do not trigger stains when visitors interact with:
+
+- Links.
+- Buttons.
+- Navigation.
+- Form controls.
+- Text selections.
+- Interactive objects.
+- Artwork canvases.
+- Workshop tools.
+- Photographs.
+- Dialogs.
+- Drawers.
+- Other existing functional interactions.
+
+Do not create stains while visitors are simply scrolling or dragging.
+
+### Performance and persistence
+
+Keep the implementation lightweight.
+
+Set a reasonable maximum number of stains per room so that repeated clicking cannot create excessive DOM elements or visual clutter.
+
+Older stains may gradually fade or be removed when the limit is reached.
+
+Preserve stains during the current room visit where appropriate. Long-term persistence is not required.
+
+Respect reduced-motion preferences.
+
+The effect should work with both mouse and touch.
+
+Do not place stains everywhere by default. The playful quality comes from visitors discovering that they can leave them themselves.
+
+---
+
+# 06 — AUDIO AND ATMOSPHERE
+
+## 13. Replace the existing ambient music
+
+The current ambient sound does not complement the exhibition sufficiently.
+
+Replace it with a warmer, more sophisticated jazz-inspired soundscape.
+
+The desired atmosphere is that of a quiet Filipino coffee house during a slow afternoon: intimate, relaxed, warm, and slightly nostalgic.
+
+### Musical direction
+
+Consider:
+
+- Soft instrumental jazz.
+- Gentle piano chords.
+- Warm upright bass.
+- Brushed percussion.
+- Restrained acoustic guitar.
+- Occasional subtle Rhodes-like textures.
+- A relaxed tempo.
+- Natural musical phrasing.
+
+Avoid:
+
+- Generic corporate background music.
+- Dramatic cinematic orchestration.
+- Repetitive synthetic melodies.
+- Overly cheerful café music.
+- Loud drums.
+- Distracting solos.
+- Vocals.
+- Artificial-sounding ambient loops.
+- Noticeable repetitive transitions.
+
+The music should support the exhibition without becoming the focus.
+
+### Audio continuity
+
+Use a coherent musical identity throughout the five rooms.
+
+Avoid abruptly restarting or replacing the music every time the visitor changes rooms.
+
+If room-specific environmental sounds exist, layer them subtly over the shared background music.
+
+The Coffee House may have slightly more intimate café ambience, while the Histories may use a more restrained arrangement.
+
+Do not introduce five unrelated soundtracks.
+
+### Audio implementation
+
+- Use an original, generated, or appropriately licensed instrumental track.
+- Do not use copyrighted commercial recordings without permission.
+- Prefer an existing suitable local asset if available.
+- Ensure seamless looping.
+- Avoid audible clicks or abrupt cuts at loop boundaries.
+- Use smooth volume transitions.
+- Keep default music volume low.
+- Preserve the existing sound toggle.
+- Respect the visitor's mute preference.
+- Do not start audio before the visitor has intentionally activated it.
+- Do not create overlapping instances of the soundtrack during navigation.
+
+Where feasible, distinguish background music volume from interaction sound effects.
+
+Retain appropriate existing sound effects such as clinking glasses, pouring, and coffee preparation, but rebalance their volume relative to the music.
+
+If a suitable licensed or original music asset cannot be produced within the available environment, document this clearly rather than inserting unsuitable or unlicensed audio.
+
+---
+
+# 07 — MEET THE CURATORS
+
+## 14. Simplify The Curatorial Team section
+
+Remove the individual roles, responsibilities, task descriptions, and assigned positions currently displayed under The Curatorial Team.
+
+Present the four curators equally.
+
+Use the following names exactly, in this order:
+
+**Trisha G. Espiritu**
+
+**Timothy Lawrence G. Andal**
+
+**Seth Anastacia Miclat**
+
+**Marius Premediles**
+
+Do not modify their spelling.
+
+Do not assign titles, positions, responsibilities, or descriptions.
+
+Do not introduce additional biographies.
+
+### Visual presentation
+
+Treat the section as the closing credits of a cultural exhibition.
+
+Use restrained, elegant typography and generous spacing.
+
+Possible compositions include:
+
+- A centered typographic arrangement.
+- A balanced two-by-two editorial grid.
+- Four equally weighted names in a vertical sequence.
+
+Avoid generic team-member cards, avatar placeholders, or individual profile containers.
+
+The four names should receive equal visual emphasis.
+
+## 15. Remove the visible Image and Media Credits section
+
+Remove the existing standalone Image and Media Credits section from the Meet the Curators interface.
+
+Simplify the closing page so that it feels like a deliberately composed exhibition ending rather than an administrative appendix.
+
+However, preserve any attribution required by third-party licenses or permissions in an appropriate source record, relevant exhibit caption, or separate accessible attribution document.
+
+Do not delete research references, licensing records, or legally required acknowledgments from the repository.
+
+## 16. Add acknowledgment of AI-assisted development
+
+Add a discreet acknowledgment for the following tools:
+
+- Claude
+- ChatGPT
+- Google AI Studio
+
+Use the following suggested wording:
+
+**Technology & Creative Assistance**
+
+Developed with the assistance of Claude, ChatGPT, and Google AI Studio.
+
+Present this below the curatorial team with a smaller, visually subordinate typographic treatment.
+
+Do not introduce large brand logos, promotional graphics, or descriptions of individual AI-generated contributions.
+
+The curators should remain the primary credited individuals.
+
+---
+
+# 08 — FINAL POLISH AND REGRESSION TESTING
+
+## 17. Preserve the existing implementation
+
+This is a targeted final iteration.
+
+Do not:
+
+- Redesign unrelated sections.
+- Change the established typography without necessity.
+- Replace the existing visual identity.
+- Introduce unnecessary libraries.
+- Generate unrelated assets.
+- Remove existing working interactions.
+- Rewrite the exhibition's research.
+- Modify the names of cultural objects or beverages unnecessarily.
+- Reset existing visitor progress.
+- Break local storage compatibility.
+- Change GitHub Pages deployment requirements.
+
+Resolve the specific issues identified in this prompt.
+
+## 18. Required browser testing
+
+Run the actual revised website and visually inspect every modified section.
+
+Test at minimum:
+
+- 1920 × 1080
+- 1440 × 900
+- 1366 × 768
+- 768 × 1024
+- 390 × 844
+- 360 × 800
+
+Verify the following:
+
+### Entrance
+
+- The glasses clink correctly.
+- The complete Tara, Inom? title becomes clearly visible.
+- The title is not obstructed.
+- Both workshop modes are clearly discoverable.
+- Both entry points lead to their intended experience.
+
+### Workshop
+
+- Guided and Free Pour modes can be selected independently.
+- The first successful creation reveals the continuation button.
+- Tumuloy sa Pagtitimpla leads to the correct destination.
+- Previously completed drinks retain their instructions.
+- Completed drinks can be revisited and prepared again.
+- Corresponding beverage illustrations appear after completion.
+- Discovery states persist correctly.
+
+### Histories
+
+- Historical titles appear in the intended bottom-to-top sequence.
+- Titles remain associated with their correct content.
+- The chronology is accurate.
+- Mobile presentation preserves the intended narrative.
+
+### Coffee House
+
+- The title bar no longer obstructs the workspace.
+- The new coffee-transfer asset is correctly integrated.
+- The Paggiling interaction works correctly.
+- All Memory Studio vessels fit within the frame.
+- Beverage ingredients visibly and correctly mix.
+- The resulting artwork matches the saved and exported artwork.
+
+### Global effects
+
+- Clicking eligible blank areas produces beverage stains.
+- Stains appear underneath text and content.
+- Stains do not interfere with other interactions.
+- Stains do not compromise readability.
+- Stains do not accumulate excessively.
+- Touch interactions work correctly.
+
+### Audio
+
+- The replacement music matches the requested jazz-inspired atmosphere.
+- Music loops smoothly.
+- Audio does not unexpectedly restart between rooms.
+- Mute controls work.
+- Audio does not play in overlapping instances.
+
+### Meet the Curators
+
+- All four names are spelled correctly.
+- No individual roles or responsibilities remain.
+- The standalone Image and Media Credits section is removed.
+- Required attribution records remain appropriately preserved.
+- Claude, ChatGPT, and Google AI Studio are acknowledged.
+
+## 19. Final deliverables
+
+Provide:
+
+- The complete revised website.
+- All modified source files.
+- Newly generated or composited assets used in the implementation.
+- The replacement audio asset, if available and authorized for use.
+- A concise changelog covering the requested changes.
+- Screenshots of the corrected title reveal, workshop mode selection, completed beverage state, historical sequence, Coffee House, Memory Studio, and curator credits.
+- A brief record of successful functional tests.
+- Any remaining unresolved limitations.
+
+Do not merely describe the intended fixes.
+
+Implement them, inspect the rendered results, and correct any remaining problems.
+
+Do not deploy or push the changes to the live website without my authorization.
+
+---
+
+# Final Creative Direction
+
+The remaining changes should make Tara, Inom? feel more alive, intuitive, and complete.
+
+Pay particular attention to the small moments of delight:
+
+The glasses parting to reveal the exhibition title.
+
+A coffee ring appearing where a visitor touches an empty page.
+
+A painted beverage appearing beside its name after being discovered.
+
+The subtle movement of coffee being transferred into a vessel.
+
+Ingredients blending together into a personal creation.
+
+Soft jazz continuing in the background as the visitor moves from room to room.
+
+These moments should feel connected to the exhibition's subject matter, rather than decorative features added for their own sake.
+
+Retain the handcrafted visual identity. Maintain the professional editorial design. Make the interactions satisfying without making the interface overwhelming.
+
+This is the final polishing pass. Treat every remaining visual inconsistency, functional defect, and awkward interaction within the requested scope as something that needs to be resolved before the website is considered complete.

@@ -19,14 +19,26 @@ export function mount(host, sub) {
       <a href="#coffee/papakape" data-v="papakape"><span>Mula sa Alaala</span><small>Papakape</small></a>
       <a href="#coffee/studio" data-v="studio"><span>Ano ang Lasa ng Alaala Mo?</span><small>Memory Studio</small></a>
     </div>
-    <button class="linkish" data-room>Read Curator’s Note →</button>`);
+    <div class="subnav-end">
+      <button class="linkish" data-room>Read Curator’s Note →</button>
+      <button type="button" class="subnav-toggle" aria-expanded="true" aria-label="Collapse or expand section navigation">Hide bar ▴</button>
+    </div>`);
   room.append(nav);
+  const toggleBtn = nav.querySelector('.subnav-toggle');
+  const setCollapsed = next => {
+    nav.classList.toggle('collapsed', next);
+    toggleBtn.setAttribute('aria-expanded', String(!next));
+    toggleBtn.textContent = next ? 'Room sections ▾' : 'Hide bar ▴';
+  };
+  toggleBtn.onclick = () => { sfx('tap'); setCollapsed(!nav.classList.contains('collapsed')); };
   nav.querySelector('[data-room]').onclick = () => { sfx('page'); panel('Room 04 · Mula Tagay Hanggang Tasa', roomHTML(), 'reader'); };
 
   let view = null, stop = null;
   const show = v => {
     v = v || ''; if (v === view) return;
     stop && stop(); stop = null; view = v;
+    room.dataset.view = v || 'bench';
+    if (v) setCollapsed(false);
     room.querySelector('.view')?.remove(); $('.find')?.remove();
     nav.querySelectorAll('a').forEach(a => a.dataset.v === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     const box = el('div', { class: 'view' });

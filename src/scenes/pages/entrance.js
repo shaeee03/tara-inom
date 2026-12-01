@@ -122,13 +122,19 @@ export function mount(host) {
 
   pg.innerHTML = `
   <section class="r1-open" aria-label="The invitation">
-    <div class="r1-world">
-      <img class="r1-bg" src="${room.file}" alt="A quiet room with capiz windows and an empty wooden bench." draggable="false">
-      ${['a', 'b'].map(k => {
-        const [id, x, h] = GLASS[k];
-        return `<button class="r1-glass ${k}" data-k="${k}" data-cursor="grab" style="left:${x}px;top:${BENCH_Y - h}px;height:${h}px" aria-label="${k === 'a' ? 'A small shared glass' : 'A tall glass'}: bring it to the other glass to say Tara, inom?">${sprite(id)}</button>`;
-      }).join('')}
-      <div class="r1-cheer" aria-hidden="true">Tara, inom?</div>
+    <div class="r1-stage">
+      <div class="r1-world">
+        <img class="r1-bg" src="${room.file}" alt="A quiet room with capiz windows and an empty wooden bench." draggable="false">
+        ${['a', 'b'].map(k => {
+          const [id, x, h] = GLASS[k];
+          return `<button class="r1-glass ${k}" data-k="${k}" data-cursor="grab" style="left:${x}px;top:${BENCH_Y - h}px;height:${h}px" aria-label="${k === 'a' ? 'A small shared glass' : 'A tall glass'}: bring it to the other glass to say Tara, inom?">${sprite(id)}</button>`;
+        }).join('')}
+        <div class="r1-cheer" aria-hidden="true">
+          <span class="r1-cheer-k">Spirits of the Archipelago</span>
+          <b class="d">Tara, inom?</b>
+          <span class="r1-cheer-sub">May naghihintay sa loob · A table is ready</span>
+        </div>
+      </div>
     </div>
     <div class="r1-scrim" aria-hidden="true"></div>
     <div class="r1-copy">
@@ -136,8 +142,17 @@ export function mount(host) {
       <h1 class="r1-title d">Tara, inom?</h1>
       <p class="r1-sub">${esc(P.subtitle)}</p>
       <p class="r1-hint" aria-live="polite">Bring one glass to the other, or step inside.</p>
+      <div class="r1-modes" role="group" aria-label="Choose how to enter the workshop">
+        <a class="btn solid r1-enter r1-mode" href="#workshop/guided">
+          <span>Matuto Muna</span>
+          <small>Guided Experience →</small>
+        </a>
+        <a class="btn r1-mode" href="#workshop/freepour">
+          <span>Ikaw Naman</span>
+          <small>Free Pour →</small>
+        </a>
+      </div>
       <p class="r1-act">
-        <a class="btn solid r1-enter" href="#workshop">Pumasok · Enter the Workshop</a>
         <button class="linkish" data-go=".r1-lede">Read overview ↓</button>
       </p>
     </div>
@@ -213,7 +228,10 @@ export function mount(host) {
   <section class="r1-coda">
     <p>${esc(P.transition[0])} ${esc(P.transition[1])}</p>
     <p class="r1-pull d">${esc(P.transition[2])}</p>
-    <a class="btn solid" href="#workshop">Tara, sa workshop →</a>
+    <div class="r1-coda-modes">
+      <a class="btn solid r1-mode" href="#workshop/guided"><span>Matuto Muna</span><small>Guided Experience →</small></a>
+      <a class="btn r1-mode" href="#workshop/freepour"><span>Ikaw Naman</span><small>Free Pour →</small></a>
+    </div>
   </section>
   ${roomSeq({ next: { id: 'workshop', n: '02', t: 'Ang Sining ng Pagtitimpla' } })}`;
   host.append(pg);
@@ -271,20 +289,24 @@ export function mount(host) {
   renderMaterial(false);
 
   // ---- Opening doorway scale + subtle pointer parallax ----
-  const open = pg.querySelector('.r1-open'), world = pg.querySelector('.r1-world');
+  const open = pg.querySelector('.r1-open'), stageBox = pg.querySelector('.r1-stage'), world = pg.querySelector('.r1-world');
   const bgImg = pg.querySelector('.r1-bg');
   const ga = pg.querySelector('.r1-glass.a'), gb = pg.querySelector('.r1-glass.b'), hint = pg.querySelector('.r1-hint');
   let s = 1;
   const fit = () => {
     const vw = open.clientWidth, vh = open.clientHeight, narrow = vw / vh < 1.15;
     open.classList.toggle('narrow', narrow);
+    const sw = stageBox.clientWidth || vw;
+    const sh = stageBox.clientHeight || vh;
     if (narrow) {
-      s = vw / 2150;
-      world.style.transform = `translate(${-1100 * s}px,${vh - 1800 * s}px) scale(${s})`;
+      s = Math.max(sw / 1720, sh / 1380);
+      const ox = Math.max(sw - 3200 * s, Math.min(0, sw * 0.5 - 2235 * s));
+      const oy = Math.max(sh - 1800 * s, Math.min(0, sh - 1560 * s));
+      world.style.transform = `translate(${ox.toFixed(1)}px,${oy.toFixed(1)}px) scale(${s.toFixed(4)})`;
     } else {
-      s = Math.max(vw / 3200, vh / 1800);
-      const ox = Math.min(0, vw - 3180 * s);
-      world.style.transform = `translate(${ox}px,${(vh - 1800 * s) / 2}px) scale(${s})`;
+      s = Math.max(sw / 3200, sh / 1800);
+      const ox = Math.min(0, sw - 3180 * s);
+      world.style.transform = `translate(${ox.toFixed(1)}px,${((sh - 1800 * s) / 2).toFixed(1)}px) scale(${s.toFixed(4)})`;
     }
   };
   const ro = new ResizeObserver(fit); ro.observe(open); fit();

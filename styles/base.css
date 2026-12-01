@@ -562,3 +562,78 @@ body.still *, body.still *::before, body.still *::after {
   pointer-events: none;
 }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Subtle interactive beverage stains (below content, above background) ---------- */
+#room, .stain-host {
+  position: relative;
+  isolation: isolate;
+}
+.stain-layer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.stain-mark {
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(var(--rot, 0deg));
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  mix-blend-mode: multiply;
+  opacity: 0.88;
+  pointer-events: none;
+  animation: stain-bloom 420ms var(--ease);
+  transition: opacity 600ms var(--ease);
+}
+.stain-mark.still { animation: none; }
+.stain-mark.fading { opacity: 0; }
+@keyframes stain-bloom {
+  from { opacity: 0; scale: 0.86; }
+  to { opacity: 0.88; scale: 1; }
+}
+
+/* ---------- Meet the Curators closing credits ---------- */
+.curators-panel hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 22px 0;
+}
+.curators-team {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 24px;
+}
+.curators-team li {
+  font: 400 1.25rem/1.3 var(--display);
+  color: var(--ink);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.curators-assist {
+  margin-top: 20px;
+}
+.curators-assist .meta-k {
+  margin: 0 0 4px;
+  font-size: 0.68rem;
+  color: var(--ink-2);
+}
+.curators-assist p:last-child {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+.curators-course {
+  font-size: 0.84rem;
+  color: var(--ink-2);
+  letter-spacing: 0.02em;
+}
+@media (max-width: 560px) {
+  .curators-team { grid-template-columns: 1fr; }
+}
+

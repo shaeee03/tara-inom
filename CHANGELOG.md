@@ -1,5 +1,13 @@
 # Changelog
 
+## Final Exhibition Refinement Pass (December 2026)
+- **Room 01 (`src/scenes/pages/entrance.js`, `styles/rooms.css`)**: Parted the clinking glasses cleanly after toast across desktop and `.r1-open.narrow` mobile stages, kept the illustrated-film `"Tara, inom?"` title lingering legibly, and added dual `Matuto Muna` (`#workshop/guided`) and `Ikaw Naman` (`#workshop/freepour`) workshop entry buttons.
+- **Room 02 (`src/scenes/workshop/index.js`, `paglikha.js`, `bar.js`, `styles/workshop.css`)**: Added persistent `Matuto Muna` / `Ikaw Naman` mode selectors preserving all discoveries, `Tumuloy sa Pagtitimpla →` continuation CTAs, permanent preparation guides alongside `Nagawa` badges and `Replay` actions, and silhouette-to-color miniature drink illustrations.
+- **Room 03 (`src/scenes/pages/history.js`, `styles/rooms.css`)**: Inverted `.r3-index` and `.r3-rail ol` to ascend chronologically bottom-to-top (`01` at bottom to `06` at top).
+- **Room 04 (`src/scenes/coffee/index.js`, `bench.js`, `studio.js`, `src/scenes/workshop/result.js`, `styles/coffee.css`)**: Moved `.subnav` into document flow with a collapse toggle on the bench; added transparent gouache Paggiling pouring and mound assets (`beans-pour.png`, `grounds-pour.png`, `grounds-mound.png`); bounded all 4 vessels (including `cf-cup` handles) unclipped across Studio, Journal, Table, and PNG exports; added explicit `Haluin · Mix drink` swirl transitions and unmixed/mixed state persistence.
+- **Sound, Atmosphere & Credits (`src/core/audio.js`, `src/core/stains.js`, `src/scenes/pages/kit.js`)**: Added continuous stereo slow-afternoon Filipino café jazz across rooms, subtle interactive beverage stains on blank light backgrounds (`z-index: -1`), equal-weight credits for the four curators, removal of the media credits placeholder from the modal, and discreet technology assistance attribution.
+- **Verified**: `node --check` passed across all ES modules (`src/**/*.js`, `server.js`); Playwright headless Chromium passed with zero console errors, zero broken images, zero subnav overlap, and zero horizontal overflow across `1920×1080`, `1440×900`, `1366×768`, `768×1024`, `390×844`, and `360×800`.
+
 ## Public Release Flagship Pass (December 2026)
 
 ### Whole site

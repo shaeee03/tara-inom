@@ -10,7 +10,7 @@ import { sfx, unlock } from '../../core/audio.js';
 import { thumbURL } from '../../core/thumbs.js';
 import { collect, openJournal, printJournal, saveJournal } from '../../core/journal.js';
 import { drinkCanvas } from '../../components/artwork.js';
-import { paras, parts, find, sprite, go, roomSeq } from './kit.js';
+import { paras, parts, find, sprite, go, roomSeq, curatorsHTML } from './kit.js';
 
 const BOTTLE = { Tuba: 'bar-tuba', Lambanog: 'bar-lambanog', Bahalina: 'bar-bahalina', Basi: 'bar-basi', Tapuy: 'bar-tapuy', Laksoy: 'bar-laksoy', Kinutil: 'bar-tuba', Mangganog: 'bar-coupe' };
 const ARTS = [
@@ -203,7 +203,7 @@ export function mount(host) {
   pg.querySelector('[data-print]').onclick = () => printJournal();
   pg.querySelector('[data-save]').onclick = () => saveJournal();
   pg.querySelectorAll('[data-read]').forEach(b => b.onclick = () => document.querySelector('.mast [data-read]')?.click());
-  pg.querySelector('[data-curators]').onclick = () => panel('Meet the curators', md(T.global.about) + md(T.global.ack), 'reader');
+  pg.querySelector('[data-curators]').onclick = () => { sfx('page'); panel('Meet the curators', curatorsHTML() + md(T.global.disclaimer), 'reader'); };
   pg.querySelector('.r5-form').onsubmit = e => {
     e.preventDefault();
     const f = new FormData(e.target);

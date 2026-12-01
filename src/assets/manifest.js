@@ -553,6 +553,30 @@ export const LIST = [
   "h": 1800,
   "kind": "illustration",
   "desc": "top-down view of a pale wooden studio table with a sheet of thick off-white paper in the centre, empty."
+ },
+ {
+  "id": "cf-beans-pour",
+  "file": "assets/img/coffee/beans-pour.png",
+  "w": 437,
+  "h": 480,
+  "kind": "illustration",
+  "desc": "hand-painted gouache cascade of whole roasted coffee beans pouring downward."
+ },
+ {
+  "id": "cf-grounds-pour",
+  "file": "assets/img/coffee/grounds-pour.png",
+  "w": 395,
+  "h": 460,
+  "kind": "illustration",
+  "desc": "hand-painted gouache falling shower of finely ground roasted coffee particles."
+ },
+ {
+  "id": "cf-grounds-mound",
+  "file": "assets/img/coffee/grounds-mound.png",
+  "w": 346,
+  "h": 160,
+  "kind": "illustration",
+  "desc": "hand-painted gouache mound of freshly ground coffee."
  }
 ];
 export const MANIFEST = Object.fromEntries(LIST.map(a => [a.id, a]));

@@ -1,6 +1,7 @@
 // Shared pieces for the editorial rooms (01, 03, 05): paragraphs from the one-line-per-sentence script, optional
 // illustrations with designed fallbacks, a heading parser, room continuity footer, and the two-glass "Tara!" toast.
-import { esc, inline, still } from '../../core/dom.js';
+import T from '../../content.js';
+import { esc, inline, md, still } from '../../core/dom.js';
 import { MANIFEST } from '../../assets/manifest.js';
 import { extra } from '../../assets/extra.js';
 import { sfx } from '../../core/audio.js';
@@ -53,4 +54,26 @@ export function toast(root, onClink) {
 }
 export const glasses = (left = 'bar-tagayan', right = 'bar-baso') => `<div class="clink-set"><button class="glass a" aria-label="A glass: drag it to the other glass, or press Enter, to say Tara!">${sprite(left)}</button><button class="glass b" aria-label="Another glass: tap to clink">${sprite(right)}</button><span class="clink-word" aria-hidden="true">Tara!</span></div>`;
 export const go = (pg, sel) => pg.querySelector(sel)?.scrollIntoView({ behavior: still() ? 'auto' : 'smooth', block: 'start' });
+
+/** Shared Meet the Curators view: exact four curators equal-weight + Technology & Creative Assistance + acknowledgments. */
+export function curatorsHTML() {
+  const team = ['Trisha G. Espiritu', 'Timothy Lawrence G. Andal', 'Seth Anastacia Miclat', 'Marius Premediles'];
+  const about = T.global.about;
+  const teamIdx = about.indexOf('## The Curatorial Team');
+  const intro = about.slice(0, teamIdx >= 0 ? teamIdx : about.length).filter(l => l !== '---');
+  const foot = about.slice(about.lastIndexOf('---') + 1).filter(l => l !== '---');
+  return `<div class="curators-panel">
+    ${md(intro)}
+    <hr>
+    <h3>The Curatorial Team</h3>
+    <ul class="curators-team">${team.map(n => `<li>${esc(n)}</li>`).join('')}</ul>
+    <div class="curators-assist">
+      <p class="meta-k">Technology &amp; Creative Assistance</p>
+      <p>Developed with the assistance of Claude, ChatGPT, and Google AI Studio.</p>
+    </div>
+    <hr>
+    <p class="curators-course">${foot.map(esc).join(' · ')}</p>
+    ${md(T.global.ack)}
+  </div>`;
+}
 export { esc, inline };

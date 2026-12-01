@@ -4,7 +4,7 @@ import { el, esc, inline, still, panel } from '../../core/dom.js';
 import { holdable, draggable, snapHome } from '../../core/gesture.js';
 import { liquid, shade } from '../../components/liquid.js';
 import { sfx, pour as pourSound } from '../../core/audio.js';
-import { AT } from '../../core/assets.js';
+import { AT, img } from '../../core/assets.js';
 import { state, save, discover } from '../../core/state.js';
 import { openLatte } from './latte.js';
 import { putThumb, newId } from '../../core/thumbs.js';
@@ -84,6 +84,8 @@ export function mountBench(ctx) {
 
   // ---------- tools with contextual cursors ----------
   N.grinder = K.put('cf-grinder', L['cf-grinder'], { target: true, label: 'Grinder: hold to turn the crank' }); N.grinder.dataset.cursor = 'hold';
+  const hopperFill = el('div', { class: 'hopper-beans' }, `<img src="${img('cf-grounds-mound')}" alt="" draggable="false">`);
+  N.grinder.append(hopperFill);
   N.handle = K.put('cf-handle', R2(HANDLE), { label: '' }); N.handle.classList.add('crank'); N.handle.setAttribute('aria-hidden', 'true');
   N.drawer = K.put('cf-drawer', R2(DRAWER), { label: 'Grinder drawer' }); N.drawer.classList.add('drawer', 'closed'); N.drawer.dataset.cursor = 'pour'; N.drawer.append(el('div', { class: 'grounds' }));
   N.dripper = K.put('cf-dripper', L['cf-dripper'], { label: 'Pour-over dripper and glass server' }); N.dripper.dataset.cursor = 'pour';
@@ -91,8 +93,17 @@ export function mountBench(ctx) {
   N.cup = K.put('cf-cup', L['cf-cup'], { label: 'Cup' }); N.cup.dataset.cursor = 'pour';
   N.pitcher = K.put('cf-pitcher', L['cf-pitcher'], { label: 'Milk pitcher: draw on the surface' }); N.pitcher.dataset.cursor = 'pour';
 
+  const beansPour = el('div', { class: 'beans-pour', 'aria-hidden': 'true' }, `<img src="${img('cf-beans-pour')}" alt="" draggable="false">`);
+  stage.add(beansPour, R2([G[0] + G[2] * 0.25, G[1] - 210, 210, 232]));
+  beansPour.classList.remove('obj');
+
+  const dRect = L['cf-dripper'].wide;
+  const groundsPour = el('div', { class: 'grounds-pour', 'aria-hidden': 'true' }, `<img src="${img('cf-grounds-pour')}" alt="" draggable="false">`);
+  stage.add(groundsPour, R2([dRect[0] + dRect[2] * 0.19, dRect[1] - 205, 196, 230]));
+  groundsPour.classList.remove('obj');
+
   const server = liquid(N.dripper, 'cf-dripper', { capacity: 1 }), cup = liquid(N.cup, 'cf-cup', { capacity: 1 });
-  const cone = el('div', { class: 'cone-grounds' }); N.dripper.append(cone);
+  const cone = el('div', { class: 'cone-grounds' }, `<img class="grounds-mound-img" src="${img('cf-grounds-mound')}" alt="" draggable="false">`); N.dripper.append(cone);
 
   const NS = 'http://www.w3.org/2000/svg';
   const flowSvg = document.createElementNS(NS, 'svg');
@@ -133,9 +144,16 @@ export function mountBench(ctx) {
     const n = N[COFFEES[i].k]; n.classList.add('busy');
     const a = stage.rect(n), g = stage.rect(N.grinder);
     const dx = g[0] + g[2] / 2 - a[0] - a[2] / 2 + 40, dy = g[1] - a[3] - a[1] - 20;
-    if (!still()) await n.animate([{ translate: '0 0', rotate: '0deg' }, { translate: `${dx}px ${dy}px`, rotate: '0deg', offset: 0.45 }, { translate: `${dx}px ${dy}px`, rotate: '-125deg', offset: 0.75 }, { translate: '0 0', rotate: '0deg' }], { duration: 1500, easing: 'cubic-bezier(.4,0,.2,1)' }).finished.catch(() => {});
-    n.classList.remove('busy'); sfx('rattle'); after(120, () => sfx('rattle'));
+    if (!still()) {
+      after(540, () => { if (alive) { beansPour.classList.add('on'); sfx('rattle'); } });
+      after(1260, () => { if (alive) beansPour.classList.remove('on'); });
+      await n.animate([{ translate: '0 0', rotate: '0deg' }, { translate: `${dx}px ${dy}px`, rotate: '0deg', offset: 0.45 }, { translate: `${dx}px ${dy}px`, rotate: '-125deg', offset: 0.78 }, { translate: '0 0', rotate: '0deg' }], { duration: 1500, easing: 'cubic-bezier(.4,0,.2,1)' }).finished.catch(() => {});
+    }
+    beansPour.classList.remove('on');
+    n.classList.remove('busy'); sfx('rattle');
     N.grinder.dataset.filled = COFFEES[i].k;
+    hopperFill.classList.add('on');
+    hopperFill.style.opacity = '0.96';
     discover('Coffee: ' + P.coffees[i].name); drawSteps(1);
     K.plaque(stageTag(S2[stg('IV')], stg('IV')), PLAQUE);
     say('Paggiling', `${esc(P.coffees[i].name)} is in the hopper. Press and hold the grinder to turn the crank.`, 0);
@@ -149,6 +167,7 @@ export function mountBench(ctx) {
       ang += dt * 5.5; crank(ang);
       if (ang - lastG > 1.1) { lastG = ang; sfx('grind'); }
       st.ground = Math.min(1, st.ground + dt / 3.2);
+      hopperFill.style.opacity = String(Math.max(0.08, 1 - st.ground * 0.92));
       N.drawer.querySelector('.grounds').style.cssText = `height:${st.ground * 58}%;background:${shade(COFFEES[st.origin].roast, 0.28)}`;
       if (st.ground >= 1) ground();
     },
@@ -157,6 +176,7 @@ export function mountBench(ctx) {
   function crank(a) { const c = Math.cos(a), s = Math.sin(a); N.handle.style.transform = `scaleX(${c.toFixed(3)}) translateY(${(s * 4).toFixed(1)}px)`; N.handle.style.zIndex = s < 0 ? 0 : 3; }
   function ground() {
     N.grinder.classList.remove('working'); sfx('chime'); crank(0);
+    hopperFill.classList.remove('on');
     N.drawer.classList.remove('closed'); N.drawer.classList.add('open'); drawSteps(2);
     say('The material has taken on another form.', 'Tap the drawer to tip the grounds into the dripper.', 0);
   }
@@ -165,10 +185,16 @@ export function mountBench(ctx) {
     if (st.ground < 1 || st.loaded) return;
     const d = stage.rect(N.drawer), c = stage.rect(N.dripper);
     const dx = c[0] + c[2] * 0.42 - d[0] - d[2] / 2, dy = c[1] - d[1] - d[3] * 0.4;
-    if (!still()) await N.drawer.animate([{ translate: '0 0', rotate: '0deg' }, { translate: `${dx}px ${dy - 60}px`, rotate: '0deg', offset: 0.5 }, { translate: `${dx}px ${dy}px`, rotate: '-60deg', offset: 0.8 }, { translate: '0 0', rotate: '0deg' }], { duration: 1500, easing: 'cubic-bezier(.4,0,.2,1)' }).finished.catch(() => {});
+    if (!still()) {
+      after(600, () => { if (alive) groundsPour.classList.add('on'); });
+      after(940, () => { if (alive) { cone.style.setProperty('--g', shade(COFFEES[st.origin].roast, 0.25)); cone.classList.add('on'); } });
+      after(1280, () => { if (alive) groundsPour.classList.remove('on'); });
+      await N.drawer.animate([{ translate: '0 0', rotate: '0deg' }, { translate: `${dx}px ${dy - 60}px`, rotate: '0deg', offset: 0.5 }, { translate: `${dx}px ${dy}px`, rotate: '-60deg', offset: 0.8 }, { translate: '0 0', rotate: '0deg' }], { duration: 1500, easing: 'cubic-bezier(.4,0,.2,1)' }).finished.catch(() => {});
+    }
+    groundsPour.classList.remove('on');
     N.drawer.querySelector('.grounds').style.height = '0';
     N.drawer.classList.remove('open'); N.drawer.classList.add('closed'); sfx('drop');
-    st.loaded = true; cone.style.background = shade(COFFEES[st.origin].roast, 0.25); cone.classList.add('on');
+    st.loaded = true; cone.style.setProperty('--g', shade(COFFEES[st.origin].roast, 0.25)); cone.classList.add('on');
     K.plaque(stageTag(S2[stg('V')], stg('V')), PLAQUE);
     say('Pagtitimpla', 'Press and hold the kettle. The first pour wets the grounds: let them bloom.', 0);
   });
@@ -247,6 +273,7 @@ export function mountBench(ctx) {
   function resetFlow(full) {
     Object.assign(st, { origin: null, ground: 0, loaded: false, brewed: 0, bloomed: false, inCup: false, done: false });
     bloomT = 0; ang = 0; crank(0); stopPour();
+    beansPour.classList.remove('on'); groundsPour.classList.remove('on'); hopperFill.classList.remove('on');
     server.clear(); cup.clear(); N.cup.querySelector('.surface')?.remove(); cone.classList.remove('on', 'bloom');
     N.drawer.classList.remove('open'); N.drawer.classList.add('closed'); N.drawer.querySelector('.grounds').style.height = '0';
     N.grinder.dataset.filled = ''; drawSteps(0);

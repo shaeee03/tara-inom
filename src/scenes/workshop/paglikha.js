@@ -268,5 +268,42 @@ export function mountPaglikha(ctx) {
   };
   document.addEventListener('keydown', esc2);
   setJarMode('drag');
+
+  const REPLAY_MAT = { Tuba: 'wk-sap', Lambanog: 'wk-sap', Bahalina: 'wk-sap', Kinutil: 'wk-sap', Basi: 'wk-cane', Tapuy: 'wk-rice', Laksoy: 'wk-nipa' };
+  const REPLAY_STEPS = {
+    Tuba: '1. Drag coconut sap into the jar · 2. Drape indigo cloth · 3. Hold the jar to ferment.',
+    Lambanog: '1. Ferment coconut sap into tuba · 2. Drag the jar to the still · 3. Hold the fire.',
+    Bahalina: '1. Ferment tuba · 2. Add barok bark · 3. Set jar in the cool niche · 4. Hold to age.',
+    Kinutil: '1. Ferment tuba · 2. Add egg yolk, milk & tablea · 3. Stir in circles.',
+    Basi: '1. Drag sugarcane into the jar · 2. Drape indigo cloth · 3. Hold the jar to ferment.',
+    Tapuy: '1. Drag glutinous rice into the jar · 2. Drape indigo cloth · 3. Hold the jar to ferment.',
+    Laksoy: '1. Ferment nipa palm sap · 2. Move the jar to the still · 3. Hold the fire to distil.',
+  };
+  ctx.replayPaglikha = name => {
+    if (J.busy) return;
+    moveJar(L['wk-jar']);
+    Object.assign(J, { base: null, stage: 'raw', covered: false, inNiche: false, found: null });
+    J.adds.clear();
+    resetAdds();
+    surface();
+    recvL.clear();
+    delete N.still.dataset.charged;
+    N.fire.classList.remove('lit', 'ready');
+    N.still.classList.remove('lit');
+    N.clothOn.hidden = true;
+    N.cloth.hidden = false;
+    N.spoon.hidden = true;
+    setJarMode('drag');
+    const startId = REPLAY_MAT[name] || 'wk-sap';
+    ctx.note = `<h4>Replay · ${esc(name)}</h4><p>${esc(REPLAY_STEPS[name] || '')}</p>`;
+    ctx.drawSide && ctx.drawSide();
+    if (N[startId]) {
+      isko.point(N[startId]);
+      setTimeout(() => isko.point(null), 2600);
+    }
+    isko.say(`Ulitin natin ang ${name}. ${REPLAY_STEPS[name] || ''}`, 'curious');
+    sfx('drop');
+  };
+
   return () => { off.forEach(f => f()); jarHold && jarHold(); jarStir && jarStir.dispose(); jarDrag && jarDrag(); document.removeEventListener('keydown', esc2); };
 }

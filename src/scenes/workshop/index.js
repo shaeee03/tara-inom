@@ -1,5 +1,6 @@
 // Room 02 · Ang Sining ng Pagtitimpla — one continuous workshop: Paglikha (left) opens into Pagtitimpla (right).
-// Quiet edge step rail tracks progress cleanly on the stage edge; side rail manages the lesson and Ang Aklat ng Timpla.
+// Supports discoverable Guided (Matuto Muna) vs Free Pour (Ikaw Naman) entry/switching without losing progress,
+// permanent preparation instructions + Replay button, illustrated beverage icons, and explicit continuation CTA to Pagtitimpla.
 import T from '../../content.js';
 import { el, esc, inline, panel, $, still } from '../../core/dom.js';
 import { createStage } from '../../core/stage.js';
@@ -11,7 +12,29 @@ import { D, exhibit } from './rules.js';
 import { mountPaglikha } from './paglikha.js';
 import { mountBar } from './bar.js';
 
-export function mount(host) {
+const PAGLIKHA_DRINKS = new Set(['Tuba', 'Lambanog', 'Bahalina', 'Kinutil', 'Basi', 'Tapuy', 'Laksoy']);
+const FOUND_ART = {
+  Tuba: 'bar-tuba',
+  Lambanog: 'bar-lambanog',
+  Bahalina: 'bar-bahalina',
+  Kinutil: 'bar-tagayan',
+  Basi: 'bar-basi',
+  Tapuy: 'bar-tapuy',
+  Laksoy: 'bar-laksoy',
+  Mangganog: 'bar-coupe',
+};
+const HOW = {
+  Tuba: 'coconut sap + cloth, then ferment',
+  Lambanog: 'tuba in the still + hold fire',
+  Bahalina: 'tuba + barok bark, aged in niche',
+  Kinutil: 'tuba + egg yolk + milk + tablea, stir',
+  Basi: 'sugarcane + cloth, then ferment',
+  Tapuy: 'rice + cloth, then ferment',
+  Laksoy: 'nipa sap: ferment, then still + fire',
+  Mangganog: 'at the bar: lambanog, mango, calamansi',
+};
+
+export function mount(host, sub) {
   host.innerHTML = '';
   const scene = el('section', { class: 'scene workshop', 'aria-label': "Room 02, the artisan's workshop" });
   host.append(scene);
@@ -43,6 +66,19 @@ export function mount(host) {
   const rail = el('aside', { class: 'edge-rail', 'aria-label': 'Craft steps' });
   box.append(camBar, rail);
 
+  const TUT = [
+    ['material', 'Kunin ang katas', 'Drag coconut sap into the burnay jar.'],
+    ['cover', 'Takpan', 'Drag the indigo cloth onto the jar.'],
+    ['Tuba', 'Hintayin', 'Press and hold the jar to ferment tuba.'],
+    ['still', 'Ilipat sa kalan', 'Drag the jar onto the still.'],
+    ['Lambanog', 'Padaanin sa apoy', 'Press and hold the fire under the still.'],
+  ];
+  let tstep = Math.min(TUT.length, +(localStorage.getItem('taraInom.tut') || 0));
+  let wsMode = sub === 'freepour' ? 'freepour' : (sub === 'guided' ? 'guided' : (tstep < TUT.length ? 'guided' : 'freepour'));
+  let justFound = null;
+
+  const hasPaglikha = () => [...PAGLIKHA_DRINKS].some(d => state.found[d]);
+
   function drawCam() {
     const half = scene.dataset.shot || 'paglikha';
     const cur = stage.shot;
@@ -59,7 +95,7 @@ export function mount(host) {
     });
   }
 
-  const ctx = { stage, scene };
+  const ctx = { stage, scene, get wsMode() { return wsMode; } };
   ctx.put = (id, rects, { grab = false, target = false, label = '', cls = '', cursor = '' } = {}) => {
     const n = el('div', { class: `${grab ? 'grab ' : ''}${target ? 'target ' : ''}${cls}`, 'data-id': id });
     if (cursor) n.dataset.cursor = cursor;
@@ -100,68 +136,101 @@ export function mount(host) {
   ctx.found = (name, more = '') => {
     const first = discover(name);
     const x = exhibit(name);
+    justFound = name;
     isko.celebrate();
     isko.say(D('When the visitor completes a heritage discovery'), 'happy');
     sfx('chime');
     let card = $('.find');
     if (!card) { card = el('div', { class: 'find', role: 'status' }); document.body.append(card); }
+    const showNextBar = PAGLIKHA_DRINKS.has(name) && scene.dataset.shot === 'paglikha';
     card.innerHTML = `<div class="k">${first ? 'Bagong tuklas · ' : ''}Exhibit No. ${esc(x.no)}</div>
       <h3>${esc(x.name)}</h3>
       <p>${esc(x.tag)} ${esc((x.meta.find(m => m[0] === 'Classification') || ['', ''])[1])}.${more ? ' ' + esc(more) : ''}</p>
-      <div class="row"><button class="btn solid" data-read>Read the exhibit</button><button class="linkish" data-dismiss>Keep going</button></div>`;
+      <div class="row">
+        ${showNextBar ? '<button class="btn solid" data-to-bar>Tumuloy sa Pagtitimpla →</button>' : '<button class="btn solid" data-read>Read the exhibit</button>'}
+        ${showNextBar ? '<button class="btn" data-read>Read exhibit</button>' : ''}
+        <button class="linkish" data-dismiss>Keep going</button>
+      </div>`;
     card.classList.add('on');
+    card.querySelector('[data-to-bar]')?.addEventListener('click', () => { card.classList.remove('on'); walkTo('bar'); });
     card.querySelector('[data-read]').onclick = () => { card.classList.remove('on'); ctx.showExhibit(name); };
     card.querySelector('[data-dismiss]').onclick = () => card.classList.remove('on');
     clearTimeout(ctx.ft);
-    ctx.ft = setTimeout(() => card.classList.remove('on'), 12000);
+    ctx.ft = setTimeout(() => card.classList.remove('on'), 14000);
     ctx.tut && ctx.tut(name);
     drawSide();
     drawEdgeRail();
     ctx.onFound && ctx.onFound(name);
+    setTimeout(() => { justFound = null; }, 1800);
   };
 
   ctx.showExhibit = name => { const x = exhibit(name); panel('Ang Aklat ng Timpla', exhibitHTML(x), 'exh-panel'); sfx('page'); };
   ctx.book = () => { sfx('page'); isko.say(D('When the visitor opens the journal')); panel('Ang Aklat ng Timpla', bookHTML(), 'exh-panel'); };
-  document.addEventListener('click', ctx.onBook = e => { const b = e.target.closest('[data-exh]'); if (b) ctx.showExhibit(b.dataset.exh); });
 
-  const TUT = [
-    ['material', 'Kunin ang katas', 'Drag the coconut sap into the burnay jar.'],
-    ['cover', 'Takpan', 'Drag the indigo cloth onto the jar.'],
-    ['Tuba', 'Hintayin', 'Press and hold the jar to ferment tuba.'],
-    ['still', 'Ilipat sa kalan', 'Drag the jar onto the still.'],
-    ['Lambanog', 'Padaanin sa apoy', 'Press and hold the fire under the still.'],
-  ];
-  const HOW = {
-    Tuba: 'coconut sap + cloth, then wait',
-    Lambanog: 'tuba, then the still',
-    Bahalina: 'tuba + barok bark, rested in the cool niche',
-    Kinutil: 'tuba + egg yolk + tablea, stirred',
-    Basi: 'sugarcane + cloth, then wait',
-    Tapuy: 'rice + cloth, then wait',
-    Laksoy: 'nipa sap: ferment, then the still',
-    Mangganog: 'made at the bar: lambanog, mango, calamansi',
+  const replayDrink = async name => {
+    $('.panel.open .x')?.click();
+    $('.find')?.classList.remove('on');
+    if (name === 'Mangganog') {
+      await walkTo('bar');
+      ctx.replayBarDrink && ctx.replayBarDrink('Mangganog');
+      return;
+    }
+    await walkTo('paglikha');
+    ctx.replayPaglikha && ctx.replayPaglikha(name);
   };
-  let tstep = Math.min(TUT.length, +(localStorage.getItem('taraInom.tut') || 0));
+
+  document.addEventListener('click', ctx.onBook = e => {
+    const b = e.target.closest('[data-exh]');
+    if (b) { ctx.showExhibit(b.dataset.exh); return; }
+    const rep = e.target.closest('[data-replay-modal]');
+    if (rep) { replayDrink(rep.dataset.replayModal); }
+  });
+
   ctx.tut = key => {
-    if (tstep < TUT.length && TUT[tstep][0] === key) {
+    if (wsMode === 'guided' && tstep < TUT.length && TUT[tstep][0] === key) {
       tstep++;
       try { localStorage.setItem('taraInom.tut', tstep); } catch (_) {}
       drawSide();
       drawEdgeRail();
     }
   };
+  ctx.lesson = () => wsMode === 'guided' && tstep < TUT.length;
+
+  ctx.setWsMode = (nextMode, fromBar = false) => {
+    if (nextMode !== 'guided' && nextMode !== 'freepour') return;
+    if (wsMode === nextMode && !fromBar) return;
+    wsMode = nextMode;
+    scene.dataset.mode = wsMode;
+    if (nextMode === 'guided' && tstep >= TUT.length) {
+      // Allow immediate guided engagement cleanly without erasing discovered drinks
+      ctx.note = '<h4>Matuto Muna · Guided</h4><p>Follow the steps below, or press “Restart guided steps” to run the Tuba &amp; Lambanog sequence again.</p>';
+    }
+    if (!fromBar && ctx.setBarMode) ctx.setBarMode(wsMode);
+    drawSide();
+    drawEdgeRail();
+    if (!fromBar) {
+      sfx('page');
+      isko.say(wsMode === 'guided'
+        ? 'Matuto Muna: sundan natin ang mga hakbang nang paisa-isa.'
+        : 'Ikaw Naman: lahat ng sangkap at bote ay bukas para sa iyo.', 'curious');
+    }
+  };
 
   function drawEdgeRail() {
     const shot = scene.dataset.shot || 'paglikha';
+    const nextBtn = hasPaglikha() && shot === 'paglikha'
+      ? `<button type="button" class="er-next" data-go-bar>Tumuloy sa Pagtitimpla →</button>`
+      : '';
     if (shot === 'paglikha') {
-      if (tstep < TUT.length) {
-        rail.innerHTML = `<p class="er-k">Paglikha · Step ${tstep + 1} / ${TUT.length}</p>
-          <ol>${TUT.map(([, h, d], i) => `<li class="${i < tstep ? 'done' : i === tstep ? 'cur' : ''}"><span class="n">${i < tstep ? '✓' : i + 1}</span><span>${esc(h)}</span>${i === tstep ? `<small>${esc(d)}</small>` : ''}</li>`).join('')}</ol>`;
+      if (wsMode === 'guided' && tstep < TUT.length) {
+        rail.innerHTML = `<p class="er-k">Matuto Muna · Step ${tstep + 1} / ${TUT.length}</p>
+          <ol>${TUT.map(([, h, d], i) => `<li class="${i < tstep ? 'done' : i === tstep ? 'cur' : ''}"><span class="n">${i < tstep ? '✓' : i + 1}</span><span>${esc(h)}</span>${i === tstep ? `<small>${esc(d)}</small>` : ''}</li>`).join('')}</ol>${nextBtn}`;
       } else {
-        rail.innerHTML = `<p class="er-k">Paglikha · Open Bench</p>
+        rail.innerHTML = `<p class="er-k">${wsMode === 'guided' ? 'Matuto Muna · Open Bench' : 'Ikaw Naman · Free Pour'}</p>
           <ol><li class="cur"><span class="n">·</span><span>Material → Jar</span><small>Drag sap, cane, rice, or nipa.</small></li>
-          <li><span class="n">·</span><span>Cloth / Niche / Still</span><small>Ferment, age with barok, or distil.</small></li></ol>`;
+          <li><span class="n">·</span><span>Cloth / Niche / Still</span><small>Ferment, age with barok, or distil.</small></li></ol>${nextBtn}`;
       }
+      rail.querySelector('[data-go-bar]')?.addEventListener('click', () => walkTo('bar'));
     } else if (ctx.barRail) {
       rail.innerHTML = ctx.barRail();
     }
@@ -171,39 +240,91 @@ export function mount(host) {
   function drawSide() {
     const shot = scene.dataset.shot || 'paglikha', st = shot === 'bar' ? T.p2.stationB : T.p2.stationA;
     const ex = T.p2.exhibits, n = ex.filter(x => state.found[x.name]).length;
-    const tabs = `<div class="ws-tabs" role="tablist">
+    const tabs = `<div class="ws-tabs" role="tablist" aria-label="Workshop station">
       <button role="tab" data-go="paglikha" aria-selected="${shot === 'paglikha'}"><b>Paglikha</b><small>the workbench</small></button>
       <button role="tab" data-go="bar" aria-selected="${shot === 'bar'}"><b>Pagtitimpla</b><small>the bar</small></button>
     </div>`;
+    const modePick = `<div class="ws-modes" role="group" aria-label="Experience mode">
+      <button type="button" class="ws-mode-card" data-ws-mode="guided" aria-pressed="${wsMode === 'guided'}">
+        <img src="${img('wk-book')}" alt="" draggable="false">
+        <span><b>Matuto Muna</b><small>Guided Experience</small></span>
+      </button>
+      <button type="button" class="ws-mode-card" data-ws-mode="freepour" aria-pressed="${wsMode === 'freepour'}">
+        <img src="${img('bar-mixglass')}" alt="" draggable="false">
+        <span><b>Ikaw Naman</b><small>Free Pour</small></span>
+      </button>
+    </div>`;
+
     let body = '';
     if (shot === 'paglikha') {
-      body = tstep < TUT.length
-        ? `<h3>Unang aralin <span class="num-tab">${tstep + 1} / ${TUT.length}</span></h3>
-           <ol class="tut">${TUT.map(([, h, d], i) => `<li class="${i < tstep ? 'done' : i === tstep ? 'cur' : ''}"><b>${h}</b>${i === tstep ? `<p>${d}</p>` : ''}</li>`).join('')}</ol>
-           <div class="ws-note" ${ctx.note ? '' : 'hidden'}>${ctx.note || ''}</div>
-           <button class="linkish" data-skip>Skip the lesson</button>`
-        : `<h3>Ikaw na</h3><p class="ws-p">Every drink in the Aklat can be crafted here or poured at the bar.</p>`;
+      if (wsMode === 'guided') {
+        body = tstep < TUT.length
+          ? `<h3>Matuto Muna <span class="num-tab">${tstep + 1} / ${TUT.length}</span></h3>
+             <ol class="tut">${TUT.map(([, h, d], i) => `<li class="${i < tstep ? 'done' : i === tstep ? 'cur' : ''}"><b>${h}</b>${i === tstep ? `<p>${d}</p>` : ''}</li>`).join('')}</ol>
+             <div class="ws-note" ${ctx.note ? '' : 'hidden'}>${ctx.note || ''}</div>
+             <button class="linkish" data-skip>Switch to Ikaw Naman (Free Pour) →</button>`
+          : `<h3>Matuto Muna · Completed</h3>
+             <p class="ws-p">You finished the guided basics. Prepare more heritage drinks or <button class="linkish" data-restart-tut>restart the guided steps</button>.</p>
+             <div class="ws-note" ${ctx.note ? '' : 'hidden'}>${ctx.note || ''}</div>`;
+      } else {
+        body = `<h3>Ikaw Naman · Free Pour</h3>
+          <p class="ws-p">All shelf materials and counter tools are unlocked. Craft any beverage or press <b>Replay</b> on a drink below for instructions.</p>
+          <div class="ws-note" ${ctx.note ? '' : 'hidden'}>${ctx.note || ''}</div>`;
+      }
     } else {
-      body = `<h3>Sa bar</h3>
-        <p class="ws-p"><i>Matuto muna</i> teaches Mangganog first and Kinutil second. Switch to <b>Free Pour / Open Bar</b> anytime to compose freely.</p>`;
+      body = `<h3>${wsMode === 'guided' ? 'Matuto Muna · Sa Bar' : 'Ikaw Naman · Sa Bar'}</h3>
+        <p class="ws-p">${wsMode === 'guided'
+          ? 'Follow the chalkboard for Mangganog first and Kinutil second, or switch to <b>Ikaw Naman</b> anytime without losing progress.'
+          : 'All eight heritage bottles and eleven counter ingredients are unlocked on the bar counter.'}</p>`;
     }
-    side.innerHTML = `<p class="meta-k ws-k">Room 02 · ${esc(T.p2.title)}</p>${tabs}<h2>${esc(st.title)}</h2><p class="ws-tag">${esc(st.tagline)}</p>
+
+    const contBar = shot === 'paglikha' && hasPaglikha()
+      ? `<button type="button" class="btn solid ws-cont-bar" data-go="bar">Tumuloy sa Pagtitimpla →</button>`
+      : '';
+
+    side.innerHTML = `<p class="meta-k ws-k">Room 02 · ${esc(T.p2.title)}</p>
+      ${tabs}
+      ${modePick}
+      <h2>${esc(st.title)}</h2>
+      <p class="ws-tag">${esc(st.tagline)}</p>
+      ${contBar}
       <button class="ws-aklat" data-aklat><span class="bk" aria-hidden="true"></span><span><b>Ang Aklat ng Timpla</b><small class="num-tab">${n} of ${ex.length} drinks discovered</small></span></button>
       ${body}
-      <ul class="ws-found">${ex.map(x => `<li class="${state.found[x.name] ? 'on' : ''}"><button data-exh="${esc(x.name)}" title="${esc(HOW[x.name] || '')}"><i></i>${esc(x.name)}</button><span>${state.found[x.name] ? 'nagawa' : esc(HOW[x.name] || '')}</span></li>`).join('')}</ul>
+      <ul class="ws-found">${ex.map(x => {
+        const done = !!state.found[x.name];
+        const fresh = justFound === x.name;
+        const ico = FOUND_ART[x.name] || 'bar-tuba';
+        return `<li class="${done ? 'on' : ''}${fresh ? ' just' : ''}">
+          <span class="ws-found-ico"><img src="${img(ico)}" alt="" loading="lazy" draggable="false"></span>
+          <div class="ws-found-main">
+            <div class="ws-found-top">
+              <button type="button" class="ws-found-name" data-exh="${esc(x.name)}" title="Read exhibit for ${esc(x.name)}">${esc(x.name)}</button>
+              ${done ? '<span class="ws-badge">Nagawa</span>' : ''}
+            </div>
+            <span class="ws-how">${esc(HOW[x.name] || '')}</span>
+          </div>
+          ${done ? `<button type="button" class="ws-replay" data-replay="${esc(x.name)}" aria-label="Replay ${esc(x.name)}">Replay</button>` : ''}
+        </li>`;
+      }).join('')}</ul>
       <button class="linkish ws-about" data-read-room>Read Curator’s Note →</button>`;
+
     side.querySelectorAll('[data-go]').forEach(b => b.onclick = () => walkTo(b.dataset.go));
+    side.querySelectorAll('[data-ws-mode]').forEach(b => b.onclick = () => ctx.setWsMode(b.dataset.wsMode));
     side.querySelector('[data-aklat]').onclick = () => ctx.book();
     side.querySelector('[data-read-room]').onclick = () => panel('Room 02 · The Art of Making', roomHTML(), 'reader');
-    side.querySelector('[data-skip]')?.addEventListener('click', () => {
-      tstep = TUT.length;
-      try { localStorage.setItem('taraInom.tut', tstep); } catch (_) {}
+    side.querySelectorAll('[data-replay]').forEach(b => b.onclick = () => replayDrink(b.dataset.replay));
+    side.querySelector('[data-skip]')?.addEventListener('click', () => ctx.setWsMode('freepour'));
+    side.querySelector('[data-restart-tut]')?.addEventListener('click', () => {
+      tstep = 0;
+      try { localStorage.setItem('taraInom.tut', 0); } catch (_) {}
+      ctx.note = '';
+      wsMode = 'guided';
       drawSide();
       drawEdgeRail();
+      isko.say('Matuto Muna: start again with the coconut sap on the upper left shelf.');
     });
   }
   ctx.drawSide = drawSide;
-  ctx.lesson = () => tstep < TUT.length;
 
   const VOICE = { paglikha: [60, 560, 760], bar: [1660, 1000, 590] };
   const placeVoice = name => { const [x, y, w] = VOICE[name]; Object.assign(isko.el.style, { left: x + 'px', top: y + 'px', width: w + 'px' }); };
@@ -225,7 +346,9 @@ export function mount(host) {
     ctx.onShot && ctx.onShot(name);
   };
   ctx.walkTo = walkTo;
+
   scene.dataset.shot = 'paglikha';
+  scene.dataset.mode = wsMode;
   stage.world.dataset.half = 'paglikha';
   placeVoice('paglikha');
 
@@ -233,15 +356,25 @@ export function mount(host) {
   drawSide();
   drawCam();
   drawEdgeRail();
-  if (location.hash.includes('bar')) setTimeout(() => walkTo('bar'), 50);
+
+  const applySub = nextSub => {
+    if (nextSub === 'guided' || nextSub === 'freepour') {
+      ctx.setWsMode(nextSub);
+      walkTo('paglikha');
+    } else if (nextSub === 'bar') {
+      walkTo('bar');
+    }
+  };
+  if (sub === 'bar') setTimeout(() => walkTo('bar'), 50);
+
   ambience('workshop');
   setTimeout(() => {
     if (scene.dataset.shot === 'paglikha') {
-      isko.say(D('When the visitor arrives') + (tstep < TUT.length ? ' Follow the quiet step rail on the right.' : ' Tap anything to examine it.'));
+      isko.say(D('When the visitor arrives') + (ctx.lesson() ? ' Follow the quiet step rail on the right.' : ' Tap anything to examine or craft freely.'));
     }
   }, 700);
 
-  return () => {
+  const destroy = () => {
     A(); B(); isko.destroy(); stage.destroy();
     document.removeEventListener('click', ctx.onBook);
     $('.find')?.remove();
@@ -249,10 +382,13 @@ export function mount(host) {
     ambience(null);
     scene.remove();
   };
+  destroy.sub = applySub;
+  return destroy;
 }
 
 function exhibitHTML(x) {
   return `<article class="exh"><p class="principle">Exhibit No. ${esc(x.no)} · ${esc(x.principle)}</p><h2>${esc(x.name)}</h2><p class="tg">${esc(x.tag)}</p>
+  <p><button type="button" class="btn" data-replay-modal="${esc(x.name)}">Prepare again in workshop →</button></p>
   <dl>${x.meta.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
   <h3>The Story Behind the Glass</h3>${x.story.map(l => `<p>${inline(l)}</p>`).join('')}<h3>The Craft</h3>${x.craft.map(l => `<p>${inline(l)}</p>`).join('')}
   <h3>Why We Consider It Art</h3>${x.art.map(l => `<p>${inline(l)}</p>`).join('')}<p class="q">${esc(x.q)}</p></article>`;
